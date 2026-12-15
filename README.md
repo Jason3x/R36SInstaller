@@ -1,0 +1,140 @@
+# R36S Installer — Android
+
+![Platform](https://img.shields.io/badge/Platform-Android-green)
+![Systems](https://img.shields.io/badge/Systems-ArkOS4Clone%20%7C%20dArkOS4Clone%20%7C%20dArkOSen%20%7C%20ROCKNIX%20%7C%20ZyperOS%20%7C%20AndR36oid-blue)
+![Writer](https://img.shields.io/badge/USB%20writer-EtchDroid-orange)
+![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
+
+Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
+All you need is a USB card reader.
+
+[🇫🇷 Version française](README.fr.md)
+
+---
+
+## ✨ Features
+
+- 🎮 **Six systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS and AndR36oid, with the card images for the R36S family
+- ⬇️ **Latest release, checked** — downloaded from the system's GitHub repository (resumable), SHA-256 verified when the release publishes one
+- 💾 **Write over USB (OTG)** — no root, written and read back to catch a faulty card or reader (the check can be switched off)
+- 📦 **Image never unpacked on the phone** — `.img`, `.img.xz`, `.img.gz`, `.zip`, `.7z` and split archives (`.7z.001`, …) are decompressed on the fly, so only the download needs room (4.3 GB for ArkOS4Clone instead of 17 GB)
+- 🖥️ **DTB and screen, right after the write** — the app opens the card's boot partition, recognises the system and offers that system's own flow. It also works on a card that is already written
+- 🧪 **Pre-releases** — ZyperOS and AndR36oid can show them with a switch
+- 🛡️ **Every change is confirmed** — a message names what is about to be written
+- 🧰 **Repair the card** — removes the files a cut-short write left damaged (`cluster N is free`)
+- 🔌 **Unplug-proof** — unplugging and replugging the reader is recovered from
+- 🧹 **Self-cleaning cache** — downloaded files are deleted afterwards, leftovers older than 12 h at launch
+- 🌍 **41 languages** — follows your phone's language, the same list as EtchDroid
+
+---
+
+## 🚀 Installation
+
+1. Download **`R36SInstaller.apk`** from the [releases page](../../releases/latest) and open it on your phone (allow installs from unknown sources)
+2. Plug a USB card reader with your microSD card into the phone
+3. Open **R36S Installer**, pick a system and follow the steps
+
+Needs Android 8.0 or newer and USB OTG. The phone's own card slot can't be written without root: it has to be a USB reader.
+
+---
+
+## 📋 Systems
+
+| System | Repository | What the app does with the card |
+|--------|------------|---------------------------------|
+| **ArkOS4Clone / dArkOS4Clone** | `lcdyk0517/arkos4clone` | `dtbTools`' flow: console picked from a list → kernel **4.4** → battery driver → optional overclock. It cleans the root, copies the console's folder, the kernel `Image` and the logo, and patches `boot.ini`. The 5.10 kernel is not offered: the console stays on a blinking cursor with it |
+| **dArkOSen** | `djparentx/dArkOSen-R36S` | Variant (R36S, Clone, Soy Sauce) → board from `dtb/<variant>/`, boot pictures from `dtb/images/<resolution>` and a marker file, as `select_device` does. The files it replaces are saved in `select_device backup` |
+| **ZyperOS** | `tarikbc/ZyperOS` | Recognised by its partition name (`R36SBOOT`). The console is picked from tiles grouped by family (original R36S, R36S Plus, brands, clones) and written as `zy_panel=`, `zy_clone=`, `zy_handheld=` and `zy_board=` in `r36s-boot.txt`. The list is read online (built-in copy offline) and checked against the card's `overlays/` |
+| **AndR36oid** | `andr36oid/releases` | Console, then profile, from the card's own `andr36oid-profiles.txt`: the profile's device trees and boot pictures go to the root of BOOT. **Hotfixes** and **kernel updates** are fetched for the card's exact build, checked against their SHA-256 and read back |
+| **ROCKNIX** | `ROCKNIX/distribution` | ROCKNIX detects the console by itself, so only the **screen** is chosen. The panel files are fetched when the page opens and shown as tiles (R36S original, R36S clones, other brands); the chosen one is written as `overlays/mipi-panel.dtbo`, the old one kept as `.orig`. A `.dtbo` of your own can also be picked |
+
+The app sends nothing about you or your phone. It downloads the systems' releases from GitHub, the console lists from their repositories, and the AndR36oid hotfixes and kernels from andr36oid's.
+
+Not here yet: updating an AndR36oid card in place with the new partition layout (andr36oid's own [Android flasher](https://github.com/andr36oid/andr36oid_sdflasher) does it; a mistake there erases saves, so it is not ported without a spare card to test on).
+
+---
+
+## 💡 Tips
+
+**Black screen on ROCKNIX?** Pick your screen again in the DTB tab: the 2024 R36S models need a `mipi-panel.dtbo` that matches their panel.
+
+**Black screen on ZyperOS?** Pick your console (or its board) again in the DTB tab; a card made for another handheld is flagged.
+
+**`cluster N is free` error?** A write was cut short and left a damaged file. Use **Repair the card**, then run the step again.
+
+**The boot partition doesn't show up?** Re-plug the reader after the write so Android mounts it, then choose its root.
+
+---
+
+## 📂 Repository content
+
+| Path | Contents |
+|------|----------|
+| `app/src/main/java/com/jason3x/r36sinstaller/` | The app: screens (`ui/`), releases, download and image reading (`data/`), the image served to the writer and the write session (`flash/`), the card reader (`usb/`) |
+| `…/dtb/` | The card's FAT boot partition (`BootFs`, with `RawFat` for folders whose names differ by case only) and each system's flow (`Strategies.kt`, AndR36oid's hotfixes and kernels in `AndrExtras.kt`) |
+| `app/src/main/java/eu/depau/etchdroid/` | EtchDroid's USB writer and its screens |
+| `app/src/main/java/io/github/jason3x/zyperflasher/` | Jason3x's additions to EtchDroid's writer (options such as the verification switch) |
+| `app/src/main/java/de/waldheinz/` | fat32-lib, with one fix (see [THIRD-PARTY.md](THIRD-PARTY.md)) |
+| `app/src/main/res/values*/r36_strings.xml` | The app's texts in 41 languages |
+| `docs/` | [Development notes](docs/DEVELOPMENT.md) |
+
+---
+
+## 🔧 Build and test
+
+```bash
+./gradlew assembleFossOptimized    # app/build/outputs/zyper/fossOptimized/R36SInstaller.apk
+./tools/make-test-cards.sh         # FAT test cards built from the systems' repositories
+TEST_CARDS=$PWD/testcards ./gradlew testFossDebugUnitTest
+```
+
+The unit tests run on the JVM (unpacking, FAT handling, each system's flow on test cards); the ones that need cards are skipped without `TEST_CARDS`. `.github/workflows/build.yml` runs the tests and the build on every push, and a weekly workflow refreshes the bundled ArkOS4Clone console list.
+
+**Release:** pushing a tag `v*` builds the APK and creates the release with `R36SInstaller.apk` and its SHA-256. The `optimized` build is signed with the debug key so that it installs as is; Android only updates an app over the same key, so set your own keystore in `app/build.gradle.kts` before a release you mean to keep updating, and keep it outside the repository.
+
+---
+
+## 🌍 Languages
+
+The app follows your **system language** automatically: 41 languages, the same list as EtchDroid. Any other language falls back to English. To add or fix one, edit `app/src/main/res/values-xx/r36_strings.xml`.
+
+---
+
+## 📜 Licenses
+
+R36S Installer is free software released under the **[GPL-3.0](LICENSE)**.
+
+| Component | License | Notes |
+|-----------|---------|-------|
+| R36S Installer (this app) | GPL-3.0 | Derived from EtchDroid, so it must stay GPL-3.0 |
+| [EtchDroid](https://github.com/EtchDroid/EtchDroid) | GPL-3.0 | USB writing engine, © Depau and contributors |
+| [libaums](https://github.com/magnusja/libaums) | Apache-2.0 | USB mass storage access |
+| [fat32-lib](https://github.com/waldheinz/fat32-lib) | LGPL-2.1 | Vendored, with one fix |
+| [XZ for Java](https://tukaani.org/xz/java.html) | 0BSD / public domain | `.img.xz` decompression |
+| Jetpack Compose, Material 3, AndroidX, Coil, Lottie | Apache-2.0 | UI |
+
+Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
+
+> The names ZyperOS and Zyper, and the Zyper mascot and logos, belong to Tarik Caramanico ([NOTICE](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE)). This app names ZyperOS only to say what it installs, and ships none of its artwork. The app's icon is its own.
+
+---
+
+## 🙏 Thanks
+
+- [tarikbc](https://github.com/tarikbc) for [ZyperOS](https://github.com/tarikbc/ZyperOS) and its board list
+- [Davide Depau](https://github.com/depau) and the [EtchDroid](https://github.com/EtchDroid/EtchDroid) contributors for the USB writer all of this stands on
+- [lcdyk0517](https://github.com/lcdyk0517) for ArkOS4Clone, dArkOS4Clone and `dtbTools`, whose flow the app follows
+- [djparentx (Dave)](https://github.com/djparentx) for dArkOSen and its `select_device`
+- Christian Haitian for ArkOS and dArkOS, which the clone systems descend from
+- The [ROCKNIX](https://github.com/ROCKNIX/distribution) team and the [andr36oid](https://github.com/andr36oid) team (AndR36oid and andr36oid_sdflasher)
+- [magnusja](https://github.com/magnusja) (libaums) and [waldheinz](https://github.com/waldheinz) (fat32-lib)
+- The retro handheld community for the testing and the bug reports that shaped each fix
+- [Claude](https://claude.ai) by Anthropic for the help writing the code and this page
+
+---
+
+## ☕ Support the project
+
+[![Ko-fi](https://img.shields.io/badge/☕_Buy_me_a_coffee-jason3x-red?style=for-the-badge)](https://ko-fi.com/jason3x)

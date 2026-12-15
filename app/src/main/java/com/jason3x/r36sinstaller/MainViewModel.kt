@@ -1,0 +1,646 @@
+package com.jason3x.r36sinstaller
+
+import android.util.Log
+
+import eu.depau.etchdroid.R
+
+import android.app.Application
+import android.net.Uri
+import android.provider.OpenableColumns
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.jason3x.r36sinstaller.data.Downloader
+import com.jason3x.r36sinstaller.data.GitHub
+import com.jason3x.r36sinstaller.data.ImageChoice
+import com.jason3x.r36sinstaller.data.ImageFormat
+import com.jason3x.r36sinstaller.data.ImageReader
+import com.jason3x.r36sinstaller.data.OpenedImage
+import com.jason3x.r36sinstaller.data.OsTarget
+import com.jason3x.r36sinstaller.dtb.BootFs
+import com.jason3x.r36sinstaller.dtb.CloneCatalog
+import com.jason3x.r36sinstaller.dtb.CloneCatalogParser
+import com.jason3x.r36sinstaller.dtb.CloneConsole
+import com.jason3x.r36sinstaller.dtb.CloneFlow
+import com.jason3x.r36sinstaller.dtb.DarkosenFlow
+import com.jason3x.r36sinstaller.dtb.DarkosenModel
+import com.jason3x.r36sinstaller.dtb.OsDetector
+import com.jason3x.r36sinstaller.dtb.Overclock
+import com.jason3x.r36sinstaller.dtb.RocknixFlow
+import com.jason3x.r36sinstaller.dtb.ZyperBoard
+import com.jason3x.r36sinstaller.dtb.ZyperFlow
+import com.jason3x.r36sinstaller.usb.RawDisk
+import com.jason3x.r36sinstaller.usb.UsbCard
+import com.jason3x.r36sinstaller.usb.UsbReader
+import androidx.compose.runtime.snapshotFlow
+import com.jason3x.r36sinstaller.flash.FlashSession
+import com.jason3x.r36sinstaller.flash.FlashStatus
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+enum class Tab { INSTALL, DTB, ABOUT }
+enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
+enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
+
+/** Where the image comes from: a release, or a file picked on the phone. */
+sealed class Source {
+    data class Release(val choice: ImageChoice) : Source()
+    data class Local(val uri: Uri, val fileName: String, val size: Long) : Source()
+    val name get() = when (this) { is Release -> choice.displayName; is Local -> fileName }
+}
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+    private val ctx get() = getApplication<Application>()
+
+    var tab by mutableStateOf(Tab.INSTALL)
+    var step by mutableStateOf(InstallStep.OS)
+    var os by mutableStateOf<OsTarget?>(null)
+
+    // Releases
+    var loadingImages by mutableStateOf(false)
+    var imagesError by mutableStateOf<String?>(null)
+    val images = mutableStateListOf<ImageChoice>()
+    var source by mutableStateOf<Source?>(null)
+
+    // Card readers
+    val readers = mutableStateListOf<UsbReader>()
+    var reader by mutableStateOf<UsbReader?>(null)
+    var cardSize by mutableStateOf<Long?>(null)
+    var verify by mutableStateOf(true)
+
+    // Work in progress: it lives in FlashSession so it survives the screen
+    val phase get() = FlashSession.phase
+    val done get() = FlashSession.done
+    val total get() = FlashSession.total
+    val busy get() = FlashSession.busy
+    var error by mutableStateOf<String?>(null)
+    /** The last write failed (shows the failure icon on the card step). */
+    var flashFailed by mutableStateOf(false)
+
+    // DTB tab
+    var dtbBusy by mutableStateOf(false)
+    var dtbError by mutableStateOf<String?>(null)
+    var dtbMessage by mutableStateOf<String?>(null)
+    var cardOs by mutableStateOf<OsTarget?>(null)
+    var cardOpen by mutableStateOf(false)
+    val dtbLog = mutableStateListOf<String>()
+    private var disk: RawDisk? = null
+    private var fs: BootFs? = null
+
+    var catalog by mutableStateOf(CloneCatalog(emptyList(), emptyList()))
+    val cloneConsoles = mutableStateListOf<CloneConsole>()
+    val cloneKernels = mutableStateListOf<String>()
+    val cloneBatteries = mutableStateListOf<String>()
+    val darkosenModels = mutableStateListOf<DarkosenModel>()
+    val andrProfiles = mutableStateListOf<com.jason3x.r36sinstaller.dtb.AndrProfile>()
+    var andrCurrent by mutableStateOf<String?>(null)
+    var andrHotfixes by mutableStateOf<com.jason3x.r36sinstaller.dtb.HotfixOffer?>(null)
+    val andrHotfixPicked = mutableStateListOf<String>()
+    var andrKernel by mutableStateOf<com.jason3x.r36sinstaller.dtb.KernelRelease?>(null)
+    var andrKernelState by mutableStateOf<com.jason3x.r36sinstaller.dtb.KernelState?>(null)
+    var andrKernelChecked by mutableStateOf(false)
+    var zyperCurrent by mutableStateOf<String?>(null)
+    /** Console named by the ZyperOS partition (R36SBOOT → R36S, BRICKBOOT → TrimUI Brick...). */
+    var zyperConsole by mutableStateOf<String?>(null)
+    /** Boards from ZyperOS Installer (online when possible), plus one "by panel" entry per overlay on the card. */
+    var zyperBoards by mutableStateOf(ZyperFlow.BOARDS.filter { it.group != "panel" })
+    var zyperPanels by mutableStateOf(ZyperFlow.BOARDS.filter { it.group == "panel" })
+    /** Clone boards the card holds an overlay for (overlays/clone-ID.dtbo). */
+    var zyperCloneIds by mutableStateOf<List<String>>(emptyList())
+    val rocknixDevices = mutableStateListOf<String>()
+    var rocknixCurrent by mutableStateOf<String?>(null)
+    /** ROCKNIX's own screen overlays (online), null until asked for. */
+    var rocknixPanels by mutableStateOf<List<GitHub.PanelOverlay>?>(null)
+    var rocknixPanelsLoading by mutableStateOf(false)
+
+    init {
+        FlashSession.restore(ctx)
+        // The writer says "finished" even if its screen was closed meanwhile (the card
+        // disconnecting and reconnecting after the write can do that): go on to the DTB all the same
+        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(ctx).registerReceiver(
+            object : android.content.BroadcastReceiver() {
+                override fun onReceive(c: android.content.Context?, i: android.content.Intent?) {
+                    viewModelScope.launch {
+                        delay(3000) // the success screen normally hands over first
+                        onWriterResult(true)
+                    }
+                }
+            },
+            android.content.IntentFilter(eu.depau.etchdroid.Intents.FINISHED),
+        )
+        catalog = runCatching {
+            CloneCatalogParser.parse(ctx.assets.open("clone_consoles.go").bufferedReader().readText())
+        }.getOrDefault(catalog)
+        viewModelScope.launch(Dispatchers.IO) {
+            // The console list follows lcdyk's repository when the phone is online
+            runCatching {
+                val text = GitHub.get(CLONE_CONFIG_URL, "text/plain")
+                val parsed = CloneCatalogParser.parse(text)
+                if (parsed.consoles.size >= 10) withContext(Dispatchers.Main) { catalog = parsed }
+            }
+            // Same for ZyperOS: its installer's board list is the reference
+            runCatching {
+                ZyperFlow.parseBoards(GitHub.get(ZYPER_BOARDS_URL, "text/plain"))
+            }.getOrNull()?.let { b -> withContext(Dispatchers.Main) { zyperBoards = b } }
+        }
+        refreshReaders()
+        // Leftovers from an interrupted session, older than 12 h
+        if (!FlashSession.busy) viewModelScope.launch(Dispatchers.IO) { runCatching { purgeCache(12L * 3600 * 1000) } }
+        // Follows the preparation of the image, including one started before the screen was rebuilt
+        viewModelScope.launch {
+            snapshotFlow { FlashSession.status }.collect { st ->
+                when (st) {
+                    FlashStatus.RUNNING -> step = InstallStep.WORKING
+                    // MainActivity hands the image to EtchDroid; if the user backs out of it, this is where they land
+                    FlashStatus.READY -> step = InstallStep.CARD
+                    FlashStatus.FAILED -> { flashFailed = true; step = InstallStep.CARD; error = FlashSession.error; FlashSession.acknowledge() }
+                    FlashStatus.IDLE -> Unit
+                }
+            }
+        }
+    }
+
+    /** Hands the prepared image to EtchDroid; shows why if it can't. */
+    fun openWriter(activity: android.app.Activity) {
+        FlashSession.launchWriter(activity)?.let { error = it; flashFailed = false }
+    }
+
+    /** EtchDroid's last screen brought the user back: [success] = the card was written (and verified). */
+    fun onWriterResult(success: Boolean) {
+        if (!FlashSession.takeResult(ctx)) return
+        val flashed = FlashSession.flashedOs(ctx) ?: os
+        os = flashed
+        if (!success) {
+            tab = Tab.INSTALL
+            flashFailed = true
+            error = ctx.getString(R.string.r36_write_not_finished)
+            step = if (source != null) InstallStep.CARD else InstallStep.OS
+            return
+        }
+        error = null; flashFailed = false
+        step = InstallStep.DONE
+        tab = Tab.INSTALL
+        // The image is on the card now: free the phone's storage, as ZyperFlasher does
+        FlashSession.clearReady(ctx)
+        viewModelScope.launch(Dispatchers.IO) { runCatching { purgeCache(0L) } }
+        // Straight on to the DTB / panel, except ROCKNIX which finds its device by itself
+        if (flashed != null && flashed != OsTarget.ROCKNIX) viewModelScope.launch {
+            delay(2500) // let EtchDroid release the reader, and Android finish scanning the new card
+            refreshReaders()
+            configureDtbNow()
+        }
+    }
+
+    // ---------------------------------------------------------------- install
+
+    fun pickOs(target: OsTarget) {
+        os = target
+        source = null
+        step = InstallStep.IMAGE
+        loadImages()
+    }
+
+    /** ZyperOS: also offer pre-releases (otherwise only the stable version). Kept between sessions. */
+    var showPrereleases by mutableStateOf(ctx.getSharedPreferences("r36", android.content.Context.MODE_PRIVATE).getBoolean("show_prereleases", false))
+        private set
+
+    fun togglePrereleases(on: Boolean) {
+        showPrereleases = on
+        ctx.getSharedPreferences("r36", android.content.Context.MODE_PRIVATE).edit().putBoolean("show_prereleases", on).apply()
+        loadImages()
+    }
+
+    fun loadImages() {
+        val target = os ?: return
+        loadingImages = true
+        imagesError = null
+        images.clear()
+        viewModelScope.launch {
+            try {
+                val list = withContext(Dispatchers.IO) { GitHub.images(target, withPrereleases = showPrereleases) }
+                images.addAll(list)
+                if (list.isEmpty()) imagesError = ctx.getString(if (target.includePrereleases && !showPrereleases) R.string.r36_no_stable_image else R.string.r36_no_image_found)
+            } catch (e: GitHub.RateLimited) {
+                imagesError = ctx.getString(R.string.r36_github_rate_limited)
+            } catch (e: Exception) {
+                imagesError = ctx.getString(R.string.r36_github_unreachable, e.message ?: "")
+            } finally {
+                loadingImages = false
+            }
+        }
+    }
+
+    fun pickImage(choice: ImageChoice) { source = Source.Release(choice); step = InstallStep.CARD; refreshReaders() }
+
+    fun pickLocal(uri: Uri) {
+        var name = "image.img"
+        var size = -1L
+        ctx.contentResolver.query(uri, null, null, null, null)?.use { c ->
+            if (c.moveToFirst()) {
+                c.getColumnIndex(OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 }?.let { name = c.getString(it) }
+                c.getColumnIndex(OpenableColumns.SIZE).takeIf { it >= 0 }?.let { size = c.getLong(it) }
+            }
+        }
+        if (ImageFormat.of(name) == null) {
+            imagesError = ctx.getString(R.string.r36_unknown_format, name)
+            return
+        }
+        source = Source.Local(uri, name, size)
+        step = InstallStep.CARD
+        refreshReaders()
+    }
+
+    fun refreshReaders() {
+        val list = UsbCard.readers(ctx)
+        readers.clear(); readers.addAll(list)
+        if (reader == null || list.none { it.device.deviceId == reader?.device?.deviceId }) {
+            reader = list.firstOrNull(); cardSize = null
+        }
+    }
+
+    fun selectReader(r: UsbReader) { reader = r; cardSize = null; flashFailed = false; error = null }
+
+    fun checkCard() {
+        val r = reader ?: return
+        closeCard()
+        viewModelScope.launch {
+            error = null
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) { error = ctx.getString(R.string.r36_usb_denied); return@launch }
+                cardSize = withContext(Dispatchers.IO) { UsbCard.open(ctx, r).use { it.sizeBytes } }
+            } catch (e: Exception) {
+                error = e.message
+            }
+        }
+    }
+
+    fun back() {
+        when (step) {
+            InstallStep.IMAGE -> step = InstallStep.OS
+            InstallStep.CARD -> step = InstallStep.IMAGE
+            InstallStep.DONE -> { step = InstallStep.OS; source = null }
+            else -> Unit
+        }
+    }
+
+    private fun downloadsDir() = FlashSession.downloadsDir(ctx)
+
+    fun downloadedBytes() = downloadsDir().listFiles()?.sumOf { it.length() } ?: 0L
+
+    /**
+     * Deletes downloaded images and the copy of a picked file. [olderThanMs] = 0: everything;
+     * otherwise only what is older, so a download in progress or a fresh one is never touched.
+     */
+    private fun purgeCache(olderThanMs: Long) {
+        if (olderThanMs > 0 && FlashSession.busy) return
+        val limit = System.currentTimeMillis() - olderThanMs
+        listOf(downloadsDir(), File(ctx.cacheDir, "picked"), FlashSession.preparedDir(ctx)).forEach { dir ->
+            dir.walkBottomUp().forEach { f ->
+                if (f == dir) return@forEach
+                if (f.isFile && (olderThanMs == 0L || f.lastModified() < limit)) f.delete()
+                else if (f.isDirectory && f.listFiles().isNullOrEmpty()) f.delete()
+            }
+        }
+        // An image left ready to write whose files were just removed: forget it
+        FlashSession.ready?.let { r -> if (!r.parts.all { it.isFile }) viewModelScope.launch(Dispatchers.Main) { FlashSession.clearReady(ctx) } }
+    }
+
+    fun clearDownloads() { purgeCache(0L) }
+
+    fun start() {
+        val src = source ?: return
+        val target = os ?: return
+        error = null
+        flashFailed = false
+        // One USB connection at a time: the DTB tab must let go of the reader before EtchDroid writes
+        closeCard()
+        step = InstallStep.WORKING
+        FlashSession.start(ctx, src, target)
+    }
+
+    fun cancel() = FlashSession.cancel()
+
+    fun configureDtbNow() {
+        tab = Tab.DTB
+        openCard()
+    }
+
+    // ---------------------------------------------------------------- DTB
+
+    fun openCard() {
+        if (busy) return // the card is being written
+        val r = reader ?: run { refreshReaders(); reader } ?: run { dtbError = ctx.getString(R.string.r36_no_reader); return }
+        closeCard()
+        dtbError = null; dtbMessage = null; dtbLog.clear()
+        dtbBusy = true
+        viewModelScope.launch {
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                withContext(Dispatchers.IO) {
+                    // Just after a write the reader can still answer badly for a moment (Android
+                    // scans the new partitions too): reconnect and try again before giving up
+                    var attempt = 0
+                    while (true) {
+                        var d: com.jason3x.r36sinstaller.usb.RawDisk? = null
+                        try {
+                            d = UsbCard.open(ctx, r)
+                            fs = BootFs.open(d)
+                            disk = d
+                            break
+                        } catch (e: Exception) {
+                            runCatching { d?.close() }
+                            if (++attempt >= 4) throw e
+                            Log.w("R36SInstaller", "Opening the card failed, retrying", e)
+                            delay(1500L * attempt)
+                        }
+                    }
+                }
+                cardOpen = true
+                var detected = withContext(Dispatchers.IO) { OsDetector.detect(fs!!) }
+                // ArkOS4Clone and dArkOS4Clone cards look alike (both have clone.sh): trust what was just flashed
+                val clones = setOf(OsTarget.ARKOS4CLONE, OsTarget.DARKOS4CLONE)
+                FlashSession.flashedOs(ctx)?.takeIf { it in clones && detected in clones }?.let { detected = it }
+                zyperConsole = withContext(Dispatchers.IO) { OsDetector.zyperConsole(fs!!) }
+                chooseCardOs(detected)
+            } catch (e: Exception) {
+                closeCard()
+                dtbError = e.message ?: e.toString()
+            } finally {
+                dtbBusy = false
+            }
+        }
+    }
+
+    fun chooseCardOs(target: OsTarget?) {
+        cardOs = target
+        val f = fs ?: return
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    when (target) {
+                        OsTarget.ARKOS4CLONE, OsTarget.DARKOS4CLONE -> {
+                            val c = CloneFlow.consolesOnCard(f, catalog); val k = CloneFlow.kernels(f); val b = CloneFlow.batteries(f)
+                            withContext(Dispatchers.Main) {
+                                cloneConsoles.clear(); cloneConsoles.addAll(c)
+                                cloneKernels.clear(); cloneKernels.addAll(k)
+                                cloneBatteries.clear(); cloneBatteries.addAll(b)
+                            }
+                        }
+                        OsTarget.DARKOSEN -> DarkosenFlow.models(f).let { m -> withContext(Dispatchers.Main) { darkosenModels.clear(); darkosenModels.addAll(m) } }
+                        OsTarget.ZYPEROS -> {
+                            val p = if (f.isFile(ZyperFlow.BOOT_TXT)) ZyperFlow.currentIn(f.readText(ZyperFlow.BOOT_TXT)) else null
+                            val panels = ZyperFlow.panelsOnCard(f)
+                            val clones = ZyperFlow.cloneIdsOnCard(f)
+                            withContext(Dispatchers.Main) {
+                                zyperCurrent = p
+                                zyperCloneIds = clones
+                                if (panels.isNotEmpty()) zyperPanels = panels
+                            }
+                        }
+                        OsTarget.ANDR36OID -> {
+                            val l = com.jason3x.r36sinstaller.dtb.AndrFlow.profiles(f); val cur = com.jason3x.r36sinstaller.dtb.AndrFlow.current(f)
+                            withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
+                        }
+                        OsTarget.ROCKNIX -> {
+                            val d = RocknixFlow.devices(f); val cur = RocknixFlow.current(f)
+                            withContext(Dispatchers.Main) { rocknixDevices.clear(); rocknixDevices.addAll(d); rocknixCurrent = cur }
+                        }
+                        null -> Unit
+                    }
+                }.onFailure { withContext(Dispatchers.Main) { dtbError = it.message } }
+            }
+        }
+    }
+
+    /** Opens the card again on a fresh USB connection (the old one is dropped without flushing what a failed write left half done). */
+    private suspend fun reopenCard(r: UsbReader) = withContext(Dispatchers.IO) {
+        runCatching { disk?.close() }
+        var attempt = 0
+        while (true) {
+            var d: com.jason3x.r36sinstaller.usb.RawDisk? = null
+            try {
+                d = UsbCard.open(ctx, r)
+                fs = BootFs.open(d)
+                disk = d
+                break
+            } catch (e: Exception) {
+                runCatching { d?.close() }
+                if (++attempt >= 4) throw e
+                delay(1500L * attempt)
+            }
+        }
+    }
+
+    private fun isUsbFailure(e: Exception) =
+        e is java.io.IOException || e.cause is java.io.IOException || e.message?.contains("MAX_RECOVERY_ATTEMPTS") == true
+
+    private fun runDtb(action: (BootFs) -> Unit) {
+        if (fs == null) return
+        dtbBusy = true; dtbError = null; dtbMessage = null; dtbLog.clear()
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    // The reader can lose the link in the middle of a long copy (the phone resets it, Android
+                    // grabs it back). The operations can be repeated safely, so reconnect and start again.
+                    var attempt = 0
+                    while (true) {
+                        try {
+                            val f = fs!!
+                            action(f); f.flush()
+                            break
+                        } catch (e: Exception) {
+                            val r = reader
+                            if (!isUsbFailure(e) || r == null || ++attempt > 3) throw e
+                            Log.w("R36SInstaller", "USB failure, reconnecting", e)
+                            log("USB: reconnecting ($attempt/3)")
+                            delay(1500L * attempt)
+                            reopenCard(r)
+                        }
+                    }
+                }
+                dtbMessage = ctx.getString(R.string.r36_dtb_done)
+                chooseCardOs(cardOs)
+            } catch (e: Exception) {
+                dtbError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally {
+                dtbBusy = false
+            }
+        }
+    }
+
+    private fun log(s: String) { viewModelScope.launch { dtbLog.add(s) } }
+
+    /** What is about to be written to the card, waiting for the user's OK. */
+    data class DtbConfirm(val lines: List<Pair<String, String>>, val note: String?, val action: () -> Unit)
+    var dtbConfirm by mutableStateOf<DtbConfirm?>(null)
+
+    private fun ask(vararg lines: Pair<Int, String>, note: String? = null, action: () -> Unit) {
+        val sys = cardOs?.displayName ?: "?"
+        dtbConfirm = DtbConfirm(listOf(ctx.getString(R.string.r36_confirm_system) to sys) + lines.map { ctx.getString(it.first) to it.second }, note, action)
+    }
+
+    fun confirmDtb() { val c = dtbConfirm ?: return; dtbConfirm = null; c.action() }
+    fun dismissDtb() { dtbConfirm = null }
+
+    fun applyClone(c: CloneConsole, label: String, kernel: String, battery: String, oc: Overclock?) {
+        val lines = mutableListOf(R.string.r36_console to label, R.string.r36_kernel to kernel)
+        if (kernel == CloneFlow.K44) lines += R.string.r36_battery_driver to (if (battery == CloneFlow.BATTERY_ORIGINAL) "Original" else "ArkOS4Clone fix")
+        lines += R.string.r36_overclock to (oc?.let {
+            "CPU ${it.cpuMax} / boot ${it.cpuBoot} · GPU ${it.gpu} · DDR ${it.ddr} MHz" + if (it.voltage) " · +V" else ""
+        } ?: ctx.getString(R.string.r36_confirm_off))
+        ask(*lines.toTypedArray()) { runDtb { CloneFlow.apply(it, c, kernel, battery, oc, ::log) } }
+    }
+
+    fun applyDarkosen(m: DarkosenModel) =
+        ask(R.string.r36_confirm_variant to m.variant, R.string.r36_confirm_board to m.name) { runDtb { DarkosenFlow.apply(it, m, ::log) } }
+
+    fun applyAndr(p: com.jason3x.r36sinstaller.dtb.AndrProfile) =
+        ask(R.string.r36_confirm_variant to p.console, R.string.r36_confirm_board to p.name) {
+            runDtb { com.jason3x.r36sinstaller.dtb.AndrFlow.apply(it, p, ::log) }
+            andrCurrent = p.id
+        }
+
+    // ---- AndR36oid extras: hotfixes and kernel updates (BOOT only, checked against the card's build)
+
+    private fun andrError(e: Exception) = when (e.message) {
+        "NO_BUILD" -> ctx.getString(R.string.r36_andr_no_build)
+        "BUILD_CHANGED" -> ctx.getString(R.string.r36_andr_build_changed)
+        else -> e.message ?: e.toString()
+    }
+
+    private fun andrTask(work: suspend (BootFs) -> Unit) {
+        val f = fs ?: return
+        dtbBusy = true; dtbError = null; dtbMessage = null; dtbLog.clear()
+        viewModelScope.launch {
+            try { withContext(Dispatchers.IO) { work(f) } }
+            catch (e: Exception) { dtbError = andrError(e) }
+            finally { dtbBusy = false }
+        }
+    }
+
+    private fun progressTo(label: String): (Long, Long) -> Unit {
+        var last = -1
+        return { n, total ->
+            val pct = if (total > 0) (n * 100 / total).toInt() else 0
+            if (pct != last) { last = pct; viewModelScope.launch { dtbMessage = "$label $pct %" } }
+        }
+    }
+
+    fun checkAndrHotfixes() = andrTask { f ->
+        val offer = com.jason3x.r36sinstaller.dtb.AndrHotfix.fetch(f)
+        withContext(Dispatchers.Main) {
+            andrHotfixes = offer
+            andrHotfixPicked.clear(); andrHotfixPicked.addAll(offer.hotfixes.filter { it.bugfix }.map { it.file })
+            dtbMessage = if (offer.hotfixes.isEmpty()) ctx.getString(R.string.r36_andr_no_hotfix) else null
+        }
+    }
+
+    fun applyAndrHotfixes() {
+        val offer = andrHotfixes ?: return
+        val chosen = offer.hotfixes.filter { it.file in andrHotfixPicked }
+        if (chosen.isEmpty()) return
+        ask(R.string.r36_andr_hotfixes to chosen.joinToString(", ") { it.title }) {
+            andrTask { f ->
+                for (h in chosen) {
+                    com.jason3x.r36sinstaller.dtb.AndrHotfix.apply(f, offer, h, ctx.cacheDir, progressTo(h.title))
+                    withContext(Dispatchers.Main) { dtbLog.add("hotfix/${h.file}") }
+                }
+                withContext(Dispatchers.Main) { dtbMessage = ctx.getString(R.string.r36_andr_hotfix_done); andrHotfixes = null }
+            }
+        }
+    }
+
+    fun checkAndrKernel() = andrTask { f ->
+        val (st, k) = com.jason3x.r36sinstaller.dtb.AndrKernel.fetchCheck(f)
+        withContext(Dispatchers.Main) {
+            andrKernelState = st; andrKernel = k; andrKernelChecked = true
+            dtbMessage = if (k == null) ctx.getString(R.string.r36_andr_kernel_none) else null
+        }
+    }
+
+    fun applyAndrKernel() {
+        val k = andrKernel ?: return
+        val st = andrKernelState ?: return
+        ask(R.string.r36_andr_kernel to "${k.title} (${k.version})") {
+            andrTask { f ->
+                com.jason3x.r36sinstaller.dtb.AndrKernel.apply(f, k, ctx.cacheDir, st, progressTo(k.title)) { n -> viewModelScope.launch { dtbLog.add(n) } }
+                withContext(Dispatchers.Main) { dtbMessage = ctx.getString(R.string.r36_andr_kernel_done, k.version); andrKernel = null }
+            }
+        }
+    }
+
+    fun applyZyper(b: ZyperBoard) =
+        ask(
+            R.string.r36_confirm_board to b.name, R.string.r36_confirm_panel to (b.clone?.let { "clone $it" } ?: b.panel ?: ctx.getString(R.string.r36_panel_default)),
+            note = ctx.getString(R.string.r36_confirm_note_zyper, b.clone?.let { "clone-$it" } ?: "panel-${b.panel ?: "4"}"),
+        ) { runDtb { ZyperFlow.apply(it, b) } }
+
+    fun applyRocknix(device: String?) =
+        ask(R.string.r36_confirm_device to (device ?: ctx.getString(R.string.r36_rocknix_auto))) { runDtb { RocknixFlow.apply(it, device) } }
+
+    fun installRocknixOverlay(uri: Uri) {
+        var name = uri.lastPathSegment ?: "mipi-panel.dtbo"
+        ctx.contentResolver.query(uri, null, null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getColumnIndex(OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 }?.let { name = c.getString(it) }
+        }
+        ask(R.string.r36_confirm_overlay to "$name → overlays/mipi-panel.dtbo") { writeRocknixOverlay(uri) }
+    }
+
+    /** Removes the files and folders left damaged by a write that was cut short ("cluster N is free"). */
+    fun repairCard() = ask(R.string.r36_repair_card to "", note = ctx.getString(R.string.r36_confirm_repair)) {
+        runDtb { fs ->
+            val removed = fs.repairDamaged()
+            if (removed.isEmpty()) log(ctx.getString(R.string.r36_repair_none)) else removed.forEach { log("- $it") }
+        }
+    }
+
+    fun loadRocknixPanels() {
+        if (rocknixPanelsLoading) return
+        rocknixPanelsLoading = true; dtbError = null
+        viewModelScope.launch {
+            try {
+                rocknixPanels = withContext(Dispatchers.IO) { GitHub.panelOverlays() }
+                if (rocknixPanels.isNullOrEmpty()) dtbError = ctx.getString(R.string.r36_rocknix_panels_failed)
+            } catch (e: Exception) {
+                dtbError = ctx.getString(R.string.r36_rocknix_panels_failed) + "\n\n" + (e.message ?: e.toString())
+            } finally { rocknixPanelsLoading = false }
+        }
+    }
+
+    /** Downloads one of ROCKNIX's overlays and writes it as overlays/mipi-panel.dtbo. */
+    fun installRocknixPanel(p: GitHub.PanelOverlay) =
+        ask(R.string.r36_confirm_overlay to "${p.label} → overlays/mipi-panel.dtbo") {
+            runDtb { fs ->
+                val data = GitHub.bytes(p.url)
+                // a device tree overlay starts with the FDT magic
+                if (data.size < 64 || data[0] != 0xD0.toByte() || data[1] != 0x0D.toByte() || data[2] != 0xFE.toByte() || data[3] != 0xED.toByte())
+                    throw IllegalStateException(ctx.getString(R.string.r36_rocknix_panel_bad))
+                RocknixFlow.installPanelOverlay(fs, data)
+            }
+        }
+
+    private fun writeRocknixOverlay(uri: Uri) = runDtb { fs ->
+        val data = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+        RocknixFlow.installPanelOverlay(fs, data)
+    }
+
+    fun closeCard() {
+        runCatching { fs?.close() }
+        runCatching { disk?.close() }
+        fs = null; disk = null
+        cardOpen = false
+    }
+
+    override fun onCleared() { closeCard() }
+
+    companion object {
+        const val ZYPER_BOARDS_URL = "https://raw.githubusercontent.com/tarikbc/ZyperOS/main/installer/src-tauri/src/r36s.rs"
+        const val CLONE_CONFIG_URL = "https://raw.githubusercontent.com/lcdyk0517/arkos4clone/main/dtbTools/internal/console/config.go"
+    }
+}

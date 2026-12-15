@@ -1,0 +1,63 @@
+# What R36S Installer is built from
+
+The app's own code and what it carries from others, at the versions `gradle/libs.versions.toml` and
+`app/build.gradle.kts` name, with their licenses. Update this file with them.
+
+## The app's own code
+
+R36S Installer is by Jason3x, under the GNU General Public License, version 3 ([`LICENSE`](LICENSE)).
+It was written with Claude (Anthropic). Its launcher icon is its own.
+
+## EtchDroid
+
+The app's USB writer and its screens (the card reader, the check before the write, the write and
+the read-back) are EtchDroid's, changed by Jason3x: `app/src/main/java/eu/depau/etchdroid/`,
+with the resources that came with it (its `strings.xml`, its drawables, its animation
+`res/raw/animated_check.json`, identical to EtchDroid's file).
+
+- **Source:** <https://github.com/EtchDroid/EtchDroid>
+- **Copyright:** Davide Depau and the EtchDroid contributors
+- **License:** GNU General Public License, version 3.
+
+Its `massstorage/EtchDroidUsbMassStorageDevice.kt` is libaums's `UsbMassStorageDevice`, changed:
+Copyright 2014-2019 magnusja, under the Apache License 2.0, with its notice in the file.
+
+## Jason3x's changes to EtchDroid, and ZyperOS
+
+- **`io/github/jason3x/zyperflasher/`** holds Jason3x's own additions to EtchDroid's writer, under GPL-3.0.
+- **ZyperOS** is © Tarik Caramanico, GPL-3.0-only with the additional terms of its
+  [`NOTICE`](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE). The board list is read from ZyperOS's
+  `r36s.rs` online, with a built-in copy for offline use. The names ZyperOS and Zyper, the
+  mascot and the logos are trademarks; none of its artwork is in the app.
+
+## AndR36oid
+
+The AndR36oid support (profile list on BOOT, profile files, hotfixes, kernel updates) follows the
+logic of [andr36oid_sdflasher](https://github.com/andr36oid/andr36oid_sdflasher), by the andr36oid
+team, GPL-3.0. No code is copied: it is rewritten in Kotlin from its source.
+
+## Systems that are only downloaded
+
+ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS and AndR36oid
+images are downloaded from their authors' releases and never bundled. Their licenses apply to
+them, not to the app.
+
+## Libraries in the app
+
+| Library | Version | License |
+|---|---|---|
+| [libaums](https://github.com/magnusja/libaums) | 0.10.0 core, commit `d85e48c` via JitPack (SCSI retry buffer fix) | Apache 2.0 |
+| [fat32-lib](https://github.com/waldheinz/fat32-lib), vendored in `app/src/main/java/de/waldheinz` | 0.6.5, with a fix for room for the volume label when the root directory grows | LGPL 2.1 |
+| [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/) | 1.27.1 | Apache 2.0 |
+| [XZ for Java](https://tukaani.org/xz/java.html) | 1.10 | Public domain (0BSD) |
+| [Coil](https://github.com/coil-kt/coil) (compose, gif) | 2.7.0 | Apache 2.0 |
+| [Lottie for Compose](https://github.com/airbnb/lottie-android) | 6.7.1 | Apache 2.0 |
+| AndroidX: Activity, Core KTX, Lifecycle, LocalBroadcastManager, ConstraintLayout | see `libs.versions.toml` | Apache 2.0 |
+| Jetpack Compose (BOM 2026.06.00), Material 3, Material icons, Material Components | see `libs.versions.toml` | Apache 2.0 |
+| kotlinx.coroutines | 1.11.0 | Apache 2.0 |
+| Kotlin | 2.4.21 | Apache 2.0 |
+
+The `gplay` flavor also carries Google Play review, Sentry and Firebase Crashlytics (their own
+terms); the published `foss` build has none of them.
+
+Tests only: JUnit, org.json (JSON License). They are not in the APK.

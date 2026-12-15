@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- cacheDir/r36/images/ : decompressed images handed to EtchDroid's writer -->
+    <cache-path name="r36_images" path="r36/images/" />
+</paths>
