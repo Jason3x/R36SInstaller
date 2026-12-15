@@ -28,6 +28,25 @@ All you need is a USB card reader.
 
 ---
 
+## 📱 Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/install-systems.png" width="200" alt="Choose a system">
+  <img src="docs/screenshots/dtb-rocknix.png" width="200" alt="ROCKNIX">
+  <img src="docs/screenshots/dtb-zyperos.png" width="200" alt="ZyperOS">
+  <img src="docs/screenshots/dtb-darkosen.png" width="200" alt="dArkOSen">
+</p>
+<p align="center">
+  <img src="docs/screenshots/dtb-arkos4clone.png" width="200" alt="ArkOS4Clone">
+  <img src="docs/screenshots/dtb-darkos4clone.png" width="200" alt="dArkOS4Clone">
+  <img src="docs/screenshots/dtb-andr36oid.png" width="200" alt="AndR36oid">
+  <img src="docs/screenshots/install-systems-2.png" width="200" alt="Systems list">
+</p>
+
+From left to right: system choice, then the DTB and screen tab for ROCKNIX, ZyperOS, dArkOSen, ArkOS4Clone, dArkOS4Clone and AndR36oid, and the rest of the systems list.
+
+---
+
 ## 🚀 Installation
 
 1. Download **`R36SInstaller.apk`** from the [releases page](../../releases/latest) and open it on your phone (allow installs from unknown sources)
