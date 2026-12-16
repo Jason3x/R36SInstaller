@@ -117,7 +117,7 @@ object WriterHelper {
                 val listed = Disks.list().firstOrNull { it.path == job.disk.path && it.size == job.disk.size }
                     ?: throw IOException("The target is not a removable disk any more: ${job.disk.path}")
                 log("target ok, releasing its volumes")
-                prepare(listed)
+                prepare(listed, ::log)
                 log("volumes released")
             }
             val dev = File(job.disk.path)
@@ -138,13 +138,21 @@ object WriterHelper {
     }
 
     /** Lets go of the volumes of the disk, so the OS lets the raw writes through. */
-    private fun prepare(d: Disk) {
+    private fun prepare(d: Disk, log: (String) -> Unit) {
         when (HostOs.current) {
             HostOs.WINDOWS -> {
                 val n = d.id.removePrefix("Disk ").trim().toInt()
-                // clean: drops the partition table and the volumes on it
-                val script = File.createTempFile("r36diskpart", ".txt").apply { writeText("select disk $n\r\nclean\r\n"); deleteOnExit() }
-                if (run("diskpart", "/s", script.absolutePath, timeoutSec = 120) == null) throw IOException("diskpart could not clean ${d.id}")
+                // Clear-Disk drops the partition table and the volumes; diskpart is the second try
+                val (c1, o1) = runFull("powershell", "-NoProfile", "-NonInteractive", "-Command",
+                    "Set-Disk -Number $n -IsOffline \$false -ErrorAction SilentlyContinue; " +
+                        "Clear-Disk -Number $n -RemoveData -RemoveOEM -Confirm:\$false -ErrorAction Stop", timeoutSec = 90)
+                log("Clear-Disk exit $c1: ${o1.trim().take(400)}")
+                if (c1 != 0) {
+                    val script = File.createTempFile("r36diskpart", ".txt").apply { writeText("select disk $n\r\nclean\r\n"); deleteOnExit() }
+                    val (c2, o2) = runFull("diskpart", "/s", script.absolutePath, timeoutSec = 60)
+                    log("diskpart exit $c2: ${o2.trim().take(400)}")
+                    // Not fatal: a disk with no volumes can be written anyway, and a real refusal shows when writing
+                }
             }
             HostOs.MAC -> if (run("diskutil", "unmountDisk", "force", d.path.removePrefix("/dev/r"), timeoutSec = 60) == null) throw IOException("diskutil could not unmount ${d.id}")
             HostOs.LINUX -> run("sh", "-c", "umount ${d.path}* 2>/dev/null; true")

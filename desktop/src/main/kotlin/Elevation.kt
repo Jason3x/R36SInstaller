@@ -51,12 +51,24 @@ object Elevation {
     /** POSIX single-quoted string. */
     internal fun shq(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
-    /** Runs the helper for [job]; returns the process, so the caller can poll the progress file and wait. */
-    fun start(job: File, elevate: Boolean = true): Process {
-        val cmd = helperCommand(job)
-        val full = if (elevate) elevated(cmd) else cmd
-        return try { ProcessBuilder(full).redirectErrorStream(true).start() } catch (e: IOException) { throw IOException("Could not start the writer: ${e.message}") }
+    /** True when this process already has administrator (root) rights: then no elevation step is needed. */
+    fun isElevated(): Boolean = when (HostOs.current) {
+        HostOs.WINDOWS -> run("powershell", "-NoProfile", "-NonInteractive", "-Command",
+            "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)", timeoutSec = 20)
+            ?.trim().equals("True", ignoreCase = true)
+        else -> run("id", "-u")?.trim() == "0"
     }
+
+    /** What [start] runs for [job]: the helper alone when we are already administrator, else through the system's elevation. */
+    fun commandFor(job: File, elevate: Boolean = true): List<String> {
+        val cmd = helperCommand(job)
+        return if (elevate && !isElevated()) elevated(cmd) else cmd
+    }
+
+    /** Runs the helper for [job]; returns the process, so the caller can poll the progress file and wait. */
+    fun start(full: List<String>): Process =
+        try { ProcessBuilder(full).redirectErrorStream(true).start().also { runCatching { it.outputStream.close() } } }
+        catch (e: IOException) { throw IOException("Could not start the writer: ${e.message}") }
 }
 
 /** Finds where the OS mounted the boot (first FAT) partition of a disk that was just written. */

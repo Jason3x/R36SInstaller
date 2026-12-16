@@ -263,9 +263,15 @@ class MainViewModel {
         WriteJob(files, name, disk, verify, progress, cancel).save(jobFile)
         withContext(Dispatchers.Main) { phase = Phase.PREPARE; done = 0; total = -1 }
         val started = System.currentTimeMillis()
-        val p = Elevation.start(jobFile).also { writer = it }
-        // The helper's console output is of no use; drain it so it never blocks
-        Thread { runCatching { p.inputStream.readBytes() } }.apply { isDaemon = true }.start()
+        val full = Elevation.commandFor(jobFile)
+        val guiLog = File(tmp, "gui.log")
+        fun glog(t: String) { runCatching { guiLog.appendText("${java.time.LocalTime.now()} $t\n") } }
+        runCatching { guiLog.delete() }
+        glog("app ${com.jason3x.r36sinstaller.desktop.HostOs.current}, java ${System.getProperty("java.version")}, launcher=${System.getProperty("jpackage.app-path")}")
+        glog("running: " + full.joinToString(" "))
+        val p = Elevation.start(full).also { writer = it }
+        // What the starter prints goes to gui.log (and never blocks it)
+        Thread { runCatching { val t = p.inputStream.bufferedReader().readText(); if (t.isNotBlank()) glog("starter output: " + t.trim()) } }.apply { isDaemon = true }.start()
         try {
             while (p.isAlive) {
                 readProgress(progress)
@@ -276,6 +282,7 @@ class MainViewModel {
             }
             readProgress(progress)
         } finally {
+            glog("starter exit: " + (if (p.isAlive) "still running (stopped)" else p.exitValue().toString()))
             if (p.isAlive) p.destroyForcibly()
             writer = null
         }
@@ -291,8 +298,10 @@ class MainViewModel {
     /** The last lines of what the helper wrote, to show with an error (and to send when asking for help). */
     private fun helperLog(dir: File): String {
         val f = File(dir, "helper.log")
-        val lines = runCatching { f.readLines().takeLast(6) }.getOrNull() ?: return "\n\n(" + s("r36_desktop_no_helper_log", f.absolutePath) + ")"
-        return "\n\n" + lines.joinToString("\n") + "\n" + f.absolutePath
+        val g = runCatching { File(dir, "gui.log").readLines().takeLast(4).joinToString("\n") }.getOrDefault("")
+        val lines = runCatching { f.readLines().takeLast(6) }.getOrNull()
+            ?: return "\n\n(" + s("r36_desktop_no_helper_log", f.absolutePath) + ")\n\n" + g
+        return "\n\n" + lines.joinToString("\n") + "\n" + f.absolutePath + "\n\n" + g
     }
 
     private fun explain(m: String) = when {

@@ -29,15 +29,18 @@ data class Disk(val id: String, val path: String, val label: String, val size: L
  * Its input is closed at once (PowerShell waits on an open input) and its output is read while it
  * runs, so a command that hangs cannot hang us.
  */
-internal fun run(vararg cmd: String, timeoutSec: Long = 30): String? = try {
+internal fun run(vararg cmd: String, timeoutSec: Long = 30): String? = runFull(*cmd, timeoutSec = timeoutSec).let { if (it.first == 0) it.second else null }
+
+/** Like [run] but keeps the exit code (-1: could not start, -2: timed out) and the text, errors included, for the log. */
+internal fun runFull(vararg cmd: String, timeoutSec: Long = 30): Pair<Int, String> = try {
     val p = ProcessBuilder(*cmd).start()
     runCatching { p.outputStream.close() }
-    val out = StringBuilder()
+    val out = StringBuffer()
     val reader = Thread { runCatching { out.append(p.inputStream.bufferedReader().readText()) } }.apply { isDaemon = true; start() }
-    Thread { runCatching { p.errorStream.readBytes() } }.apply { isDaemon = true; start() }
-    if (!p.waitFor(timeoutSec, TimeUnit.SECONDS)) { p.destroyForcibly(); null }
-    else { reader.join(2000); if (p.exitValue() == 0) out.toString() else null }
-} catch (e: Exception) { null }
+    val err = Thread { runCatching { out.append(p.errorStream.bufferedReader().readText()) } }.apply { isDaemon = true; start() }
+    if (!p.waitFor(timeoutSec, TimeUnit.SECONDS)) { p.destroyForcibly(); -2 to out.toString() }
+    else { reader.join(2000); err.join(2000); p.exitValue() to out.toString() }
+} catch (e: Exception) { -1 to (e.message ?: e.toString()) }
 
 object Disks {
     fun list(): List<Disk> = when (HostOs.current) {
