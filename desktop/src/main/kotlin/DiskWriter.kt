@@ -13,6 +13,30 @@ import java.util.Properties
  * Runs in the elevated helper process: opening a physical disk needs administrator rights.
  */
 object DiskWriter {
+    /** Where the helper's log lines go (set by the helper; silent otherwise). */
+    @Volatile var logger: (String) -> Unit = {}
+
+    /**
+     * Ways to name [path] for opening, best first. Java turns `\\.\PhysicalDrive1` into `\\.\PhysicalDrive1\`
+     * (a volume root), which Windows answers "no known file system": the spellings below keep the
+     * path from ending at the device name. Other systems and plain files: the path as it is.
+     */
+    fun deviceCandidates(path: String): List<String> {
+        val m = Regex("""^\\\\[.?]\\PhysicalDrive(\d+)$""", RegexOption.IGNORE_CASE).find(path) ?: return listOf(path)
+        val n = m.groupValues[1]
+        return listOf("\\\\.\\GLOBALROOT\\Device\\Harddisk$n\\Partition0", "\\\\?\\PhysicalDrive$n", path)
+    }
+
+    /** Opens an existing disk or file; tries each spelling of the name and logs the ones that fail. */
+    private fun openDevice(path: String, vararg opts: StandardOpenOption): FileChannel {
+        var last: Exception? = null
+        for (c in deviceCandidates(path)) {
+            try { return FileChannel.open(java.nio.file.Paths.get(c), *opts).also { logger("opened $c") } }
+            catch (e: Exception) { logger("cannot open $c: ${e.message}"); last = e }
+        }
+        throw last ?: IOException("Cannot open $path")
+    }
+
     const val SECTOR = 4096          // padded to this: a multiple of every sector size in use
     private const val BUF = 4 shl 20
 
@@ -22,7 +46,7 @@ object DiskWriter {
         ImageReader.open(files, name).use { img ->
             // FileChannel opens an existing file or device; RandomAccessFile "rw" asks Windows to create it
             // when missing, which it refuses for \\.\PhysicalDriveN ("Paramètre incorrect")
-            FileChannel.open(device.toPath(), StandardOpenOption.WRITE).use { out ->
+            openDevice(device.path, StandardOpenOption.WRITE).use { out ->
                 val buf = ByteArray(BUF)
                 while (true) {
                     if (cancelled()) throw IOException("CANCELLED")
@@ -47,7 +71,7 @@ object DiskWriter {
 
     internal fun verify(files: List<File>, name: String, device: File, expected: Long, cancelled: () -> Boolean, onProgress: (String, Long, Long) -> Unit) {
         ImageReader.open(files, name).use { img ->
-            FileChannel.open(device.toPath(), StandardOpenOption.READ).use { dev ->
+            openDevice(device.path, StandardOpenOption.READ).use { dev ->
                 val a = ByteArray(BUF); val b = ByteArray(BUF)
                 var pos = 0L
                 while (pos < expected) {
@@ -111,6 +135,7 @@ object WriterHelper {
         val progress = job.progress
         val logFile = File(progress.parentFile, "helper.log")
         fun log(s: String) { runCatching { logFile.appendText("${java.time.LocalTime.now()} $s\n") } }
+        DiskWriter.logger = ::log
         runCatching { logFile.delete() }
         log("helper started: ${job.disk.path} (${job.disk.size} bytes), image ${job.name}, verify=${job.verify}; user=${System.getProperty("user.name")}")
         fun report(s: String) { runCatching { val t = File(progress.path + ".tmp"); t.writeText(s); t.renameTo(progress).also { if (!it) progress.writeText(s) } } }

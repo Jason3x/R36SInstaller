@@ -112,6 +112,14 @@ class DesktopTest {
         } finally { d.deleteRecursively() }
     }
 
+    @Test fun deviceNamesAvoidAVolumeRoot() {
+        val c = DiskWriter.deviceCandidates("\\\\.\\PhysicalDrive3")
+        assertEquals("\\\\.\\GLOBALROOT\\Device\\Harddisk3\\Partition0", c[0])
+        assertEquals("\\\\?\\PhysicalDrive3", c[1])
+        assertEquals("\\\\.\\PhysicalDrive3", c.last())
+        assertEquals(listOf("/dev/rdisk4"), DiskWriter.deviceCandidates("/dev/rdisk4"))
+    }
+
     // ---------------------------------------------------------------- the disks
 
     @Test fun windowsDisksOneOrMany() {
