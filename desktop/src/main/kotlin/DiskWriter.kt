@@ -37,6 +37,26 @@ object DiskWriter {
         throw last ?: IOException("Cannot open $path")
     }
 
+    /** Reads [len] bytes at [pos] of the disk (both multiples of the sector size). */
+    fun readRegion(path: String, pos: Long, len: Int): ByteArray {
+        val b = ByteArray(len)
+        openDevice(path, StandardOpenOption.READ).use { ch ->
+            ch.position(pos)
+            val bb = ByteBuffer.wrap(b)
+            while (bb.hasRemaining()) if (ch.read(bb) < 0) break
+        }
+        return b
+    }
+
+    fun writeRegion(path: String, pos: Long, data: ByteArray) {
+        openDevice(path, StandardOpenOption.WRITE).use { ch ->
+            ch.position(pos)
+            val bb = ByteBuffer.wrap(data)
+            while (bb.hasRemaining()) ch.write(bb)
+            runCatching { ch.force(true) }
+        }
+    }
+
     const val SECTOR = 4096          // padded to this: a multiple of every sector size in use
     private const val BUF = 4 shl 20
 
@@ -158,7 +178,22 @@ object WriterHelper {
                 report("$phase|$d|$t")
             }
             log("write and check finished")
+            // What the image wrote at the start (partition table) and end of the card, to see if the OS changes it afterwards
+            val head = 64 * 1024
+            val tailPos = job.disk.size - head
+            val before = if (testFile) null else runCatching { DiskWriter.readRegion(job.disk.path, 0, head) to DiskWriter.readRegion(job.disk.path, tailPos, head) }.getOrNull()
             if (!testFile) finish(job.disk)
+            if (before != null) runCatching {
+                val h2 = DiskWriter.readRegion(job.disk.path, 0, head)
+                val t2 = DiskWriter.readRegion(job.disk.path, tailPos, head)
+                log("partition table (first 64 KiB) after the write: " + sha(before.first) + "; after mounting: " + sha(h2) + if (h2.contentEquals(before.first)) " (same)" else " (CHANGED by the system)")
+                log("last 64 KiB after the write: " + sha(before.second) + "; after mounting: " + sha(t2) + if (t2.contentEquals(before.second)) " (same)" else " (CHANGED by the system)")
+                if (!h2.contentEquals(before.first)) {
+                    // The system touched the partition table: put back exactly what the image had
+                    DiskWriter.writeRegion(job.disk.path, 0, before.first)
+                    log("partition table restored to the image's bytes")
+                }
+            }.onFailure { log("could not compare the partition table: ${it.message}") }
             log("done")
             report("DONE")
         } catch (e: Exception) {
@@ -167,6 +202,8 @@ object WriterHelper {
             System.exit(1)
         }
     }
+
+    private fun sha(b: ByteArray) = java.security.MessageDigest.getInstance("SHA-256").digest(b).joinToString("") { "%02x".format(it) }.take(12)
 
     /** Lets go of the volumes of the disk, so the OS lets the raw writes through. */
     private fun prepare(d: Disk, log: (String) -> Unit) {

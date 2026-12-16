@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.jason3x.r36sinstaller"
-version = "1.0.1"
+version = "1.0.2"
 
 // The logic shared with the Android app is copied here at build time (it is pure Kotlin/Java), so
 // both apps always use the same DTB, release and image code. The two screens that show it are copied
@@ -92,7 +92,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Dmg)
             packageName = "R36S Installer"
-            packageVersion = "1.0.1"
+            packageVersion = "1.0.2"
             vendor = "Jason3x"
             description = "Write and set up R36S / RK3326 handheld systems"
             modules("java.prefs", "java.xml", "jdk.unsupported", "java.net.http")

@@ -93,7 +93,11 @@ jobs:
           cd build/compose/binaries/main/app
           ls
           if [ "$RUNNER_OS" = "Windows" ]; then
-            powershell -NoProfile -Command "Compress-Archive -Path 'R36S Installer' -DestinationPath '$GITHUB_WORKSPACE/${{ matrix.portable }}'"
+            # The runtime must be complete: the launcher looks for runtime/bin/server/jvm.dll
+            ls "R36S Installer/runtime/bin/server/jvm.dll" || echo "::warning::jvm.dll not at runtime/bin/server"
+            # Python's zip keeps forward slashes and every file (Compress-Archive of Windows PowerShell 5.1 does not)
+            python -m zipfile -c "$GITHUB_WORKSPACE/${{ matrix.portable }}" "R36S Installer"
+            python -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); print(len(n),'files in the zip', 'jvm.dll present' if any(x.lower()=='r36s installer/runtime/bin/server/jvm.dll' for x in n) else 'JVM.DLL MISSING')" "$GITHUB_WORKSPACE/${{ matrix.portable }}"
           else
             ditto -c -k --sequesterRsrc --keepParent "R36S Installer.app" "$GITHUB_WORKSPACE/${{ matrix.portable }}"
           fi
