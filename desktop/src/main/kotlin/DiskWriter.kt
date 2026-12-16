@@ -182,18 +182,25 @@ object WriterHelper {
             val head = 64 * 1024
             val tailPos = job.disk.size - head
             val before = if (testFile) null else runCatching { DiskWriter.readRegion(job.disk.path, 0, head) to DiskWriter.readRegion(job.disk.path, tailPos, head) }.getOrNull()
-            if (!testFile) finish(job.disk)
-            if (before != null) runCatching {
-                val h2 = DiskWriter.readRegion(job.disk.path, 0, head)
-                val t2 = DiskWriter.readRegion(job.disk.path, tailPos, head)
-                log("partition table (first 64 KiB) after the write: " + sha(before.first) + "; after mounting: " + sha(h2) + if (h2.contentEquals(before.first)) " (same)" else " (CHANGED by the system)")
-                log("last 64 KiB after the write: " + sha(before.second) + "; after mounting: " + sha(t2) + if (t2.contentEquals(before.second)) " (same)" else " (CHANGED by the system)")
-                if (!h2.contentEquals(before.first)) {
-                    // The system touched the partition table: put back exactly what the image had
-                    DiskWriter.writeRegion(job.disk.path, 0, before.first)
-                    log("partition table restored to the image's bytes")
-                }
-            }.onFailure { log("could not compare the partition table: ${it.message}") }
+            // Looks at both ends of the card and says if the system changed them since the write
+            fun check(label: String): Boolean {
+                if (before == null) return true
+                return runCatching {
+                    val h2 = DiskWriter.readRegion(job.disk.path, 0, head)
+                    val t2 = DiskWriter.readRegion(job.disk.path, tailPos, head)
+                    val hs = h2.contentEquals(before.first); val ts = t2.contentEquals(before.second)
+                    log("$label: start of the card " + (if (hs) "same" else "CHANGED by the system") + ", end of the card " + (if (ts) "same" else "CHANGED by the system"))
+                    hs && ts
+                }.getOrElse { log("could not compare ($label): ${it.message}"); true }
+            }
+            if (!testFile) finish(job.disk) { check(it) }
+            if (before != null && !check("final check")) runCatching {
+                // The system touched the partition table or the end of the card: put back exactly what the image wrote
+                DiskWriter.writeRegion(job.disk.path, 0, before.first)
+                DiskWriter.writeRegion(job.disk.path, tailPos, before.second)
+                log("start and end of the card restored to the bytes written from the image")
+                check("after the restore")
+            }.onFailure { log("could not restore the partition table: ${it.message}") }
             log("done")
             report("DONE")
         } catch (e: Exception) {
@@ -227,13 +234,15 @@ object WriterHelper {
         }
     }
 
-    private fun finish(d: Disk) {
+    private fun finish(d: Disk, check: (String) -> Unit = {}) {
         when (HostOs.current) {
             HostOs.WINDOWS -> {
                 val n = d.id.removePrefix("Disk ").trim().toInt()
+                run("powershell", "-NoProfile", "-NonInteractive", "-Command", "Update-HostStorageCache; Update-Disk -Number $n", timeoutSec = 60)
+                check("after the disk rescan")
                 run("powershell", "-NoProfile", "-NonInteractive", "-Command",
-                    "Update-HostStorageCache; Update-Disk -Number $n; " +
-                        "Get-Partition -DiskNumber $n | Where-Object { -not \$_.DriveLetter -and \$_.Type -ne 'Reserved' -and \$_.Size -gt 1MB } | Select-Object -First 1 | Add-PartitionAccessPath -AssignDriveLetter", timeoutSec = 60)
+                    "Get-Partition -DiskNumber $n | Where-Object { -not \$_.DriveLetter -and \$_.Type -ne 'Reserved' -and \$_.Size -gt 1MB } | Select-Object -First 1 | Add-PartitionAccessPath -AssignDriveLetter", timeoutSec = 60)
+                check("after the drive letter")
             }
             HostOs.MAC -> Unit // the GUI mounts it as the user, so the user can write to it
             HostOs.LINUX -> run("sh", "-c", "sync; partprobe ${d.path} 2>/dev/null; true")
