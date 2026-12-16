@@ -62,6 +62,8 @@ Needs Android 8.0 or newer and USB OTG. The phone's own card slot can't be writt
 3. Pick a system, an image and **your card** (only USB / SD readers are listed, never the disk the computer runs from), confirm the erase warning, and accept the system's administrator prompt when the write starts
 4. The DTB / screen tab then works on the card's boot partition as your computer shows it
 
+**No installation:** download **`R36SInstaller-Windows-portable.zip`**, unzip it anywhere (a USB stick works) and run `R36S Installer.exe` — it carries its own Java. On macOS, `R36SInstaller-macOS-*-app.zip` holds the app itself: unzip and drag it anywhere. Settings and downloads stay in your user profile, not next to the app.
+
 The installers are **not code-signed**: Windows SmartScreen says "Windows protected your PC" (More info → Run anyway); on macOS, right-click the app → Open the first time (or System Settings → Privacy & Security → Open Anyway). Writing a card needs administrator rights on both systems, which is why the prompt appears.
 
 ---

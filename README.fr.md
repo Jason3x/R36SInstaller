@@ -62,6 +62,8 @@ Il faut Android 8.0 ou plus récent et l'USB OTG. Le lecteur de carte du télép
 3. Choisissez un système, une image et **votre carte** (seuls les lecteurs USB / SD sont listés, jamais le disque de l'ordinateur), confirmez l'avertissement d'effacement, puis acceptez la demande d'autorisation administrateur au début de l'écriture
 4. L'onglet DTB / écran travaille ensuite sur la partition de démarrage de la carte telle que l'ordinateur la montre
 
+**Sans installation :** téléchargez **`R36SInstaller-Windows-portable.zip`**, décompressez-le où vous voulez (une clé USB convient) et lancez `R36S Installer.exe` — il embarque son propre Java. Sous macOS, `R36SInstaller-macOS-*-app.zip` contient l'application : décompressez et placez-la où vous voulez. Les réglages et téléchargements restent dans votre profil utilisateur, pas à côté de l'application.
+
 Les installateurs **ne sont pas signés** : Windows SmartScreen affiche « Windows a protégé votre ordinateur » (Informations complémentaires → Exécuter quand même) ; sous macOS, clic droit sur l'app → Ouvrir la première fois (ou Réglages Système → Confidentialité et sécurité → Ouvrir quand même). Écrire une carte demande les droits administrateur sur les deux systèmes, d'où la demande.
 
 ---
