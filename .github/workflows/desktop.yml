@@ -35,10 +35,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          build-root-directory: desktop
       - name: Unit tests
-        run: ./gradlew test
+        # Maven Central sometimes answers 429 (too many requests): one more try is enough
+        run: ./gradlew test || (sleep 60 && ./gradlew test)
 
   package:
     needs: test
@@ -68,13 +67,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          build-root-directory: desktop
 
       - name: Package
         working-directory: desktop
         shell: bash
-        run: ./gradlew ${{ matrix.task }}
+        run: ./gradlew ${{ matrix.task }} || (sleep 60 && ./gradlew ${{ matrix.task }})
 
       - name: Name the installer
         shell: bash
