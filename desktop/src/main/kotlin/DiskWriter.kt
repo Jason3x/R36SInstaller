@@ -3,7 +3,9 @@ package com.jason3x.r36sinstaller.desktop
 import com.jason3x.r36sinstaller.data.ImageReader
 import java.io.File
 import java.io.IOException
-import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
 import java.util.Properties
 
 /**
@@ -18,7 +20,9 @@ object DiskWriter {
     fun write(files: List<File>, name: String, device: File, verify: Boolean, cancelled: () -> Boolean, onProgress: (String, Long, Long) -> Unit): Long {
         var written = 0L
         ImageReader.open(files, name).use { img ->
-            RandomAccessFile(device, "rw").use { out ->
+            // FileChannel opens an existing file or device; RandomAccessFile "rw" asks Windows to create it
+            // when missing, which it refuses for \\.\PhysicalDriveN ("Paramètre incorrect")
+            FileChannel.open(device.toPath(), StandardOpenOption.WRITE).use { out ->
                 val buf = ByteArray(BUF)
                 while (true) {
                     if (cancelled()) throw IOException("CANCELLED")
@@ -27,12 +31,13 @@ object DiskWriter {
                     val last = n < buf.size
                     var len = n
                     if (len % SECTOR != 0) { len = (len + SECTOR - 1) / SECTOR * SECTOR; java.util.Arrays.fill(buf, n, len, 0) }
-                    out.write(buf, 0, len)
+                    val bb = ByteBuffer.wrap(buf, 0, len)
+                    while (bb.hasRemaining()) out.write(bb)
                     written += n
                     onProgress("write", img.compressedRead, img.compressedTotal)
                     if (last) break
                 }
-                runCatching { out.fd.sync() }
+                runCatching { out.force(true) }
             }
         }
         onProgress("write", 1, 1)
@@ -42,7 +47,7 @@ object DiskWriter {
 
     internal fun verify(files: List<File>, name: String, device: File, expected: Long, cancelled: () -> Boolean, onProgress: (String, Long, Long) -> Unit) {
         ImageReader.open(files, name).use { img ->
-            RandomAccessFile(device, "r").use { dev ->
+            FileChannel.open(device.toPath(), StandardOpenOption.READ).use { dev ->
                 val a = ByteArray(BUF); val b = ByteArray(BUF)
                 var pos = 0L
                 while (pos < expected) {
@@ -52,8 +57,9 @@ object DiskWriter {
                     if (n <= 0) throw IOException("The image ended early while checking")
                     // The device is read in whole sectors
                     val padded = (n + SECTOR - 1) / SECTOR * SECTOR
-                    dev.seek(pos)
-                    dev.readFully(b, 0, padded)
+                    dev.position(pos)
+                    val bb = ByteBuffer.wrap(b, 0, padded)
+                    while (bb.hasRemaining()) if (dev.read(bb) < 0) throw IOException("The card ended early while checking")
                     for (i in 0 until n) if (a[i] != b[i]) throw IOException("VERIFY_FAILED at byte ${pos + i}")
                     pos += n
                     onProgress("verify", img.compressedRead, img.compressedTotal)
