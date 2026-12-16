@@ -57,14 +57,14 @@ Needs Android 8.0 or newer and USB OTG. The phone's own card slot can't be writt
 
 ### 🖥️ Windows and macOS
 
-1. Download **`R36SInstaller-Windows.msi`** (Windows 10/11), or **`R36SInstaller-macOS-AppleSilicon.dmg`** / **`R36SInstaller-macOS-Intel.dmg`** (macOS) from the [releases page](../../releases/latest)
-2. Install it and open **R36S Installer**; plug in the card reader
+1. Download **`R36SInstaller-Windows-portable.zip`** (Windows 10/11), or **`R36SInstaller-macOS-AppleSilicon-app.zip`** / **`R36SInstaller-macOS-Intel-app.zip`** (macOS) from the [releases page](../../releases/latest)
+2. Unzip it anywhere (a USB stick works) and open **R36S Installer**; plug in the card reader. There is no installer: the app carries its own Java
 3. Pick a system, an image and **your card** (only USB / SD readers are listed, never the disk the computer runs from), confirm the erase warning, and accept the system's administrator prompt when the write starts
 4. The DTB / screen tab then works on the card's boot partition as your computer shows it
 
-**No installation:** download **`R36SInstaller-Windows-portable.zip`**, unzip it anywhere (a USB stick works) and run `R36S Installer.exe` — it carries its own Java. On macOS, `R36SInstaller-macOS-*-app.zip` holds the app itself: unzip and drag it anywhere. Settings and downloads stay in your user profile, not next to the app.
+On Windows run `R36S Installer.exe`; on macOS the zip holds the app itself, drag it anywhere. Settings and downloads stay in your user profile, not next to the app.
 
-The installers are **not code-signed**: Windows SmartScreen says "Windows protected your PC" (More info → Run anyway); on macOS, right-click the app → Open the first time (or System Settings → Privacy & Security → Open Anyway). Writing a card needs administrator rights on both systems, which is why the prompt appears.
+The apps are **not code-signed**: Windows SmartScreen says "Windows protected your PC" (More info → Run anyway); on macOS, right-click the app → Open the first time (or System Settings → Privacy & Security → Open Anyway). Writing a card needs administrator rights on both systems, which is why the prompt appears.
 
 ---
 
@@ -131,7 +131,7 @@ cd desktop
 
 The unit tests run on the JVM (unpacking, FAT handling, each system's flow on test cards); the ones that need cards are skipped without `TEST_CARDS`. `.github/workflows/build.yml` runs the tests and the build on every push, and a weekly workflow refreshes the bundled ArkOS4Clone console list.
 
-**Release:** pushing a tag `v*` builds the APK and creates the release with `R36SInstaller.apk` and its SHA-256; `.github/workflows/desktop.yml` adds the Windows `.msi` and the two macOS `.dmg` files to the same release. The `optimized` build is signed with the debug key so that it installs as is; Android only updates an app over the same key, so set your own keystore in `app/build.gradle.kts` before a release you mean to keep updating, and keep it outside the repository.
+**Release:** pushing a tag `v*` builds the APK and creates the release with `R36SInstaller.apk` and its SHA-256; `.github/workflows/desktop.yml` adds the portable Windows zip and the two macOS app zips to the same release. The `optimized` build is signed with the debug key so that it installs as is; Android only updates an app over the same key, so set your own keystore in `app/build.gradle.kts` before a release you mean to keep updating, and keep it outside the repository.
 
 ---
 

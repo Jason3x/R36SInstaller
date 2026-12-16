@@ -46,19 +46,10 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            task: packageMsi
-            glob: 'desktop/build/compose/binaries/main/msi/*.msi'
-            asset: R36SInstaller-Windows.msi
             portable: R36SInstaller-Windows-portable.zip
           - os: macos-latest
-            task: packageDmg
-            glob: 'desktop/build/compose/binaries/main/dmg/*.dmg'
-            asset: R36SInstaller-macOS-AppleSilicon.dmg
             portable: R36SInstaller-macOS-AppleSilicon-app.zip
           - os: macos-15-intel
-            task: packageDmg
-            glob: 'desktop/build/compose/binaries/main/dmg/*.dmg'
-            asset: R36SInstaller-macOS-Intel.dmg
             portable: R36SInstaller-macOS-Intel-app.zip
     runs-on: ${{ matrix.os }}
     permissions:
@@ -71,20 +62,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Package
-        working-directory: desktop
-        shell: bash
-        run: ./gradlew ${{ matrix.task }} || (sleep 60 && ./gradlew ${{ matrix.task }})
-
-      - name: Name the installer
-        shell: bash
-        run: |
-          f=$(ls ${{ matrix.glob }} | head -n 1)
-          cp "$f" "${{ matrix.asset }}"
-          ls -l "${{ matrix.asset }}"
-          (sha256sum "${{ matrix.asset }}" 2>/dev/null || shasum -a 256 "${{ matrix.asset }}") | tee "${{ matrix.asset }}.sha256"
-
-      # Portable version: the app folder with its own Java, no installer. Windows: unzip and run. macOS: the .app in a zip.
+      # Portable apps only (no installer): the app folder with its own Java. Windows: unzip and run. macOS: the .app in a zip.
       - name: Portable version
         shell: bash
         working-directory: desktop
@@ -107,10 +85,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.asset }}
+          name: ${{ matrix.portable }}
           path: |
-            ${{ matrix.asset }}
-            ${{ matrix.asset }}.sha256
             ${{ matrix.portable }}
             ${{ matrix.portable }}.sha256
 
@@ -123,4 +99,4 @@ jobs:
         run: |
           # The APK workflow may create the release at the same time: create it if missing, else just upload
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes || gh release view "$TAG" >/dev/null
-          gh release upload "$TAG" "${{ matrix.asset }}" "${{ matrix.asset }}.sha256" "${{ matrix.portable }}" "${{ matrix.portable }}.sha256" --clobber
+          gh release upload "$TAG" "${{ matrix.portable }}" "${{ matrix.portable }}.sha256" --clobber
