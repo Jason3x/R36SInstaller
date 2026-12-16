@@ -181,7 +181,7 @@ private fun WorkingStep(vm: MainViewModel) {
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         StepHeader(4, stringResource(label))
-        Muted(stringResource(R.string.r36_prepare_hint))
+        Muted(stringResource(if (vm.phase == Phase.PREPARE) R.string.r36_desktop_prepare_hint else R.string.r36_desktop_write_hint))
         Card {
             val frac = if (vm.total > 0) (vm.done.toFloat() / vm.total).coerceIn(0f, 1f) else null
             val bar = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(50))

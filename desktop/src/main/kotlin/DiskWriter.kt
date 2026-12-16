@@ -103,20 +103,35 @@ object WriterHelper {
     fun main(args: Array<String>) {
         val job = WriteJob.load(File(args[0]))
         val progress = job.progress
+        val logFile = File(progress.parentFile, "helper.log")
+        fun log(s: String) { runCatching { logFile.appendText("${java.time.LocalTime.now()} $s\n") } }
+        runCatching { logFile.delete() }
+        log("helper started: ${job.disk.path} (${job.disk.size} bytes), image ${job.name}, verify=${job.verify}; user=${System.getProperty("user.name")}")
         fun report(s: String) { runCatching { val t = File(progress.path + ".tmp"); t.writeText(s); t.renameTo(progress).also { if (!it) progress.writeText(s) } } }
         try {
             // Tests write to a plain file instead of a disk
             val testFile = System.getProperty("r36.testFileDevice") == "true"
             if (!testFile) {
+                report("prepare|0|0")
+                log("checking the target against the disk list")
                 val listed = Disks.list().firstOrNull { it.path == job.disk.path && it.size == job.disk.size }
                     ?: throw IOException("The target is not a removable disk any more: ${job.disk.path}")
+                log("target ok, releasing its volumes")
                 prepare(listed)
+                log("volumes released")
             }
             val dev = File(job.disk.path)
-            DiskWriter.write(job.files, job.name, dev, job.verify, { job.cancel.exists() }) { phase, d, t -> report("$phase|$d|$t") }
+            var first = true
+            DiskWriter.write(job.files, job.name, dev, job.verify, { job.cancel.exists() }) { phase, d, t ->
+                if (first) { first = false; log("first block written") }
+                report("$phase|$d|$t")
+            }
+            log("write and check finished")
             if (!testFile) finish(job.disk)
+            log("done")
             report("DONE")
         } catch (e: Exception) {
+            log("ERROR " + e.stackTraceToString())
             report("ERROR|" + (e.message ?: e.toString()).replace('\n', ' '))
             System.exit(1)
         }

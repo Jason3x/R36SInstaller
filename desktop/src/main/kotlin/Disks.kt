@@ -24,11 +24,19 @@ data class Disk(val id: String, val path: String, val label: String, val size: L
     val name: String get() = "$label · ${formatSize(size)} · $id"
 }
 
-/** Runs a command and returns its output, or null if it failed. */
+/**
+ * Runs a command and returns its output, or null if it failed or took longer than [timeoutSec].
+ * Its input is closed at once (PowerShell waits on an open input) and its output is read while it
+ * runs, so a command that hangs cannot hang us.
+ */
 internal fun run(vararg cmd: String, timeoutSec: Long = 30): String? = try {
-    val p = ProcessBuilder(*cmd).redirectErrorStream(false).start()
-    val out = p.inputStream.bufferedReader().readText()
-    if (!p.waitFor(timeoutSec, TimeUnit.SECONDS)) { p.destroyForcibly(); null } else if (p.exitValue() == 0) out else null
+    val p = ProcessBuilder(*cmd).start()
+    runCatching { p.outputStream.close() }
+    val out = StringBuilder()
+    val reader = Thread { runCatching { out.append(p.inputStream.bufferedReader().readText()) } }.apply { isDaemon = true; start() }
+    Thread { runCatching { p.errorStream.readBytes() } }.apply { isDaemon = true; start() }
+    if (!p.waitFor(timeoutSec, TimeUnit.SECONDS)) { p.destroyForcibly(); null }
+    else { reader.join(2000); if (p.exitValue() == 0) out.toString() else null }
 } catch (e: Exception) { null }
 
 object Disks {

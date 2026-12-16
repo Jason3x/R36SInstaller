@@ -13,4 +13,8 @@
     <string name="r36_desktop_pick_local_image">Image-Datei von diesem Computer verwenden</string>
     <string name="r36_desktop_about_text">Schreibt ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS oder AndR36oid über ein Kartenlesegerät auf eine microSD-Karte und stellt dann DTB oder Display der Konsole ein. Für Windows und macOS.</string>
     <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform und Material (Apache 2.0), XZ for Java (gemeinfrei).</string>
+    <string name="r36_desktop_prepare_hint">Warte auf das Schreibwerkzeug mit Administratorrechten (bestätigen Sie die Systemabfrage, falls sie erscheint). Karte nicht abziehen.</string>
+    <string name="r36_desktop_write_hint">Karte wird geschrieben. Nicht abziehen und die App nicht schließen, bis es fertig ist.</string>
+    <string name="r36_desktop_helper_silent">Das Schreibwerkzeug hat innerhalb einer Minute nicht geantwortet. Sein Protokoll sollte hier liegen: %1$s</string>
+    <string name="r36_desktop_no_helper_log">kein Protokoll des Werkzeugs unter %1$s: es wurde wohl nie gestartet</string>
 </resources>

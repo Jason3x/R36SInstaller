@@ -261,13 +261,17 @@ class MainViewModel {
         val cancel = File(tmp, "cancel").also { cancelFile = it }
         val jobFile = File(tmp, "job.properties")
         WriteJob(files, name, disk, verify, progress, cancel).save(jobFile)
-        withContext(Dispatchers.Main) { phase = Phase.WRITE; done = 0; total = -1 }
+        withContext(Dispatchers.Main) { phase = Phase.PREPARE; done = 0; total = -1 }
+        val started = System.currentTimeMillis()
         val p = Elevation.start(jobFile).also { writer = it }
         // The helper's console output is of no use; drain it so it never blocks
         Thread { runCatching { p.inputStream.readBytes() } }.apply { isDaemon = true }.start()
         try {
             while (p.isAlive) {
                 readProgress(progress)
+                // The helper reports as soon as it starts: nothing for a minute means it is stuck or never ran
+                if (!progress.exists() && System.currentTimeMillis() - started > 60_000)
+                    throw IOException(s("r36_desktop_helper_silent", File(tmp, "helper.log").absolutePath) + helperLog(tmp))
                 delay(300)
             }
             readProgress(progress)
@@ -278,10 +282,17 @@ class MainViewModel {
         val last = runCatching { progress.readText().trim() }.getOrDefault("")
         when {
             last == "DONE" -> Unit
-            last.startsWith("ERROR|") -> throw IOException(explain(last.removePrefix("ERROR|")))
+            last.startsWith("ERROR|") -> throw IOException(explain(last.removePrefix("ERROR|")) + helperLog(tmp))
             cancel.exists() -> throw CancellationException()
-            else -> throw IOException(s("r36_desktop_not_authorized"))
+            else -> throw IOException(s("r36_desktop_not_authorized") + helperLog(tmp))
         }
+    }
+
+    /** The last lines of what the helper wrote, to show with an error (and to send when asking for help). */
+    private fun helperLog(dir: File): String {
+        val f = File(dir, "helper.log")
+        val lines = runCatching { f.readLines().takeLast(6) }.getOrNull() ?: return "\n\n(" + s("r36_desktop_no_helper_log", f.absolutePath) + ")"
+        return "\n\n" + lines.joinToString("\n") + "\n" + f.absolutePath
     }
 
     private fun explain(m: String) = when {
@@ -294,7 +305,7 @@ class MainViewModel {
         val line = runCatching { f.readText().trim() }.getOrNull() ?: return
         val parts = line.split('|')
         if (parts.size != 3) return
-        val ph = when (parts[0]) { "write" -> Phase.WRITE; "verify" -> Phase.VERIFY; else -> return }
+        val ph = when (parts[0]) { "prepare" -> Phase.PREPARE; "write" -> Phase.WRITE; "verify" -> Phase.VERIFY; else -> return }
         val d = parts[1].toLongOrNull() ?: return
         val t = parts[2].toLongOrNull() ?: return
         withContext(Dispatchers.Main) { phase = ph; done = d; total = t }
