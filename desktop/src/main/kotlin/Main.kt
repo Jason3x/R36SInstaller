@@ -22,6 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.res.loadImageBitmap
+import androidx.compose.ui.res.useResource
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -38,7 +41,7 @@ import com.jason3x.r36sinstaller.ui.PillTabs
 import com.jason3x.r36sinstaller.ui.SecondButton
 import com.jason3x.r36sinstaller.ui.Title
 
-const val APP_VERSION = "1.0.2"
+const val APP_VERSION = "1.0.3"
 
 fun main(args: Array<String>) {
     // The elevated copy of the app: writes the card, shows no window
@@ -48,6 +51,7 @@ fun main(args: Array<String>) {
         Window(
             onCloseRequest = { vm.closeCard(); exitApplication() },
             title = "R36S Installer",
+            icon = remember { runCatching { BitmapPainter(useResource("icon.png", ::loadImageBitmap)) }.getOrNull() },
             state = rememberWindowState(size = DpSize(520.dp, 820.dp)),
         ) { AppTheme { App(vm) } }
     }
