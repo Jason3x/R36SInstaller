@@ -14,19 +14,66 @@ import java.nio.ByteBuffer
 /**
  * The card's boot partition (FAT12/16/32), with paths like "consoles/r36h/boot.ini".
  * Names are matched without regard to case, as FAT does.
+ *
+ * [FatBootFs] reads the partition itself from a raw disk (Android, through USB). The desktop app
+ * uses a folder instead: the card's boot partition as the operating system mounted it.
  */
-class BootFs(
+interface BootFs : AutoCloseable {
+    val partitionIndex: Int
+    /** The partition's name (volume label), e.g. "R36SBOOT" on a ZyperOS card. */
+    val label: String?
+
+    fun exists(path: String): Boolean
+    fun isDir(path: String): Boolean
+    fun isFile(path: String): Boolean
+    /** Names in a folder, "." and ".." left out. */
+    fun list(path: String = ""): List<String>
+    fun listDirs(path: String = ""): List<String>
+    fun listFiles(path: String = ""): List<String>
+    fun read(path: String): ByteArray
+    fun readText(path: String) = String(read(path), Charsets.UTF_8)
+    fun write(path: String, data: ByteArray)
+    fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))
+    fun delete(path: String)
+    fun copyFile(src: String, dst: String) = write(dst, read(src))
+
+    /** Copies a folder's content into [dst] (merged, files replaced). */
+    fun copyDirContents(src: String, dst: String, skip: (String) -> Boolean = { false }) {
+        for (name in list(src)) {
+            if (skip(name)) continue
+            val s = BootFs.join(src, name)
+            val d = BootFs.join(dst, name)
+            if (isDir(s)) copyDirContents(s, d) else copyFile(s, d)
+        }
+    }
+
+    /** Removes every file or folder a write cut short left damaged. Returns the paths removed. */
+    fun repairDamaged(): List<String>
+    /** Removes [path] if it is a damaged file. Returns true if it was removed. */
+    fun dropIfDamaged(path: String): Boolean
+    fun flush()
+
+    companion object {
+        fun join(a: String, b: String) = if (a.isEmpty()) b else "$a/$b"
+
+        /** Opens the first FAT partition of [raw] (the boot partition of every system here). */
+        fun open(raw: RawDisk): BootFs = FatBootFs.open(raw)
+    }
+}
+
+/** A file whose first cluster the FAT says is free: left by a write that was cut short. Its content is gone. */
+class DamagedFile(path: String) : IOException("$path is damaged (its clusters are free)")
+
+/** A FAT partition read straight from a raw disk. */
+class FatBootFs(
     private val fs: FileSystem,
-    val partitionIndex: Int,
+    override val partitionIndex: Int,
     private val disk: RawDisk? = null,
     private val device: de.waldheinz.fs.BlockDevice? = null,
-) : AutoCloseable {
+) : BootFs {
 
     /** For folders fat32-lib refuses (two names differing only by case): read them ourselves. */
     private val raw: RawFat? by lazy { device?.let { runCatching { RawFat(it) }.getOrNull() } }
-
-    /** A file whose first cluster the FAT says is free: left by a write that was cut short. Its content is gone. */
-    class DamagedFile(path: String) : IOException("$path is damaged (its clusters are free)")
 
     private inline fun <T> orRaw(lib: () -> T, fallback: (RawFat) -> T): T = try {
         lib()
@@ -70,19 +117,19 @@ class BootFs(
         return parent.getEntry(parts.last())
     }
 
-    fun exists(path: String) = isDir(path) || isFile(path)
-    fun isDir(path: String) = path.isEmpty() || orRaw({ entry(path)?.isDirectory == true }) { it.isDir(path) }
-    fun isFile(path: String) = orRaw({ entry(path)?.isFile == true }) { it.isFile(path) }
+    override fun exists(path: String) = isDir(path) || isFile(path)
+    override fun isDir(path: String) = path.isEmpty() || orRaw({ entry(path)?.isDirectory == true }) { it.isDir(path) }
+    override fun isFile(path: String) = orRaw({ entry(path)?.isFile == true }) { it.isFile(path) }
 
     /** Names in a folder, "." and ".." left out. */
-    fun list(path: String = ""): List<String> = orRaw({
+    override fun list(path: String): List<String> = orRaw({
         dir(path)?.iterator()?.asSequence()?.map { it.name }?.filter { it != "." && it != ".." }?.toList() ?: emptyList()
     }) { it.list(path) }
 
-    fun listDirs(path: String = "") = orRaw({ list(path).filter { entry(join(path, it))?.isDirectory == true } }) { it.listDirs(path) }
-    fun listFiles(path: String = "") = orRaw({ list(path).filter { entry(join(path, it))?.isFile == true } }) { it.listFiles(path) }
+    override fun listDirs(path: String) = orRaw({ list(path).filter { entry(BootFs.join(path, it))?.isDirectory == true } }) { it.listDirs(path) }
+    override fun listFiles(path: String) = orRaw({ list(path).filter { entry(BootFs.join(path, it))?.isFile == true } }) { it.listFiles(path) }
 
-    fun read(path: String): ByteArray = orRaw({
+    override fun read(path: String): ByteArray = orRaw({
         val f = entry(path)?.takeIf { it.isFile }?.let { e -> try { e.file } catch (x: IllegalArgumentException) { throw DamagedFile(path) } } ?: throw IOException("Missing $path")
         val buf = ByteBuffer.allocate(f.length.toInt())
         f.read(0, buf)
@@ -93,7 +140,7 @@ class BootFs(
      * Walks the whole card and removes every file or folder whose first cluster the FAT says is free (what a
      * write cut short leaves behind). Their content is already gone. Returns the paths removed.
      */
-    fun repairDamaged(): List<String> {
+    override fun repairDamaged(): List<String> {
         val removed = mutableListOf<String>()
         fun walk(path: String) {
             val d = dir(path) ?: return
@@ -101,8 +148,8 @@ class BootFs(
                 val name = e.name
                 if (name == "." || name == "..") continue
                 val ok = runCatching { if (e.isDirectory) e.directory else e.file }.isSuccess
-                if (!ok) { d.remove(name); removed += join(path, name) }
-                else if (e.isDirectory) walk(join(path, name))
+                if (!ok) { d.remove(name); removed += BootFs.join(path, name) }
+                else if (e.isDirectory) walk(BootFs.join(path, name))
             }
             d.flush()
         }
@@ -116,7 +163,7 @@ class BootFs(
      * Reading or backing it up would give garbage, and writing next to it would give it clusters that
      * belong to another file. Returns true if it was removed.
      */
-    fun dropIfDamaged(path: String): Boolean {
+    override fun dropIfDamaged(path: String): Boolean {
         val parts = split(path)
         val parent = dir(parts.dropLast(1).joinToString("/")) ?: return false
         val e = parent.getEntry(parts.last()) ?: return false
@@ -125,9 +172,9 @@ class BootFs(
         return true
     }
 
-    fun readText(path: String) = String(read(path), Charsets.UTF_8)
+    override fun readText(path: String) = String(read(path), Charsets.UTF_8)
 
-    fun write(path: String, data: ByteArray) {
+    override fun write(path: String, data: ByteArray) {
         val parts = split(path)
         val parent = dir(parts.dropLast(1).joinToString("/"), create = true) ?: throw IOException("No folder for $path")
         val name = parts.last()
@@ -146,29 +193,29 @@ class BootFs(
         parent.flush()
     }
 
-    fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))
+    override fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))
 
-    fun delete(path: String) {
+    override fun delete(path: String) {
         val parts = split(path)
         val parent = dir(parts.dropLast(1).joinToString("/")) ?: return
         val e = parent.getEntry(parts.last()) ?: return
         if (e.isDirectory) {
             val d = runCatching { e.directory }.getOrNull()
             if (d != null) for (child in d.iterator().asSequence().map { it.name }.filter { it != "." && it != ".." }.toList())
-                delete(join(path, child))
+                delete(BootFs.join(path, child))
         }
         parent.remove(parts.last())
         parent.flush()
     }
 
-    fun copyFile(src: String, dst: String) = write(dst, read(src))
+    override fun copyFile(src: String, dst: String) = write(dst, read(src))
 
     /** Copies a folder's content into [dst] (merged, files replaced). */
-    fun copyDirContents(src: String, dst: String, skip: (String) -> Boolean = { false }) {
+    override fun copyDirContents(src: String, dst: String, skip: (String) -> Boolean) {
         for (name in list(src)) {
             if (skip(name)) continue
-            val s = join(src, name)
-            val d = join(dst, name)
+            val s = BootFs.join(src, name)
+            val d = BootFs.join(dst, name)
             if (isDir(s)) {
                 dir(d, create = true)
                 copyDirContents(s, d)
@@ -177,14 +224,12 @@ class BootFs(
     }
 
     /** The partition's name (volume label), e.g. "R36SBOOT" on a ZyperOS card. */
-    val label: String? get() = runCatching { (fs as? de.waldheinz.fs.fat.FatFileSystem)?.volumeLabel?.trim() }.getOrNull()?.ifBlank { null }
+    override val label: String? get() = runCatching { (fs as? de.waldheinz.fs.fat.FatFileSystem)?.volumeLabel?.trim() }.getOrNull()?.ifBlank { null }
 
-    fun flush() { fs.flush(); disk?.sync() }
+    override fun flush() { fs.flush(); disk?.sync() }
     override fun close() { runCatching { fs.flush() }; runCatching { fs.close() }; runCatching { disk?.sync() } }
 
     companion object {
-        fun join(a: String, b: String) = if (a.isEmpty()) b else "$a/$b"
-
         /**
          * fat32-lib refuses a FAT whose two copies differ. Android (MIUI and others) checks and
          * mounts a freshly written card on its own, and its fsck marks the volume clean in the
@@ -201,8 +246,8 @@ class BootFs(
             try { ctor.newInstance(dev, false, true) } catch (t: java.lang.reflect.InvocationTargetException) { throw t.cause ?: t }
         }
 
-        /** Opens the first FAT partition of [disk] (the boot partition of every system here). */
-        fun open(raw: RawDisk): BootFs {
+        /** Opens the first FAT partition of [raw] (the boot partition of every system here). */
+        fun open(raw: RawDisk): FatBootFs {
             // Large USB transfers instead of one per 512-byte cluster
             val disk = CachedRawDisk(raw)
             val parts = PartitionTable.read(disk)
@@ -210,7 +255,7 @@ class BootFs(
             for (p in parts) {
                 val dev = PartitionDevice(disk, p.startBytes, p.lengthBytes)
                 val r = runCatching { openFat(dev) }
-                r.getOrNull()?.let { return BootFs(it, p.index, disk, dev) }
+                r.getOrNull()?.let { return FatBootFs(it, p.index, disk, dev) }
                 why += "p${p.index} ${p.type} @${p.startBytes / 512}: ${r.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName }}"
             }
             // A card formatted without a partition table
@@ -218,7 +263,7 @@ class BootFs(
             val fs = runCatching { openFat(whole) }.getOrNull()
                 ?: throw IOException("No FAT boot partition on this card (" +
                     (if (parts.isEmpty()) "no partition table, card ${disk.sizeBytes / (1 shl 20)} MB, block ${disk.blockSize}" else why.joinToString("; ")) + ")")
-            return BootFs(fs, 0, disk, whole)
+            return FatBootFs(fs, 0, disk, whole)
         }
     }
 }

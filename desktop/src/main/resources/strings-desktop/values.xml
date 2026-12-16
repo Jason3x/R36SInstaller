@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="r36_desktop_not_authorized">The write did not start: administrator permission was refused or the writer was closed.</string>
+    <string name="r36_desktop_verify_failed">The card does not hold what was written (verification failed). Try again, or use another card or reader.</string>
+    <string name="r36_desktop_not_mounted">The computer did not show the card\'s boot partition (no drive letter or mount point). Unplug the card, plug it in again and press "Open the card".</string>
+    <string name="r36_desktop_pick_disk">Choose the card to write</string>
+    <string name="r36_desktop_no_disk">No card found. Plug the microSD reader in and press Refresh.</string>
+    <string name="r36_desktop_admin_hint">Writing a card needs administrator permission: the system will ask for it once, when the write starts.</string>
+    <string name="r36_desktop_erase_title">Erase this card?</string>
+    <string name="r36_desktop_erase_body">Everything on %1$s (%2$s) will be erased and replaced by %3$s. Check that it is the right card: this cannot be undone.</string>
+    <string name="r36_desktop_erase_yes">Erase and write</string>
+    <string name="r36_desktop_open_hint">The card must be plugged in and shown by the computer (its small FAT partition, named for example BOOT or R36SBOOT).</string>
+    <string name="r36_desktop_pick_local_image">Use an image file from this computer</string>
+    <string name="r36_desktop_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS or AndR36oid to a microSD card through a card reader, then sets the console\'s DTB or panel. For Windows and macOS.</string>
+    <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform and Material (Apache 2.0), XZ for Java (public domain).</string>
+</resources>

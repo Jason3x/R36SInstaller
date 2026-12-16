@@ -1,12 +1,12 @@
-# R36S Installer — Android
+# R36S Installer — Android, Windows et macOS
 
-![Plateforme](https://img.shields.io/badge/Plateforme-Android-green)
+![Plateforme](https://img.shields.io/badge/Plateforme-Android%20%7C%20Windows%20%7C%20macOS-green)
 ![Systèmes](https://img.shields.io/badge/Syst%C3%A8mes-ArkOS4Clone%20%7C%20dArkOS4Clone%20%7C%20dArkOSen%20%7C%20ROCKNIX%20%7C%20ZyperOS%20%7C%20AndR36oid-blue)
-![Écriture](https://img.shields.io/badge/%C3%89criture%20USB-EtchDroid-orange)
+![Écriture](https://img.shields.io/badge/%C3%89criture%20Android-EtchDroid-orange)
 ![Licence](https://img.shields.io/badge/Licence-GPL--3.0-lightgrey)
 
 Installez **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS ou AndR36oid** sur une carte microSD directement depuis votre téléphone, puis réglez le DTB ou l'écran de votre console sur la carte : les étapes de l'outil de chaque système, sans ordinateur et sans root.
-Il suffit d'un lecteur de carte USB.
+Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Windows et macOS**.
 
 [🇬🇧 English version](README.md)
 
@@ -55,6 +55,15 @@ De gauche à droite : choix du système, puis l'onglet DTB et écran pour ROCKNI
 
 Il faut Android 8.0 ou plus récent et l'USB OTG. Le lecteur de carte du téléphone ne peut pas être écrit sans root : il faut un lecteur USB.
 
+### 🖥️ Windows et macOS
+
+1. Téléchargez **`R36SInstaller-Windows.msi`** (Windows 10/11), ou **`R36SInstaller-macOS-AppleSilicon.dmg`** / **`R36SInstaller-macOS-Intel.dmg`** (macOS) sur la [page des versions](../../releases/latest)
+2. Installez-la, ouvrez **R36S Installer** et branchez le lecteur de carte
+3. Choisissez un système, une image et **votre carte** (seuls les lecteurs USB / SD sont listés, jamais le disque de l'ordinateur), confirmez l'avertissement d'effacement, puis acceptez la demande d'autorisation administrateur au début de l'écriture
+4. L'onglet DTB / écran travaille ensuite sur la partition de démarrage de la carte telle que l'ordinateur la montre
+
+Les installateurs **ne sont pas signés** : Windows SmartScreen affiche « Windows a protégé votre ordinateur » (Informations complémentaires → Exécuter quand même) ; sous macOS, clic droit sur l'app → Ouvrir la première fois (ou Réglages Système → Confidentialité et sécurité → Ouvrir quand même). Écrire une carte demande les droits administrateur sur les deux systèmes, d'où la demande.
+
 ---
 
 ## 📋 Systèmes
@@ -95,6 +104,7 @@ Pas encore là : mettre à jour sur place une carte AndR36oid avec le nouveau pa
 | `app/src/main/java/io/github/jason3x/zyperflasher/` | Les ajouts de Jason3x à l'écriture d'EtchDroid (options comme l'interrupteur de vérification) |
 | `app/src/main/java/de/waldheinz/` | fat32-lib, avec une correction (voir [THIRD-PARTY.md](THIRD-PARTY.md)) |
 | `app/src/main/res/values*/r36_strings.xml` | Les textes de l'app en 41 langues |
+| `desktop/` | L'application Windows / macOS (Compose Desktop) : elle **réutilise le code de l'app Android** (`data/`, `dtb/`, l'écran DTB, les textes) en le copiant à la compilation, et ajoute la liste des disques, l'écriture en administrateur et l'écran d'installation |
 | `docs/` | [Notes de développement](docs/DEVELOPMENT.md) |
 
 ---
@@ -107,9 +117,19 @@ Pas encore là : mettre à jour sur place une carte AndR36oid avec le nouveau pa
 TEST_CARDS=$PWD/testcards ./gradlew testFossDebugUnitTest
 ```
 
+Application Windows / macOS (JDK 21 ; son propre projet Gradle dans `desktop/`) :
+
+```bash
+cd desktop
+./gradlew test             # écriture, liste des disques, textes
+./gradlew run              # ouvre l'application
+./gradlew packageMsi       # sous Windows (WiX 3 requis)  -> build/compose/binaries/main/msi
+./gradlew packageDmg       # sous macOS                   -> build/compose/binaries/main/dmg
+```
+
 Les tests unitaires tournent sur la JVM (décompression, FAT, déroulé de chaque système sur des cartes de test) ; ceux qui demandent des cartes sont ignorés sans `TEST_CARDS`. `.github/workflows/build.yml` lance les tests et la compilation à chaque push, et un workflow hebdomadaire rafraîchit la liste de consoles ArkOS4Clone embarquée.
 
-**Publier :** pousser un tag `v*` compile l'APK et crée la release avec `R36SInstaller.apk` et son SHA-256. Le build `optimized` est signé avec la clé de debug pour s'installer tel quel ; Android ne met à jour une app qu'avec la même clé, donc mettez votre propre keystore dans `app/build.gradle.kts` avant une version à maintenir, et gardez-la hors du dépôt.
+**Publier :** pousser un tag `v*` compile l'APK et crée la release avec `R36SInstaller.apk` et son SHA-256 ; `.github/workflows/desktop.yml` ajoute à la même release le `.msi` Windows et les deux `.dmg` macOS. Le build `optimized` est signé avec la clé de debug pour s'installer tel quel ; Android ne met à jour une app qu'avec la même clé, donc mettez votre propre keystore dans `app/build.gradle.kts` avant une version à maintenir, et gardez-la hors du dépôt.
 
 ---
 
@@ -130,7 +150,8 @@ R36S Installer est un logiciel libre publié sous **[GPL-3.0](LICENSE)**.
 | [libaums](https://github.com/magnusja/libaums) | Apache-2.0 | Accès au stockage de masse USB |
 | [fat32-lib](https://github.com/waldheinz/fat32-lib) | LGPL-2.1 | Intégrée, avec une correction |
 | [XZ for Java](https://tukaani.org/xz/java.html) | 0BSD / domaine public | Décompression `.img.xz` |
-| Jetpack Compose, Material 3, AndroidX, Coil, Lottie | Apache-2.0 | Interface |
+| Jetpack Compose, Material 3, AndroidX, Coil, Lottie | Apache-2.0 | Interface (Android) |
+| Compose Multiplatform | Apache-2.0 | Interface (Windows / macOS) |
 
 Tout ce dont l'app est faite est listé dans [THIRD-PARTY.md](THIRD-PARTY.md).
 

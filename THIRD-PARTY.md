@@ -53,6 +53,7 @@ them, not to the app.
 | [Coil](https://github.com/coil-kt/coil) (compose, gif) | 2.7.0 | Apache 2.0 |
 | [Lottie for Compose](https://github.com/airbnb/lottie-android) | 6.7.1 | Apache 2.0 |
 | AndroidX: Activity, Core KTX, Lifecycle, LocalBroadcastManager, ConstraintLayout | see `libs.versions.toml` | Apache 2.0 |
+| [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) (Windows / macOS app) | 1.13.0 | Apache 2.0 |
 | Jetpack Compose (BOM 2026.06.00), Material 3, Material icons, Material Components | see `libs.versions.toml` | Apache 2.0 |
 | kotlinx.coroutines | 1.11.0 | Apache 2.0 |
 | Kotlin | 2.4.21 | Apache 2.0 |

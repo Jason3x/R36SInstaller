@@ -1,0 +1,103 @@
+name: Build Windows and macOS apps
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+    paths:
+      - 'desktop/**'
+      - 'app/src/main/java/**'
+      - 'app/src/main/res/values*/r36_strings.xml'
+      - 'app/src/main/assets/clone_consoles.go'
+      - '.github/workflows/desktop.yml'
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'app/src/main/java/**'
+      - '.github/workflows/desktop.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the apps to (for example v1.0). Leave empty to only build.'
+        required: false
+        type: string
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: desktop
+      - name: Unit tests
+        run: ./gradlew test
+
+  package:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            task: packageMsi
+            glob: 'desktop/build/compose/binaries/main/msi/*.msi'
+            asset: R36SInstaller-Windows.msi
+          - os: macos-latest
+            task: packageDmg
+            glob: 'desktop/build/compose/binaries/main/dmg/*.dmg'
+            asset: R36SInstaller-macOS-AppleSilicon.dmg
+          - os: macos-15-intel
+            task: packageDmg
+            glob: 'desktop/build/compose/binaries/main/dmg/*.dmg'
+            asset: R36SInstaller-macOS-Intel.dmg
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: desktop
+
+      - name: Package
+        working-directory: desktop
+        shell: bash
+        run: ./gradlew ${{ matrix.task }}
+
+      - name: Name the installer
+        shell: bash
+        run: |
+          f=$(ls ${{ matrix.glob }} | head -n 1)
+          cp "$f" "${{ matrix.asset }}"
+          ls -l "${{ matrix.asset }}"
+          (sha256sum "${{ matrix.asset }}" 2>/dev/null || shasum -a 256 "${{ matrix.asset }}") | tee "${{ matrix.asset }}.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            ${{ matrix.asset }}
+            ${{ matrix.asset }}.sha256
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag != '' && inputs.tag || github.ref_name }}
+        run: |
+          # The APK workflow may create the release at the same time: create it if missing, else just upload
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes || gh release view "$TAG" >/dev/null
+          gh release upload "$TAG" "${{ matrix.asset }}" "${{ matrix.asset }}.sha256" --clobber

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="r36_desktop_not_authorized">La escritura no empezó: se rechazó el permiso de administrador o se cerró la herramienta de escritura.</string>
+    <string name="r36_desktop_verify_failed">La tarjeta no contiene lo escrito (falló la verificación). Inténtelo de nuevo o use otra tarjeta u otro lector.</string>
+    <string name="r36_desktop_not_mounted">El ordenador no muestra la partición de arranque de la tarjeta (sin letra de unidad ni punto de montaje). Desconecte la tarjeta, vuelva a conectarla y pulse «Abrir la tarjeta».</string>
+    <string name="r36_desktop_pick_disk">Elija la tarjeta que escribir</string>
+    <string name="r36_desktop_no_disk">No se encontró ninguna tarjeta. Conecte el lector microSD y pulse Actualizar.</string>
+    <string name="r36_desktop_admin_hint">Escribir una tarjeta requiere permiso de administrador: el sistema lo pedirá una vez, al empezar la escritura.</string>
+    <string name="r36_desktop_erase_title">¿Borrar esta tarjeta?</string>
+    <string name="r36_desktop_erase_body">Todo lo que hay en %1$s (%2$s) se borrará y se sustituirá por %3$s. Compruebe que es la tarjeta correcta: no se puede deshacer.</string>
+    <string name="r36_desktop_erase_yes">Borrar y escribir</string>
+    <string name="r36_desktop_open_hint">La tarjeta debe estar conectada y visible en el ordenador (su pequeña partición FAT, llamada por ejemplo BOOT o R36SBOOT).</string>
+    <string name="r36_desktop_pick_local_image">Usar un archivo de imagen de este ordenador</string>
+    <string name="r36_desktop_about_text">Escribe ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS o AndR36oid en una tarjeta microSD mediante un lector y después ajusta el DTB o la pantalla de la consola. Para Windows y macOS.</string>
+    <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform y Material (Apache 2.0), XZ for Java (dominio público).</string>
+</resources>

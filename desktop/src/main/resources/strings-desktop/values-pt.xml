@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="r36_desktop_not_authorized">A gravação não começou: a permissão de administrador foi recusada ou a ferramenta de gravação foi fechada.</string>
+    <string name="r36_desktop_verify_failed">O cartão não contém o que foi gravado (a verificação falhou). Tente de novo ou use outro cartão ou leitor.</string>
+    <string name="r36_desktop_not_mounted">O computador não mostra a partição de arranque do cartão (sem letra de unidade nem ponto de montagem). Desligue o cartão, volte a ligá-lo e prima «Abrir o cartão».</string>
+    <string name="r36_desktop_pick_disk">Escolha o cartão a gravar</string>
+    <string name="r36_desktop_no_disk">Nenhum cartão encontrado. Ligue o leitor microSD e prima Atualizar.</string>
+    <string name="r36_desktop_admin_hint">Gravar um cartão exige permissão de administrador: o sistema pede-a uma só vez, no início da gravação.</string>
+    <string name="r36_desktop_erase_title">Apagar este cartão?</string>
+    <string name="r36_desktop_erase_body">Tudo o que está em %1$s (%2$s) será apagado e substituído por %3$s. Confirme que é o cartão certo: não é possível desfazer.</string>
+    <string name="r36_desktop_erase_yes">Apagar e gravar</string>
+    <string name="r36_desktop_open_hint">O cartão deve estar ligado e visível no computador (a sua pequena partição FAT, chamada por exemplo BOOT ou R36SBOOT).</string>
+    <string name="r36_desktop_pick_local_image">Usar um ficheiro de imagem deste computador</string>
+    <string name="r36_desktop_about_text">Grava ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS ou AndR36oid num cartão microSD através de um leitor e depois ajusta o DTB ou o ecrã da consola. Para Windows e macOS.</string>
+    <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform e Material (Apache 2.0), XZ for Java (domínio público).</string>
+</resources>

@@ -1,12 +1,12 @@
-# R36S Installer — Android
+# R36S Installer — Android, Windows and macOS
 
-![Platform](https://img.shields.io/badge/Platform-Android-green)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20macOS-green)
 ![Systems](https://img.shields.io/badge/Systems-ArkOS4Clone%20%7C%20dArkOS4Clone%20%7C%20dArkOSen%20%7C%20ROCKNIX%20%7C%20ZyperOS%20%7C%20AndR36oid-blue)
-![Writer](https://img.shields.io/badge/USB%20writer-EtchDroid-orange)
+![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
 
 Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
-All you need is a USB card reader.
+All you need is a USB card reader. The same app also exists for **Windows and macOS**.
 
 [🇫🇷 Version française](README.fr.md)
 
@@ -55,6 +55,15 @@ From left to right: system choice, then the DTB and screen tab for ROCKNIX, Zype
 
 Needs Android 8.0 or newer and USB OTG. The phone's own card slot can't be written without root: it has to be a USB reader.
 
+### 🖥️ Windows and macOS
+
+1. Download **`R36SInstaller-Windows.msi`** (Windows 10/11), or **`R36SInstaller-macOS-AppleSilicon.dmg`** / **`R36SInstaller-macOS-Intel.dmg`** (macOS) from the [releases page](../../releases/latest)
+2. Install it and open **R36S Installer**; plug in the card reader
+3. Pick a system, an image and **your card** (only USB / SD readers are listed, never the disk the computer runs from), confirm the erase warning, and accept the system's administrator prompt when the write starts
+4. The DTB / screen tab then works on the card's boot partition as your computer shows it
+
+The installers are **not code-signed**: Windows SmartScreen says "Windows protected your PC" (More info → Run anyway); on macOS, right-click the app → Open the first time (or System Settings → Privacy & Security → Open Anyway). Writing a card needs administrator rights on both systems, which is why the prompt appears.
+
 ---
 
 ## 📋 Systems
@@ -95,6 +104,7 @@ Not here yet: updating an AndR36oid card in place with the new partition layout 
 | `app/src/main/java/io/github/jason3x/zyperflasher/` | Jason3x's additions to EtchDroid's writer (options such as the verification switch) |
 | `app/src/main/java/de/waldheinz/` | fat32-lib, with one fix (see [THIRD-PARTY.md](THIRD-PARTY.md)) |
 | `app/src/main/res/values*/r36_strings.xml` | The app's texts in 41 languages |
+| `desktop/` | The Windows / macOS app (Compose Desktop): it **reuses the Android app's code** (`data/`, `dtb/`, the DTB screen, the texts) by copying it at build time, and adds the disk list, the administrator writer and the install screen |
 | `docs/` | [Development notes](docs/DEVELOPMENT.md) |
 
 ---
@@ -107,9 +117,19 @@ Not here yet: updating an AndR36oid card in place with the new partition layout 
 TEST_CARDS=$PWD/testcards ./gradlew testFossDebugUnitTest
 ```
 
+Windows / macOS app (JDK 21; its own Gradle project in `desktop/`):
+
+```bash
+cd desktop
+./gradlew test             # writer, disk lists, texts
+./gradlew run              # opens the app
+./gradlew packageMsi       # on Windows (needs WiX 3)  -> build/compose/binaries/main/msi
+./gradlew packageDmg       # on macOS                   -> build/compose/binaries/main/dmg
+```
+
 The unit tests run on the JVM (unpacking, FAT handling, each system's flow on test cards); the ones that need cards are skipped without `TEST_CARDS`. `.github/workflows/build.yml` runs the tests and the build on every push, and a weekly workflow refreshes the bundled ArkOS4Clone console list.
 
-**Release:** pushing a tag `v*` builds the APK and creates the release with `R36SInstaller.apk` and its SHA-256. The `optimized` build is signed with the debug key so that it installs as is; Android only updates an app over the same key, so set your own keystore in `app/build.gradle.kts` before a release you mean to keep updating, and keep it outside the repository.
+**Release:** pushing a tag `v*` builds the APK and creates the release with `R36SInstaller.apk` and its SHA-256; `.github/workflows/desktop.yml` adds the Windows `.msi` and the two macOS `.dmg` files to the same release. The `optimized` build is signed with the debug key so that it installs as is; Android only updates an app over the same key, so set your own keystore in `app/build.gradle.kts` before a release you mean to keep updating, and keep it outside the repository.
 
 ---
 
@@ -130,7 +150,8 @@ R36S Installer is free software released under the **[GPL-3.0](LICENSE)**.
 | [libaums](https://github.com/magnusja/libaums) | Apache-2.0 | USB mass storage access |
 | [fat32-lib](https://github.com/waldheinz/fat32-lib) | LGPL-2.1 | Vendored, with one fix |
 | [XZ for Java](https://tukaani.org/xz/java.html) | 0BSD / public domain | `.img.xz` decompression |
-| Jetpack Compose, Material 3, AndroidX, Coil, Lottie | Apache-2.0 | UI |
+| Jetpack Compose, Material 3, AndroidX, Coil, Lottie | Apache-2.0 | UI (Android) |
+| Compose Multiplatform | Apache-2.0 | UI (Windows / macOS) |
 
 Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
