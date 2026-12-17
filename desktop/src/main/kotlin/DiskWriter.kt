@@ -66,7 +66,8 @@ object DiskWriter {
         ImageReader.open(files, name).use { img ->
             // FileChannel opens an existing file or device; RandomAccessFile "rw" asks Windows to create it
             // when missing, which it refuses for \\.\PhysicalDriveN ("Paramètre incorrect")
-            openDevice(device.path, StandardOpenOption.WRITE).use { out ->
+            var out = openDevice(device.path, StandardOpenOption.WRITE)
+            try {
                 val buf = ByteArray(BUF)
                 while (true) {
                     if (cancelled()) throw IOException("CANCELLED")
@@ -75,14 +76,26 @@ object DiskWriter {
                     val last = n < buf.size
                     var len = n
                     if (len % SECTOR != 0) { len = (len + SECTOR - 1) / SECTOR * SECTOR; java.util.Arrays.fill(buf, n, len, 0) }
-                    val bb = ByteBuffer.wrap(buf, 0, len)
-                    while (bb.hasRemaining()) out.write(bb)
+                    // Right after the disk was cleared Windows can still answer "device not ready" for a moment:
+                    // the first block is tried again, with the device reopened, for up to about 40 seconds
+                    var tries = 0
+                    while (true) {
+                        val bb = ByteBuffer.wrap(buf, 0, len)
+                        try { while (bb.hasRemaining()) out.write(bb); break }
+                        catch (e: IOException) {
+                            if (written != 0L || device.isFile || ++tries > 40 || cancelled()) throw e
+                            logger("first block refused (${e.message}), try $tries of 40")
+                            runCatching { out.close() }
+                            Thread.sleep(1000)
+                            out = openDevice(device.path, StandardOpenOption.WRITE)
+                        }
+                    }
                     written += n
                     onProgress("write", img.compressedRead, img.compressedTotal)
                     if (last) break
                 }
                 runCatching { out.force(true) }
-            }
+            } finally { runCatching { out.close() } }
         }
         onProgress("write", 1, 1)
         if (verify) verify(files, name, device, written, cancelled, onProgress)
@@ -222,6 +235,16 @@ object WriterHelper {
                     "Set-Disk -Number $n -IsOffline \$false -ErrorAction SilentlyContinue; " +
                         "Clear-Disk -Number $n -RemoveData -RemoveOEM -Confirm:\$false -ErrorAction Stop", timeoutSec = 90)
                 log("Clear-Disk exit $c1: ${o1.trim().take(400)}")
+                // The disk is rescanned after the clean: wait until it is online and answers before writing
+                var ready = false
+                for (i in 1..30) {
+                    val st = run("powershell", "-NoProfile", "-NonInteractive", "-Command",
+                        "Set-Disk -Number $n -IsOffline \$false -ErrorAction SilentlyContinue; (Get-Disk -Number $n).IsOffline", timeoutSec = 30)?.trim()
+                    if (st.equals("False", true)) { ready = true; break }
+                    Thread.sleep(1000)
+                }
+                log("disk online after the clean: $ready")
+                Thread.sleep(2000)
                 if (c1 != 0) {
                     val script = File.createTempFile("r36diskpart", ".txt").apply { writeText("select disk $n\r\nclean\r\n"); deleteOnExit() }
                     val (c2, o2) = runFull("diskpart", "/s", script.absolutePath, timeoutSec = 60)
