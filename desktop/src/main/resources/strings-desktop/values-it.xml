@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="r36_desktop_not_authorized">La scrittura non è partita: il permesso di amministratore è stato negato o lo strumento di scrittura è stato chiuso.</string>
+    <string name="r36_desktop_verify_failed">La scheda non contiene quanto scritto (verifica fallita). Riprova, oppure usa un\'altra scheda o un altro lettore.</string>
+    <string name="r36_desktop_not_mounted">Il computer non mostra la partizione di avvio della scheda (nessuna lettera di unità né punto di montaggio). Scollega la scheda, ricollegala e premi «Apri la scheda».</string>
+    <string name="r36_desktop_pick_disk">Scegli la scheda da scrivere</string>
+    <string name="r36_desktop_no_disk">Nessuna scheda trovata. Collega il lettore microSD e premi Aggiorna.</string>
+    <string name="r36_desktop_admin_hint">Scrivere una scheda richiede il permesso di amministratore: il sistema lo chiederà una volta, all\'inizio della scrittura.</string>
+    <string name="r36_desktop_erase_title">Cancellare questa scheda?</string>
+    <string name="r36_desktop_erase_body">Tutto ciò che si trova su %1$s (%2$s) verrà cancellato e sostituito da %3$s. Controlla che sia la scheda giusta: non si può annullare.</string>
+    <string name="r36_desktop_erase_yes">Cancella e scrivi</string>
+    <string name="r36_desktop_open_hint">La scheda deve essere collegata e visibile nel computer (la sua piccola partizione FAT, chiamata ad esempio BOOT o R36SBOOT).</string>
+    <string name="r36_desktop_pick_local_image">Usa un file immagine di questo computer</string>
+    <string name="r36_desktop_about_text">Scrive ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS o AndR36oid su una scheda microSD tramite un lettore e poi imposta il DTB o lo schermo della console. Per Windows e macOS.</string>
+    <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform e Material (Apache 2.0), XZ for Java (pubblico dominio).</string>
+    <string name="r36_desktop_prepare_hint">In attesa dello strumento di scrittura da amministratore (accetta la richiesta del sistema se compare). Non scollegare la scheda.</string>
+    <string name="r36_desktop_write_hint">Scrittura della scheda. Non scollegarla né chiudere l\'app finché non ha finito.</string>
+    <string name="r36_desktop_helper_silent">Lo strumento di scrittura non ha risposto entro un minuto. Il suo registro dovrebbe trovarsi qui: %1$s</string>
+    <string name="r36_desktop_no_helper_log">nessun registro dello strumento in %1$s: probabilmente non si è mai avviato</string>
+</resources>

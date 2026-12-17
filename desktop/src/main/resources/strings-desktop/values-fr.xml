@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="r36_desktop_not_authorized">L\'écriture n\'a pas démarré : l\'autorisation administrateur a été refusée ou l\'outil d\'écriture a été fermé.</string>
+    <string name="r36_desktop_verify_failed">La carte ne contient pas ce qui a été écrit (la vérification a échoué). Réessayez, ou utilisez une autre carte ou un autre lecteur.</string>
+    <string name="r36_desktop_not_mounted">L\'ordinateur n\'affiche pas la partition de démarrage de la carte (pas de lettre de lecteur ni de point de montage). Débranchez la carte, rebranchez-la et appuyez sur « Ouvrir la carte ».</string>
+    <string name="r36_desktop_pick_disk">Choisissez la carte à écrire</string>
+    <string name="r36_desktop_no_disk">Aucune carte trouvée. Branchez le lecteur microSD et appuyez sur Actualiser.</string>
+    <string name="r36_desktop_admin_hint">Écrire une carte demande l\'autorisation administrateur : le système la demandera une seule fois, au début de l\'écriture.</string>
+    <string name="r36_desktop_erase_title">Effacer cette carte ?</string>
+    <string name="r36_desktop_erase_body">Tout ce qui se trouve sur %1$s (%2$s) sera effacé et remplacé par %3$s. Vérifiez que c\'est la bonne carte : c\'est irréversible.</string>
+    <string name="r36_desktop_erase_yes">Effacer et écrire</string>
+    <string name="r36_desktop_open_hint">La carte doit être branchée et visible dans l\'ordinateur (sa petite partition FAT, nommée par exemple BOOT ou R36SBOOT).</string>
+    <string name="r36_desktop_pick_local_image">Utiliser un fichier image de cet ordinateur</string>
+    <string name="r36_desktop_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS ou AndR36oid sur une carte microSD via un lecteur de cartes, puis règle le DTB ou l\'écran de la console. Pour Windows et macOS.</string>
+    <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform et Material (Apache 2.0), XZ for Java (domaine public).</string>
+    <string name="r36_desktop_prepare_hint">En attente de l\'outil d\'écriture en administrateur (acceptez la demande du système si elle s\'affiche). Ne débranchez pas la carte.</string>
+    <string name="r36_desktop_write_hint">Écriture de la carte. Ne la débranchez pas et ne fermez pas l\'application avant la fin.</string>
+    <string name="r36_desktop_helper_silent">L\'outil d\'écriture n\'a pas répondu en une minute. Son journal devrait se trouver ici : %1$s</string>
+    <string name="r36_desktop_no_helper_log">pas de journal de l\'outil à %1$s : il ne s\'est probablement jamais lancé</string>
+</resources>
