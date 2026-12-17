@@ -46,11 +46,11 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            portable: R36SInstaller-Windows-portable.zip
+            asset: R36SInstaller-Windows-portable.zip
           - os: macos-latest
-            portable: R36SInstaller-macOS-AppleSilicon-app.zip
+            asset: R36SInstaller-macOS-AppleSilicon.dmg
           - os: macos-15-intel
-            portable: R36SInstaller-macOS-Intel-app.zip
+            asset: R36SInstaller-macOS-Intel.dmg
     runs-on: ${{ matrix.os }}
     permissions:
       contents: write
@@ -62,33 +62,43 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
 
-      # Portable apps only (no installer): the app folder with its own Java. Windows: unzip and run. macOS: the .app in a zip.
-      - name: Portable version
+      # Windows: the app folder with its own Java, in a zip (no installer): unzip and run R36S Installer.exe
+      - name: Windows app
+        if: runner.os == 'Windows'
         shell: bash
         working-directory: desktop
         run: |
           ./gradlew createDistributable || (sleep 60 && ./gradlew createDistributable)
           cd build/compose/binaries/main/app
           ls
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            # The runtime must be complete: the launcher looks for runtime/bin/server/jvm.dll
-            ls "R36S Installer/runtime/bin/server/jvm.dll" || echo "::warning::jvm.dll not at runtime/bin/server"
-            # Python's zip keeps forward slashes and every file (Compress-Archive of Windows PowerShell 5.1 does not)
-            python -m zipfile -c "$GITHUB_WORKSPACE/${{ matrix.portable }}" "R36S Installer"
-            python -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); print(len(n),'files in the zip', 'jvm.dll present' if any(x.lower()=='r36s installer/runtime/bin/server/jvm.dll' for x in n) else 'JVM.DLL MISSING')" "$GITHUB_WORKSPACE/${{ matrix.portable }}"
-          else
-            ditto -c -k --sequesterRsrc --keepParent "R36S Installer.app" "$GITHUB_WORKSPACE/${{ matrix.portable }}"
-          fi
-          cd "$GITHUB_WORKSPACE"
-          ls -l "${{ matrix.portable }}"
-          (sha256sum "${{ matrix.portable }}" 2>/dev/null || shasum -a 256 "${{ matrix.portable }}") | tee "${{ matrix.portable }}.sha256"
+          # The runtime must be complete: the launcher looks for runtime/bin/server/jvm.dll
+          ls "R36S Installer/runtime/bin/server/jvm.dll" || echo "::warning::jvm.dll not at runtime/bin/server"
+          # Python's zip keeps forward slashes and every file (Compress-Archive of Windows PowerShell 5.1 does not)
+          python -m zipfile -c "$GITHUB_WORKSPACE/${{ matrix.asset }}" "R36S Installer"
+          python -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); print(len(n),'files in the zip', 'jvm.dll present' if any(x.lower()=='r36s installer/runtime/bin/server/jvm.dll' for x in n) else 'JVM.DLL MISSING')" "$GITHUB_WORKSPACE/${{ matrix.asset }}"
+
+      # macOS: one disk image per processor
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: desktop
+        run: |
+          ./gradlew packageDmg || (sleep 60 && ./gradlew packageDmg)
+          f=$(ls build/compose/binaries/main/dmg/*.dmg | head -n 1)
+          cp "$f" "$GITHUB_WORKSPACE/${{ matrix.asset }}"
+
+      - name: Checksum
+        shell: bash
+        run: |
+          ls -l "${{ matrix.asset }}"
+          (sha256sum "${{ matrix.asset }}" 2>/dev/null || shasum -a 256 "${{ matrix.asset }}") | tee "${{ matrix.asset }}.sha256"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.portable }}
+          name: ${{ matrix.asset }}
           path: |
-            ${{ matrix.portable }}
-            ${{ matrix.portable }}.sha256
+            ${{ matrix.asset }}
+            ${{ matrix.asset }}.sha256
 
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
@@ -99,4 +109,4 @@ jobs:
         run: |
           # The APK workflow may create the release at the same time: create it if missing, else just upload
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes || gh release view "$TAG" >/dev/null
-          gh release upload "$TAG" "${{ matrix.portable }}" "${{ matrix.portable }}.sha256" --clobber
+          gh release upload "$TAG" "${{ matrix.asset }}" "${{ matrix.asset }}.sha256" --clobber
