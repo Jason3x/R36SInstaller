@@ -30,6 +30,15 @@ Copyright 2014-2019 magnusja, under the Apache License 2.0, with its notice in t
   `r36s.rs` online, with a built-in copy for offline use. The names ZyperOS and Zyper, the
   mascot and the logos are trademarks; none of its artwork is in the app.
 
+## Zenith
+
+Zenith ([zenmode-adri/Zenith](https://github.com/zenmode-adri/Zenith)) is an unofficial fork of AURKNIX
+(lcdyk0517 and KK / AveyondFly), itself a fork of ROCKNIX, under GPL-2.0 (see its `LICENSE.md` and
+`CREDITS.md`). `app/src/main/assets/zenith_catalog.json` reproduces the list of consoles of its DTB
+Selector (names and `.dtb` file names, 86 models), reduced to the English names. The DTB step follows
+what that tool does (the `FDT` line of `extlinux.conf`); no code is copied. The images are downloaded
+from Zenith's releases and never bundled.
+
 ## AndR36oid
 
 The AndR36oid support (profile list on BOOT, profile files, hotfixes, kernel updates) follows the
@@ -38,7 +47,7 @@ team, GPL-3.0. No code is copied: it is rewritten in Kotlin from its source.
 
 ## Systems that are only downloaded
 
-ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS and AndR36oid
+ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith and AndR36oid
 images are downloaded from their authors' releases and never bundled. Their licenses apply to
 them, not to the app.
 

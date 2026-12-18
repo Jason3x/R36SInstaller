@@ -1,11 +1,11 @@
 # R36S Installer — Android, Windows and macOS
 
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20macOS-green)
-![Systems](https://img.shields.io/badge/Systems-ArkOS4Clone%20%7C%20dArkOS4Clone%20%7C%20dArkOSen%20%7C%20ROCKNIX%20%7C%20ZyperOS%20%7C%20AndR36oid-blue)
+![Systems](https://img.shields.io/badge/Systems-ArkOS4Clone%20%7C%20dArkOS4Clone%20%7C%20dArkOSen%20%7C%20ROCKNIX%20%7C%20ZyperOS%20%7C%20Zenith%20%7C%20AndR36oid-blue)
 ![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
 
-Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
+Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
 All you need is a USB card reader. The same app also exists for **Windows and macOS**.
 
 [🇫🇷 Version française](README.fr.md)
@@ -14,12 +14,12 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 
 ## ✨ Features
 
-- 🎮 **Six systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS and AndR36oid, with the card images for the R36S family
+- 🎮 **Seven systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith and AndR36oid, with the card images for the R36S family
 - ⬇️ **Latest release, checked** — downloaded from the system's GitHub repository (resumable), SHA-256 verified when the release publishes one
 - 💾 **Write over USB (OTG)** — no root, written and read back to catch a faulty card or reader (the check can be switched off)
 - 📦 **Image never unpacked on the phone** — `.img`, `.img.xz`, `.img.gz`, `.zip`, `.7z` and split archives (`.7z.001`, …) are decompressed on the fly, so only the download needs room (4.3 GB for ArkOS4Clone instead of 17 GB)
 - 🖥️ **DTB and screen, right after the write** — the app opens the card's boot partition, recognises the system and offers that system's own flow. It also works on a card that is already written
-- 🧪 **Pre-releases** — ZyperOS and AndR36oid can show them with a switch
+- 🧪 **Pre-releases** — ZyperOS and AndR36oid can show them with a switch, and Zenith shows its **beta versions** with its own switch
 - 🛡️ **Every change is confirmed** — a message names what is about to be written
 - 🧰 **Repair the card** — removes the files a cut-short write left damaged (`cluster N is free`)
 - 🔌 **Unplug-proof** — unplugging and replugging the reader is recovered from
@@ -75,6 +75,7 @@ The apps are **not code-signed**: Windows SmartScreen says "Windows protected yo
 | **ArkOS4Clone / dArkOS4Clone** | `lcdyk0517/arkos4clone` | `dtbTools`' flow: console picked from a list → kernel **4.4** → battery driver → optional overclock. It cleans the root, copies the console's folder, the kernel `Image` and the logo, and patches `boot.ini`. The 5.10 kernel is not offered: the console stays on a blinking cursor with it |
 | **dArkOSen** | `djparentx/dArkOSen-R36S` | Variant (R36S, Clone, Soy Sauce) → board from `dtb/<variant>/`, boot pictures from `dtb/images/<resolution>` and a marker file, as `select_device` does. The files it replaces are saved in `select_device backup` |
 | **ZyperOS** | `tarikbc/ZyperOS` | Recognised by its partition name (`R36SBOOT`). The console is picked from tiles grouped by family (original R36S, R36S Plus, brands, clones) and written as `zy_panel=`, `zy_clone=`, `zy_handheld=` and `zy_board=` in `r36s-boot.txt`. The list is read online (built-in copy offline) and checked against the card's `overlays/` |
+| **Zenith** | `zenmode-adri/Zenith` | Image `.img.gz` of the RK3326 card (the `.tar` next to it is for the console's own updater). The latest build is flagged as a pre-release, so the **beta versions** switch shows it. The card boots the R36 Ultra's device tree: the console is picked by brand from Zenith's own list of 86 models, and only the `FDT` line of `extlinux/extlinux.conf` changes (old copy kept in `extlinux/backups`). Other `.dtb` files found on the card are offered too |
 | **AndR36oid** | `andr36oid/releases` | Console, then profile, from the card's own `andr36oid-profiles.txt`: the profile's device trees and boot pictures go to the root of BOOT. **Hotfixes** and **kernel updates** are fetched for the card's exact build, checked against their SHA-256 and read back |
 | **ROCKNIX** | `ROCKNIX/distribution` | ROCKNIX detects the console by itself, so only the **screen** is chosen. The panel files are fetched when the page opens and shown as tiles (R36S original, R36S clones, other brands); the chosen one is written as `overlays/mipi-panel.dtbo`, the old one kept as `.orig`. A `.dtbo` of your own can also be picked |
 
@@ -157,7 +158,7 @@ R36S Installer is free software released under the **[GPL-3.0](LICENSE)**.
 
 Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
-**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
+**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
 
 > The names ZyperOS and Zyper, and the Zyper mascot and logos, belong to Tarik Caramanico ([NOTICE](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE)). This app names ZyperOS only to say what it installs, and ships none of its artwork. The app's icon is its own.
 
@@ -170,6 +171,7 @@ Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 - [lcdyk0517](https://github.com/lcdyk0517) for ArkOS4Clone, dArkOS4Clone and `dtbTools`, whose flow the app follows
 - [djparentx (Dave)](https://github.com/djparentx) for dArkOSen and its `select_device`
 - Christian Haitian for ArkOS and dArkOS, which the clone systems descend from
+- [zenmode-adri](https://github.com/zenmode-adri) for [Zenith](https://github.com/zenmode-adri/Zenith), and [lcdyk0517 and AveyondFly](https://github.com/AveyondFly/distribution_rocknix) for AURKNIX, which it builds on
 - The [ROCKNIX](https://github.com/ROCKNIX/distribution) team and the [andr36oid](https://github.com/andr36oid) team (AndR36oid and andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) and [waldheinz](https://github.com/waldheinz) (fat32-lib)
 - The retro handheld community for the testing and the bug reports that shaped each fix

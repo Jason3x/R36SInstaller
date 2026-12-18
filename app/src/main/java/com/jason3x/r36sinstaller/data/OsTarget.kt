@@ -1,23 +1,26 @@
 package com.jason3x.r36sinstaller.data
 
 /**
- * The five systems the installer offers. Each one says where its releases live on GitHub
+ * The systems the installer offers. Each one says where its releases live on GitHub
  * and which of a release's files are card images for the R36S family.
  */
 enum class OsTarget(
     val id: String,
     val displayName: String,
     val repo: String,
-    /** Pre-releases are offered too (ZyperOS ships its R36S card as release candidates; AndR36oid's two are old test builds). */
+    /** Pre-releases are offered too (ZyperOS ships its R36S card as release candidates, Zenith flags its newest build; AndR36oid's two are old test builds). */
     val includePrereleases: Boolean,
     /** Accent colour of the system's card, ARGB. */
     val accent: Long,
+    /** The pre-release switch of this system is called "beta versions" (Zenith) instead of "pre-releases". */
+    val betaLabel: Boolean = false,
 ) {
     ARKOS4CLONE("arkos4clone", "ArkOS4Clone", "lcdyk0517/arkos4clone", false, 0xFF34507AL),
     DARKOS4CLONE("darkos4clone", "dArkOS4Clone", "lcdyk0517/arkos4clone", false, 0xFF5A4775L),
     DARKOSEN("darkosen", "dArkOSen", "djparentx/dArkOSen-R36S", false, 0xFF8A6239L),
     ROCKNIX("rocknix", "ROCKNIX", "ROCKNIX/distribution", false, 0xFF7A2E3AL),
     ZYPEROS("zyperos", "ZyperOS", "tarikbc/ZyperOS", true, 0xFF2E6457L),
+    ZENITH("zenith", "Zenith", "zenmode-adri/Zenith", true, 0xFF2D6A8AL, betaLabel = true),
     ANDR36OID("andr36oid", "AndR36oid", "andr36oid/releases", false, 0xFF3D7A4AL);
 
     /**
@@ -34,6 +37,8 @@ enum class OsTarget(
             DARKOSEN -> true
             ROCKNIX -> n.contains("rk3326")
             ZYPEROS -> n.contains("r36s")
+            // the RK3326 card image (.img.gz); the .tar next to it is for the console's own updater
+            ZENITH -> n.contains("rk3326") && n.endsWith(".img.gz")
             // full card images only: the "OTA" zips are for the recovery of an installed system
             ANDR36OID -> !n.contains("ota")
         }

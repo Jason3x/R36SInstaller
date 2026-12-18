@@ -86,7 +86,7 @@
     <string name="r36_confirm_repair">Supprimer les fichiers et dossiers abîmés laissés par une écriture interrompue ? Leur contenu est déjà perdu.</string>
     <string name="r36_repair_none">Rien d\'abîmé trouvé.</string>
     <string name="r36_pick_dtbo">Choisir un fichier .dtbo</string>
-    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
+    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
     <string name="r36_about_credits">Les systèmes et leurs auteurs</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress et AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (domaine public).</string>
     <string name="r36_reconnect_title">Carte déconnectée</string>
@@ -152,7 +152,20 @@
     <string name="r36_andr_kernel_none">Ton kernel est à jour.</string>
     <string name="r36_andr_kernel_done">Kernel %1$s installé.</string>
     <string name="r36_about_andr">Le support AndR36oid (profils, hotfixes, mise à jour du kernel) reprend la logique du flasher andr36oid_sdflasher de l\'équipe andr36oid (GPL-3.0).</string>
-    <string name="r36_about_licenses">R36S Installer est un logiciel libre sous GNU GPL v3. Moteur d\'écriture : EtchDroid de Davide Depau (GPL-3.0). ZyperOS et les données de son installeur : © Tarik Caramanico (GPL-3.0) ; le nom ZyperOS et la mascotte Zyper sont ses marques. andr36oid_sdflasher : équipe andr36oid (GPL-3.0). Les images ROCKNIX, ArkOS4Clone, dArkOS4Clone, dArkOSen et AndR36oid sont téléchargées chez leurs auteurs, pas incluses.</string>
+    <string name="r36_about_licenses">R36S Installer est un logiciel libre sous GNU GPL v3. Moteur d\'écriture : EtchDroid de Davide Depau (GPL-3.0). ZyperOS et les données de son installeur : © Tarik Caramanico (GPL-3.0) ; le nom ZyperOS et la mascotte Zyper sont ses marques. andr36oid_sdflasher : équipe andr36oid (GPL-3.0). Zenith (zenmode-adri, un fork d\'AURKNIX et ROCKNIX, GPL-2.0) : la liste de ses consoles vient de son DTB Selector. Les images ROCKNIX, Zenith, ArkOS4Clone, dArkOS4Clone, dArkOSen et AndR36oid sont téléchargées chez leurs auteurs, pas incluses.</string>
     <string name="r36_usb_lost">Le lecteur a cessé de répondre pendant la copie. Débranche-le et rebranche-le (ou essaie un autre câble ou un autre port), rouvre la carte, puis appuie de nouveau sur Appliquer : on peut le refaire sans risque.</string>
     <string name="r36_board_group">Type de carte</string>
+    <string name="r36_os_zenith">Firmware Linux 6.12 mainline avec démarrage et veille rapides, pour consoles RK3326 (zenmode-adri, bêta)</string>
+    <string name="r36_show_beta">Afficher les versions bêta (peuvent être instables)</string>
+    <string name="r36_beta">bêta</string>
+    <string name="r36_no_stable_beta">Aucune version sans le drapeau bêta n\'a été trouvée : activez les versions bêta pour voir les autres.</string>
+    <string name="r36_zenith_title">Zenith : le device tree de votre console</string>
+    <string name="r36_zenith_hint">Zenith démarre avec le device tree de la R36 Ultra. Choisissez la marque de votre console, puis son modèle. Seuls les device trees faits pour Zenith fonctionnent : ceux des autres systèmes ne démarrent pas.</string>
+    <string name="r36_zenith_current">DTB utilisé : %1$s</string>
+    <string name="r36_zenith_none">Aucun device tree (.dtb) de la liste de Zenith n\'a été trouvé sur la carte. Est-ce bien une carte Zenith ?</string>
+    <string name="r36_zenith_brand">Marque</string>
+    <string name="r36_zenith_on_card">Autres fichiers sur la carte</string>
+    <string name="r36_zenith_in_use">utilisé</string>
+    <string name="r36_zenith_dtb_file">Fichier DTB</string>
+    <string name="r36_confirm_note_zenith">Seule la ligne FDT de extlinux/extlinux.conf change, et une copie de l\'ancien fichier est gardée dans extlinux/backups. Un mauvais choix donne un écran noir : appliquez un autre modèle pour corriger.</string>
 </resources>

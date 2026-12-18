@@ -55,6 +55,7 @@ fun osDescription(os: OsTarget) = when (os) {
     OsTarget.DARKOSEN -> R.string.r36_os_darkosen
     OsTarget.ROCKNIX -> R.string.r36_os_rocknix
     OsTarget.ZYPEROS -> R.string.r36_os_zyperos
+    OsTarget.ZENITH -> R.string.r36_os_zenith
     OsTarget.ANDR36OID -> R.string.r36_os_andr36oid
 }
 
@@ -110,9 +111,9 @@ private fun ImageStep(vm: MainViewModel) {
         StepHeader(2, stringResource(R.string.r36_choose_image, os.displayName))
         if (os == OsTarget.ROCKNIX) Notice(stringResource(R.string.r36_rocknix_ab_hint), Palette.Warn)
         if (os.includePrereleases) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.r36_show_prereleases), color = Palette.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+            Text(stringResource(if (os.betaLabel) R.string.r36_show_beta else R.string.r36_show_prereleases), color = Palette.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
             androidx.compose.material3.Switch(
-                vm.showPrereleases, { vm.togglePrereleases(it) }, enabled = !vm.loadingImages,
+                vm.prereleasesOn(os), { vm.togglePrereleases(it) }, enabled = !vm.loadingImages,
                 colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Palette.Warn),
             )
         }
@@ -133,7 +134,7 @@ private fun ImageStep(vm: MainViewModel) {
                             if (img.parts.size > 1) append(" · ${img.parts.size} parts")
                         })
                     }
-                    if (img.prerelease) Text(stringResource(R.string.r36_prerelease), color = Palette.Warn, fontSize = 12.sp)
+                    if (img.prerelease) Text(stringResource(if (os.betaLabel) R.string.r36_beta else R.string.r36_prerelease), color = Palette.Warn, fontSize = 12.sp)
                 }
             }
         }

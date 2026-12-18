@@ -1,0 +1,587 @@
+{
+ "source": "Device list of Zenith DTB Selector (zenmode-adri/Zenith, projects/ROCKNIX/devices/RK3326/packages/rk3326-dtb-select/zenith-dtb-selector/web/catalog.json), GPL-2.0",
+ "families": [
+  {
+   "id": "udt",
+   "name": "UDT"
+  },
+  {
+   "id": "r36s_clone",
+   "name": "R36S Clone"
+  },
+  {
+   "id": "r36s_sauce",
+   "name": "R36S Sauce"
+  },
+  {
+   "id": "gameconsole",
+   "name": "Game Console"
+  },
+  {
+   "id": "xifan",
+   "name": "Xifan"
+  },
+  {
+   "id": "anbernic",
+   "name": "Anbernic"
+  },
+  {
+   "id": "powkiddy",
+   "name": "PowKiddy"
+  },
+  {
+   "id": "ymc",
+   "name": "YMC"
+  },
+  {
+   "id": "diium",
+   "name": "Diium"
+  },
+  {
+   "id": "magicx",
+   "name": "Magicx"
+  },
+  {
+   "id": "gamemt",
+   "name": "GAMEMT"
+  },
+  {
+   "id": "odroid",
+   "name": "Odroid"
+  },
+  {
+   "id": "aislpc",
+   "name": "AISLPC"
+  },
+  {
+   "id": "k36",
+   "name": "K36 series"
+  },
+  {
+   "id": "batlexp",
+   "name": "Batlexp"
+  },
+  {
+   "id": "other",
+   "name": "Others"
+  }
+ ],
+ "devices": [
+  {
+   "id": "udt-r36-ultra",
+   "family": "udt",
+   "name": "UDT R36 Ultra",
+   "dtb": "rk3326-gameconsole-r36ultra.dtb"
+  },
+  {
+   "id": "udt-r36-ultra-v2",
+   "family": "udt",
+   "name": "UDT R36 Ultra v2",
+   "dtb": "rk3326-gameconsole-r36ultra-v2.dtb"
+  },
+  {
+   "id": "udt-r36-ultra-x",
+   "family": "udt",
+   "name": "UDT R36 Ultra X",
+   "dtb": "rk3326-gameconsole-r36ultrax.dtb"
+  },
+  {
+   "id": "r36s-clone-type-1-with-amplifier",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 1 with amplifier",
+   "dtb": "rk3326-xifan-r36pro.dtb"
+  },
+  {
+   "id": "r36s-clone-type-1-without-amplifier",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 1 without amplifier",
+   "dtb": "rk3326-gameconsole-hg36.dtb"
+  },
+  {
+   "id": "r36s-clone-type-1-without-amplifier-inverted-r-stick",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 1 without amplifier (Inverted R-Stick)",
+   "dtb": "rk3326-gameconsole-k36.dtb"
+  },
+  {
+   "id": "r36s-clone-type-2-with-amplifier",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 2 with amplifier",
+   "dtb": "rk3326-r36s-type2-with-amplifier.dtb"
+  },
+  {
+   "id": "r36s-clone-type-2-without-amplifier",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 2 without amplifier",
+   "dtb": "rk3326-r36s-type2-without-amplifier.dtb"
+  },
+  {
+   "id": "r36s-clone-type-3-panel-1",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 3 Panel 1",
+   "dtb": "rk3326-r36s-type3-panel1.dtb"
+  },
+  {
+   "id": "r36s-clone-type-3-panel-2",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 3 Panel 2",
+   "dtb": "rk3326-r36s-type3-panel2.dtb"
+  },
+  {
+   "id": "r36s-clone-type-4",
+   "family": "r36s_clone",
+   "name": "R36S Clone Type 4",
+   "dtb": "rk3326-r36s-type4.dtb"
+  },
+  {
+   "id": "r36s-sauce-panel-1",
+   "family": "r36s_sauce",
+   "name": "R36S Sauce Panel 1",
+   "dtb": "rk3326-r36s-sauce-panel1.dtb"
+  },
+  {
+   "id": "r36s-sauce-panel-2",
+   "family": "r36s_sauce",
+   "name": "R36S Sauce Panel 2",
+   "dtb": "rk3326-r36s-sauce-panel2.dtb"
+  },
+  {
+   "id": "r36s-sauce-panel-3",
+   "family": "r36s_sauce",
+   "name": "R36S Sauce Panel 3",
+   "dtb": "rk3326-r36s-sauce-panel3.dtb"
+  },
+  {
+   "id": "r36s-sauce-panel-4",
+   "family": "r36s_sauce",
+   "name": "R36S Sauce Panel 4",
+   "dtb": "rk3326-r36s-sauce-panel4.dtb"
+  },
+  {
+   "id": "game-console-r33s",
+   "family": "gameconsole",
+   "name": "Game Console R33s",
+   "dtb": "rk3326-gameconsole-r33s.dtb"
+  },
+  {
+   "id": "game-console-r36s-p1-screen",
+   "family": "gameconsole",
+   "name": "Game Console R36s P1 screen",
+   "dtb": "rk3326-gameconsole-r36s.dtb"
+  },
+  {
+   "id": "game-console-r36s-p2-screen",
+   "family": "gameconsole",
+   "name": "Game Console R36s P2 screen",
+   "dtb": "rk3326-gameconsole-r36s-panel2.dtb"
+  },
+  {
+   "id": "game-console-r36s-p3-screen",
+   "family": "gameconsole",
+   "name": "Game Console R36s P3 screen",
+   "dtb": "rk3326-gameconsole-r36s-panel3.dtb"
+  },
+  {
+   "id": "game-console-r36s-p4-screen",
+   "family": "gameconsole",
+   "name": "Game Console R36s P4 screen",
+   "dtb": "rk3326-gameconsole-r36s-panel4.dtb"
+  },
+  {
+   "id": "game-console-r36xx",
+   "family": "gameconsole",
+   "name": "Game Console R36xx",
+   "dtb": "rk3326-gameconsole-r36s-panel4.dtb"
+  },
+  {
+   "id": "game-console-r36h",
+   "family": "gameconsole",
+   "name": "Game Console R36H",
+   "dtb": "rk3326-gameconsole-r36s-panel4.dtb"
+  },
+  {
+   "id": "game-console-o30s",
+   "family": "gameconsole",
+   "name": "Game Console O30S",
+   "dtb": "rk3326-gameconsole-r36s-panel4.dtb"
+  },
+  {
+   "id": "game-console-r50s",
+   "family": "gameconsole",
+   "name": "Game Console R50S",
+   "dtb": "rk3326-gameconsole-r50s.dtb"
+  },
+  {
+   "id": "game-console-r50h",
+   "family": "gameconsole",
+   "name": "Game Console R50H",
+   "dtb": "rk3326-gameconsole-r50h.dtb"
+  },
+  {
+   "id": "game-console-r36splus",
+   "family": "gameconsole",
+   "name": "Game Console R36sPlus",
+   "dtb": "rk3326-gameconsole-r36splus.dtb"
+  },
+  {
+   "id": "game-console-r36h-promax",
+   "family": "gameconsole",
+   "name": "Game Console R36H ProMax",
+   "dtb": "rk3326-gameconsole-r45h.dtb"
+  },
+  {
+   "id": "game-console-r40xx",
+   "family": "gameconsole",
+   "name": "Game Console R40XX",
+   "dtb": "rk3326-gameconsole-r40xx.dtb"
+  },
+  {
+   "id": "game-console-r40xx-promax",
+   "family": "gameconsole",
+   "name": "Game Console R40XX ProMax",
+   "dtb": "rk3326-gameconsole-r40xxpromax.dtb"
+  },
+  {
+   "id": "game-console-r45h",
+   "family": "gameconsole",
+   "name": "Game Console R45H",
+   "dtb": "rk3326-gameconsole-r45h.dtb"
+  },
+  {
+   "id": "game-console-r46h",
+   "family": "gameconsole",
+   "name": "Game Console R46H",
+   "dtb": "rk3326-gameconsole-r46h.dtb"
+  },
+  {
+   "id": "game-console-r36xx-promax",
+   "family": "gameconsole",
+   "name": "Game Console R36xx ProMax",
+   "dtb": "rk3326-gameconsole-r36xxpromax.dtb"
+  },
+  {
+   "id": "game-console-ee-clone",
+   "family": "gameconsole",
+   "name": "Game Console EE Clone",
+   "dtb": "rk3326-gameconsole-eeclone.dtb"
+  },
+  {
+   "id": "xifan-mymini",
+   "family": "xifan",
+   "name": "Xifan MyMini",
+   "dtb": "rk3326-xifan-mymini.dtb"
+  },
+  {
+   "id": "xifan-mini40",
+   "family": "xifan",
+   "name": "Xifan Mini40",
+   "dtb": "rk3326-xifan-mini40.dtb"
+  },
+  {
+   "id": "xifan-xf35h",
+   "family": "xifan",
+   "name": "Xifan XF35H",
+   "dtb": "rk3326-xifan-xf35h.dtb"
+  },
+  {
+   "id": "xifan-r36max",
+   "family": "xifan",
+   "name": "Xifan R36Max",
+   "dtb": "rk3326-xifan-r36max.dtb"
+  },
+  {
+   "id": "xifan-r36pro",
+   "family": "xifan",
+   "name": "Xifan R36Pro",
+   "dtb": "rk3326-xifan-r36pro.dtb"
+  },
+  {
+   "id": "xifan-xf40h",
+   "family": "xifan",
+   "name": "Xifan XF40H",
+   "dtb": "rk3326-xifan-xf40h.dtb"
+  },
+  {
+   "id": "xifan-xf40v",
+   "family": "xifan",
+   "name": "Xifan XF40V",
+   "dtb": "rk3326-xifan-xf40v.dtb"
+  },
+  {
+   "id": "xifan-xf28",
+   "family": "xifan",
+   "name": "Xifan XF28",
+   "dtb": "rk3326-xifan-xf28.dtb"
+  },
+  {
+   "id": "xifan-dc35v",
+   "family": "xifan",
+   "name": "Xifan DC35V",
+   "dtb": "rk3326-xifan-dc35v.dtb"
+  },
+  {
+   "id": "xifan-dc40v",
+   "family": "xifan",
+   "name": "Xifan DC40V",
+   "dtb": "rk3326-xifan-dc40v.dtb"
+  },
+  {
+   "id": "xifan-dc45v",
+   "family": "xifan",
+   "name": "Xifan DC45V",
+   "dtb": "rk3326-xifan-dc45v.dtb"
+  },
+  {
+   "id": "xifan-r36max2",
+   "family": "xifan",
+   "name": "Xifan R36Max2",
+   "dtb": "rk3326-xifan-r36max2.dtb"
+  },
+  {
+   "id": "xifan-rf35h",
+   "family": "xifan",
+   "name": "Xifan RF35H",
+   "dtb": "rk3326-xifan-rf35h.dtb"
+  },
+  {
+   "id": "xifan-rf40h",
+   "family": "xifan",
+   "name": "Xifan RF40H",
+   "dtb": "rk3326-xifan-rf40h.dtb"
+  },
+  {
+   "id": "xifan-rf45v",
+   "family": "xifan",
+   "name": "Xifan RF45V",
+   "dtb": "rk3326-xifan-rf45v.dtb"
+  },
+  {
+   "id": "xifan-xf45v",
+   "family": "xifan",
+   "name": "Xifan XF45V",
+   "dtb": "rk3326-xifan-xf45v.dtb"
+  },
+  {
+   "id": "anbernic-rg351m",
+   "family": "anbernic",
+   "name": "Anbernic RG351M",
+   "dtb": "rk3326-anbernic-rg351m.dtb"
+  },
+  {
+   "id": "anbernic-rg351v",
+   "family": "anbernic",
+   "name": "Anbernic RG351V",
+   "dtb": "rk3326-anbernic-rg351v.dtb"
+  },
+  {
+   "id": "anbernic-rg351v-p2-screen",
+   "family": "anbernic",
+   "name": "Anbernic RG351V P2 screen",
+   "dtb": "rk3326-anbernic-rg351v-panel2.dtb"
+  },
+  {
+   "id": "anbernic-rg351mp",
+   "family": "anbernic",
+   "name": "Anbernic RG351MP",
+   "dtb": "rk3326-anbernic-rg351mp.dtb"
+  },
+  {
+   "id": "powkiddy-rgb10",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB10",
+   "dtb": "rk3326-powkiddy-rgb10.dtb"
+  },
+  {
+   "id": "powkiddy-rgbv10",
+   "family": "powkiddy",
+   "name": "PowKiddy RGBV10",
+   "dtb": "rk3326-powkiddy-rgbv10.dtb"
+  },
+  {
+   "id": "powkiddy-rgb10x",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB10X",
+   "dtb": "rk3326-powkiddy-rgb10x.dtb"
+  },
+  {
+   "id": "powkiddy-rgb10s",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB10S",
+   "dtb": "rk3326-powkiddy-rgb10s.dtb"
+  },
+  {
+   "id": "powkiddy-rgb20s",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB20S",
+   "dtb": "rk3326-powkiddy-rgb20s.dtb"
+  },
+  {
+   "id": "powkiddy-rgb10max1",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB10Max1",
+   "dtb": "rk3326-powkiddy-rgb10max1.dtb"
+  },
+  {
+   "id": "powkiddy-rgb10max2",
+   "family": "powkiddy",
+   "name": "PowKiddy RGB10Max2",
+   "dtb": "rk3326-powkiddy-rgb10max2.dtb"
+  },
+  {
+   "id": "ymc-a10mini",
+   "family": "ymc",
+   "name": "YMC A10mini",
+   "dtb": "rk3326-portablegame-a10mini.dtb"
+  },
+  {
+   "id": "ymc-a10mini-v4",
+   "family": "ymc",
+   "name": "YMC A10mini V4",
+   "dtb": "rk3326-portablegame-a10mini-v4.dtb"
+  },
+  {
+   "id": "diium-d-r28s",
+   "family": "diium",
+   "name": "Diium D-R28S",
+   "dtb": "rk3326-diium-dr28s.dtb"
+  },
+  {
+   "id": "diium-d007-plus",
+   "family": "diium",
+   "name": "Diium D007(Plus)",
+   "dtb": "rk3326-diium-d007.dtb"
+  },
+  {
+   "id": "magicx-xu10",
+   "family": "magicx",
+   "name": "Magicx Xu10",
+   "dtb": "rk3326-magicx-xu10.dtb"
+  },
+  {
+   "id": "magicx-xu-mini-m",
+   "family": "magicx",
+   "name": "Magicx Xu Mini M",
+   "dtb": "rk3326-magicx-xu-mini-m.dtb"
+  },
+  {
+   "id": "gamemt-e6",
+   "family": "gamemt",
+   "name": "GAMEMT E6",
+   "dtb": "rk3326-gamemt-e6.dtb"
+  },
+  {
+   "id": "odroid-go-advance",
+   "family": "odroid",
+   "name": "ODROID-GO Advance",
+   "dtb": "rk3326-odroid-go2.dtb"
+  },
+  {
+   "id": "odroid-go-advance-black-edition",
+   "family": "odroid",
+   "name": "ODROID-GO Advance Black Edition",
+   "dtb": "rk3326-odroid-go2-v11.dtb"
+  },
+  {
+   "id": "odroid-go-super",
+   "family": "odroid",
+   "name": "Odroid Go Super",
+   "dtb": "rk3326-odroid-go3.dtb"
+  },
+  {
+   "id": "aislpc-k36s",
+   "family": "aislpc",
+   "name": "AISLPC K36s",
+   "dtb": "rk3326-aislpc-k36s.dtb"
+  },
+  {
+   "id": "aislpc-r36t",
+   "family": "aislpc",
+   "name": "AISLPC R36T",
+   "dtb": "rk3326-aislpc-r36t.dtb"
+  },
+  {
+   "id": "aislpc-r36tmax",
+   "family": "aislpc",
+   "name": "AISLPC R36TMax",
+   "dtb": "rk3326-aislpc-r36tmax.dtb"
+  },
+  {
+   "id": "k36-original",
+   "family": "k36",
+   "name": "K36 Original",
+   "dtb": "rk3326-gameconsole-k36.dtb"
+  },
+  {
+   "id": "batlexp-g350",
+   "family": "batlexp",
+   "name": "Batlexp G350",
+   "dtb": "rk3326-batlexp-g350.dtb"
+  },
+  {
+   "id": "t16max",
+   "family": "other",
+   "name": "T16Max",
+   "dtb": "rk3326-gameconsole-t16max.dtb"
+  },
+  {
+   "id": "u8",
+   "family": "other",
+   "name": "U8",
+   "dtb": "rk3326-gameconsole-u8.dtb"
+  },
+  {
+   "id": "u8-p2-screen",
+   "family": "other",
+   "name": "U8 P2 screen",
+   "dtb": "rk3326-gameconsole-u8-v2.dtb"
+  },
+  {
+   "id": "rx6h",
+   "family": "other",
+   "name": "RX6H",
+   "dtb": "rk3326-gameconsole-rx6h.dtb"
+  },
+  {
+   "id": "hg36-hg3506",
+   "family": "other",
+   "name": "HG36/HG3506",
+   "dtb": "rk3326-gameconsole-hg36.dtb"
+  },
+  {
+   "id": "lenovo-go2",
+   "family": "other",
+   "name": "Lenovo Go2",
+   "dtb": "rk3326-gusgu-h7.dtb"
+  },
+  {
+   "id": "gusgu-h7",
+   "family": "other",
+   "name": "GUSGU H7",
+   "dtb": "rk3326-gusgu-h7.dtb"
+  },
+  {
+   "id": "xgb36",
+   "family": "other",
+   "name": "XGB36",
+   "dtb": "rk3326-gameconsole-xgb36.dtb"
+  },
+  {
+   "id": "rg36",
+   "family": "other",
+   "name": "RG36",
+   "dtb": "rk3326-gameconsole-rg36.dtb"
+  },
+  {
+   "id": "r40s",
+   "family": "other",
+   "name": "R40S",
+   "dtb": "rk3326-gameconsole-r40s.dtb"
+  },
+  {
+   "id": "r39s",
+   "family": "other",
+   "name": "R39S",
+   "dtb": "rk3326-gameconsole-r40s.dtb"
+  }
+ ]
+}

@@ -100,6 +100,10 @@ class MainViewModel {
     val cloneKernels = mutableStateListOf<String>()
     val cloneBatteries = mutableStateListOf<String>()
     val darkosenModels = mutableStateListOf<DarkosenModel>()
+    /** Zenith: the consoles of its list whose device tree the card holds (plus unknown .dtb files), and the DTB in use. */
+    val zenithModels = mutableStateListOf<com.jason3x.r36sinstaller.dtb.ZenithModel>()
+    var zenithCurrent by mutableStateOf<String?>(null)
+    private var zenithCatalog = emptyList<com.jason3x.r36sinstaller.dtb.ZenithModel>()
     val andrProfiles = mutableStateListOf<com.jason3x.r36sinstaller.dtb.AndrProfile>()
     var andrCurrent by mutableStateOf<String?>(null)
     var andrHotfixes by mutableStateOf<com.jason3x.r36sinstaller.dtb.HotfixOffer?>(null)
@@ -125,6 +129,9 @@ class MainViewModel {
         catalog = runCatching {
             CloneCatalogParser.parse(MainViewModel::class.java.getResourceAsStream("/assets/clone_consoles.go")!!.bufferedReader().readText())
         }.getOrDefault(catalog)
+        zenithCatalog = runCatching {
+            com.jason3x.r36sinstaller.dtb.ZenithFlow.parseCatalog(MainViewModel::class.java.getResourceAsStream("/assets/zenith_catalog.json")!!.bufferedReader().readText())
+        }.getOrDefault(emptyList())
         scope.launch(Dispatchers.IO) {
             runCatching {
                 val parsed = CloneCatalogParser.parse(GitHub.get(CLONE_CONFIG_URL, "text/plain"))
@@ -143,16 +150,26 @@ class MainViewModel {
     var showPrereleases by mutableStateOf(prefs.getBoolean("show_prereleases", false))
         private set
 
-    fun togglePrereleases(on: Boolean) { showPrereleases = on; prefs.putBoolean("show_prereleases", on); loadImages() }
+    /** Zenith: its own switch for beta versions (the ones GitHub flags as pre-releases). */
+    var showBeta by mutableStateOf(prefs.getBoolean("show_beta", false))
+        private set
+
+    /** Whether the switch of [target] (pre-releases, or beta versions for Zenith) is on. */
+    fun prereleasesOn(target: OsTarget?) = target != null && target.includePrereleases && (if (target.betaLabel) showBeta else showPrereleases)
+
+    fun togglePrereleases(on: Boolean) {
+        if (os?.betaLabel == true) { showBeta = on; prefs.putBoolean("show_beta", on) } else { showPrereleases = on; prefs.putBoolean("show_prereleases", on) }
+        loadImages()
+    }
 
     fun loadImages() {
         val target = os ?: return
         loadingImages = true; imagesError = null; images.clear()
         scope.launch {
             try {
-                val list = withContext(Dispatchers.IO) { GitHub.images(target, withPrereleases = showPrereleases) }
+                val list = withContext(Dispatchers.IO) { GitHub.images(target, withPrereleases = prereleasesOn(target)) }
                 images.addAll(list)
-                if (list.isEmpty()) imagesError = s(if (target.includePrereleases && !showPrereleases) "r36_no_stable_image" else "r36_no_image_found")
+                if (list.isEmpty()) imagesError = s(if (target.includePrereleases && !prereleasesOn(target)) (if (target.betaLabel) "r36_no_stable_beta" else "r36_no_stable_image") else "r36_no_image_found")
             } catch (e: GitHub.RateLimited) {
                 imagesError = s("r36_github_rate_limited")
             } catch (e: Exception) {
@@ -386,6 +403,10 @@ class MainViewModel {
                             val l = com.jason3x.r36sinstaller.dtb.AndrFlow.profiles(f); val cur = com.jason3x.r36sinstaller.dtb.AndrFlow.current(f)
                             withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
                         }
+                        OsTarget.ZENITH -> {
+                            val m = com.jason3x.r36sinstaller.dtb.ZenithFlow.modelsOnCard(f, zenithCatalog); val cur = com.jason3x.r36sinstaller.dtb.ZenithFlow.currentDtb(f)
+                            withContext(Dispatchers.Main) { zenithModels.clear(); zenithModels.addAll(m); zenithCurrent = cur }
+                        }
                         OsTarget.ROCKNIX -> {
                             val d = RocknixFlow.devices(f); val cur = RocknixFlow.current(f)
                             withContext(Dispatchers.Main) { rocknixDevices.clear(); rocknixDevices.addAll(d); rocknixCurrent = cur }
@@ -435,6 +456,12 @@ class MainViewModel {
 
     fun applyDarkosen(m: DarkosenModel) =
         ask("r36_confirm_variant" to m.variant, "r36_confirm_board" to m.name) { runDtb { DarkosenFlow.apply(it, m, ::log) } }
+
+    fun applyZenith(m: com.jason3x.r36sinstaller.dtb.ZenithModel) =
+        ask("r36_confirm_variant" to m.familyName.ifEmpty { s("r36_zenith_on_card") }, "r36_confirm_board" to m.name, "r36_zenith_dtb_file" to m.dtb, note = s("r36_confirm_note_zenith")) {
+            runDtb { com.jason3x.r36sinstaller.dtb.ZenithFlow.apply(it, m.dtb, ::log) }
+            zenithCurrent = m.dtb
+        }
 
     fun applyAndr(p: com.jason3x.r36sinstaller.dtb.AndrProfile) =
         ask("r36_confirm_variant" to p.console, "r36_confirm_board" to p.name) {

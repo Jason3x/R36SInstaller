@@ -15,7 +15,7 @@ version = "1.1.0"
 val androidApp = rootDir.resolve("../app/src/main")
 val sharedKotlin = listOf(
     "data/GitHub.kt", "data/ImageReader.kt", "data/OsTarget.kt", "data/Downloader.kt",
-    "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt",
+    "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt", "dtb/ZenithFlow.kt",
     "usb/RawDisk.kt", "ui/Theme.kt", "ui/DtbScreen.kt",
 )
 val generated = layout.buildDirectory.dir("generated")
@@ -44,7 +44,7 @@ val syncStrings by tasks.registering(Sync::class) {
         eachFile { path = "strings/" + relativePath.parent.lastName + ".xml" }
         includeEmptyDirs = false
     }
-    from(androidApp.resolve("assets")) { include("clone_consoles.go"); into("assets") }
+    from(androidApp.resolve("assets")) { include("clone_consoles.go", "zenith_catalog.json"); into("assets") }
     into(generated.map { it.dir("resources") })
 }
 // R.string.<name> constants, so the copied screens compile unchanged

@@ -38,6 +38,7 @@ import com.jason3x.r36sinstaller.data.OsTarget
 import com.jason3x.r36sinstaller.dtb.CloneConsole
 import com.jason3x.r36sinstaller.dtb.CloneFlow
 import com.jason3x.r36sinstaller.dtb.DarkosenFlow
+import com.jason3x.r36sinstaller.dtb.ZenithFlow
 import com.jason3x.r36sinstaller.dtb.Overclock
 import com.jason3x.r36sinstaller.dtb.ZyperFlow
 
@@ -67,6 +68,7 @@ fun DtbScreen(vm: MainViewModel) {
                 OsTarget.ARKOS4CLONE, OsTarget.DARKOS4CLONE -> ClonePanel(vm)
                 OsTarget.DARKOSEN -> DarkosenPanel(vm)
                 OsTarget.ZYPEROS -> ZyperPanel(vm)
+                OsTarget.ZENITH -> ZenithPanel(vm)
                 OsTarget.ROCKNIX -> RocknixPanel(vm)
                 OsTarget.ANDR36OID -> AndrPanel(vm)
                 null -> Unit
@@ -209,6 +211,59 @@ private fun DarkosenPanel(vm: MainViewModel) {
         }
     }
     MainButton(stringResource(R.string.r36_apply_to_card), enabled = model != null && !vm.dtbBusy) { model?.let(vm::applyDarkosen) }
+}
+
+@Composable
+private fun ZenithPanel(vm: MainViewModel) {
+    val models = vm.zenithModels
+    var family by remember { mutableStateOf<String?>(null) }
+    var pick by remember { mutableStateOf<com.jason3x.r36sinstaller.dtb.ZenithModel?>(null) }
+    var query by remember { mutableStateOf("") }
+    val cardLabel = stringResource(R.string.r36_zenith_on_card)
+    // brand name -> its consoles, in the order of Zenith's list; the .dtb files it does not name come last
+    val families = models.groupBy { it.family }.entries.toList().let { l -> l.filter { it.key != ZenithFlow.FAMILY_CARD } + l.filter { it.key == ZenithFlow.FAMILY_CARD } }
+    val familyName: (String) -> String = { f -> if (f == ZenithFlow.FAMILY_CARD) cardLabel else models.firstOrNull { it.family == f }?.familyName ?: f }
+
+    Card {
+        Text(stringResource(R.string.r36_zenith_title), fontWeight = FontWeight.Bold, color = Palette.Text)
+        Muted(stringResource(R.string.r36_zenith_hint))
+        vm.zenithCurrent?.let { cur ->
+            Spacer(Modifier.size(6.dp))
+            val names = models.filter { it.dtb.equals(cur, true) && it.family != ZenithFlow.FAMILY_CARD }.map { it.name }.distinct().take(3)
+            Muted(stringResource(R.string.r36_zenith_current, cur) + if (names.isEmpty()) "" else " · " + names.joinToString(" / "))
+        }
+    }
+    if (models.isEmpty()) { Notice(stringResource(R.string.r36_zenith_none), Palette.Warn); return }
+
+    // 1. The brand
+    val f = family
+    if (f != null) PickedCard(stringResource(R.string.r36_zenith_brand), familyName(f)) { family = null; pick = null; query = "" }
+    else Card {
+        Text(stringResource(R.string.r36_zenith_brand), fontWeight = FontWeight.Bold, color = Palette.Text)
+        Spacer(Modifier.size(10.dp))
+        Grid(families) { (id, list) -> Tile(familyName(id), "${list.size} DTB") { family = id; pick = null } }
+    }
+
+    // 2. The console of that brand
+    val model = pick
+    if (f != null) {
+        if (model != null) PickedCard("DTB", model.name) { pick = null }
+        else Card {
+            Text("DTB", fontWeight = FontWeight.Bold, color = Palette.Text)
+            Spacer(Modifier.size(4.dp))
+            Muted(stringResource(R.string.r36_board_hint))
+            Spacer(Modifier.size(8.dp))
+            val list = models.filter { it.family == f }
+            if (list.size > 8) {
+                SearchField(query) { query = it }
+                Spacer(Modifier.size(10.dp))
+            }
+            val shown = list.filter { query.isBlank() || it.name.contains(query.trim(), true) || it.dtb.contains(query.trim(), true) }
+            if (shown.isEmpty()) Muted(stringResource(R.string.r36_no_match))
+            Grid(shown) { m -> Tile(m.name, if (m.dtb.equals(vm.zenithCurrent, true)) stringResource(R.string.r36_zenith_in_use) else null, selected = m.dtb.equals(vm.zenithCurrent, true)) { pick = m } }
+        }
+    }
+    MainButton(stringResource(R.string.r36_apply_to_card), enabled = model != null && !vm.dtbBusy) { model?.let(vm::applyZenith) }
 }
 
 @Composable

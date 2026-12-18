@@ -11,7 +11,7 @@
     <string name="r36_desktop_erase_yes">Cancella e scrivi</string>
     <string name="r36_desktop_open_hint">La scheda deve essere collegata e visibile nel computer (la sua piccola partizione FAT, chiamata ad esempio BOOT o R36SBOOT).</string>
     <string name="r36_desktop_pick_local_image">Usa un file immagine di questo computer</string>
-    <string name="r36_desktop_about_text">Scrive ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS o AndR36oid su una scheda microSD tramite un lettore e poi imposta il DTB o lo schermo della console. Per Windows e macOS.</string>
+    <string name="r36_desktop_about_text">Scrive ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith o AndR36oid su una scheda microSD tramite un lettore e poi imposta il DTB o lo schermo della console. Per Windows e macOS.</string>
     <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform e Material (Apache 2.0), XZ for Java (pubblico dominio).</string>
     <string name="r36_desktop_prepare_hint">In attesa dello strumento di scrittura da amministratore (accetta la richiesta del sistema se compare). Non scollegare la scheda.</string>
     <string name="r36_desktop_write_hint">Scrittura della scheda. Non scollegarla né chiudere l\'app finché non ha finito.</string>

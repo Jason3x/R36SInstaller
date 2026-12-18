@@ -17,6 +17,7 @@ object OsDetector {
         fs.isFile("andr36oid-profiles.txt") || fs.isFile("andr36oid-build.txt") -> OsTarget.ANDR36OID
         zyperConsole(fs) != null -> OsTarget.ZYPEROS
         fs.isFile("r36s-boot.txt") -> OsTarget.ZYPEROS
+        ZenithFlow.looksLikeZenith(fs) -> OsTarget.ZENITH
         fs.isDir("extlinux") && (fs.isFile("KERNEL") || fs.isDir("overlays")) -> OsTarget.ROCKNIX
         fs.isFile("dtb/r36_devices.ini") || fs.isDir("dtb/r36s") -> OsTarget.DARKOSEN
         fs.isDir("consoles") && fs.isDir("consoles/kernel") ->

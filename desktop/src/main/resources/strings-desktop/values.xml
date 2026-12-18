@@ -11,7 +11,7 @@
     <string name="r36_desktop_erase_yes">Erase and write</string>
     <string name="r36_desktop_open_hint">The card must be plugged in and shown by the computer (its small FAT partition, named for example BOOT or R36SBOOT).</string>
     <string name="r36_desktop_pick_local_image">Use an image file from this computer</string>
-    <string name="r36_desktop_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS or AndR36oid to a microSD card through a card reader, then sets the console\'s DTB or panel. For Windows and macOS.</string>
+    <string name="r36_desktop_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith or AndR36oid to a microSD card through a card reader, then sets the console\'s DTB or panel. For Windows and macOS.</string>
     <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform and Material (Apache 2.0), XZ for Java (public domain).</string>
     <string name="r36_desktop_prepare_hint">Waiting for the administrator helper (accept the system prompt if it appears). Do not unplug the card.</string>
     <string name="r36_desktop_write_hint">Writing the card. Do not unplug it or close the app until it is finished.</string>
