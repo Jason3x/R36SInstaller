@@ -86,7 +86,7 @@
     <string name="r36_confirm_repair">Supprimer les fichiers et dossiers abîmés laissés par une écriture interrompue ? Leur contenu est déjà perdu.</string>
     <string name="r36_repair_none">Rien d\'abîmé trouvé.</string>
     <string name="r36_pick_dtbo">Choisir un fichier .dtbo</string>
-    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
+    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
     <string name="r36_about_credits">Les systèmes et leurs auteurs</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress et AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (domaine public).</string>
     <string name="r36_reconnect_title">Carte déconnectée</string>
@@ -152,7 +152,7 @@
     <string name="r36_andr_kernel_none">Ton kernel est à jour.</string>
     <string name="r36_andr_kernel_done">Kernel %1$s installé.</string>
     <string name="r36_about_andr">Le support AndR36oid (profils, hotfixes, mise à jour du kernel) reprend la logique du flasher andr36oid_sdflasher de l\'équipe andr36oid (GPL-3.0).</string>
-    <string name="r36_about_licenses">R36S Installer est un logiciel libre sous GNU GPL v3. Moteur d\'écriture : EtchDroid de Davide Depau (GPL-3.0). ZyperOS et les données de son installeur : © Tarik Caramanico (GPL-3.0) ; le nom ZyperOS et la mascotte Zyper sont ses marques. andr36oid_sdflasher : équipe andr36oid (GPL-3.0). Zenith (zenmode-adri, un fork d\'AURKNIX et ROCKNIX, GPL-2.0) : la liste de ses consoles vient de son DTB Selector. Les images ROCKNIX, Zenith, ArkOS4Clone, dArkOS4Clone, dArkOSen et AndR36oid sont téléchargées chez leurs auteurs, pas incluses.</string>
+    <string name="r36_about_licenses">R36S Installer est un logiciel libre sous GNU GPL v3. Moteur d\'écriture : EtchDroid de Davide Depau (GPL-3.0). ZyperOS et les données de son installeur : © Tarik Caramanico (GPL-3.0) ; le nom ZyperOS et la mascotte Zyper sont ses marques. andr36oid_sdflasher : équipe andr36oid (GPL-3.0). Zenith (zenmode-adri, un fork d\'AURKNIX et ROCKNIX, GPL-2.0) : la liste de ses consoles vient de son DTB Selector. PaperPlane (PaperPlaneOS, GPL-3.0 ou ultérieure). Les images ROCKNIX, Zenith, ArkOS4Clone, dArkOS4Clone, dArkOSen et AndR36oid sont téléchargées chez leurs auteurs, pas incluses.</string>
     <string name="r36_usb_lost">Le lecteur a cessé de répondre pendant la copie. Débranche-le et rebranche-le (ou essaie un autre câble ou un autre port), rouvre la carte, puis appuie de nouveau sur Appliquer : on peut le refaire sans risque.</string>
     <string name="r36_board_group">Type de carte</string>
     <string name="r36_os_zenith">Firmware Linux 6.12 mainline avec démarrage et veille rapides, pour consoles RK3326 (zenmode-adri, bêta)</string>
@@ -168,4 +168,6 @@
     <string name="r36_zenith_in_use">utilisé</string>
     <string name="r36_zenith_dtb_file">Fichier DTB</string>
     <string name="r36_confirm_note_zenith">Seule la ligne FDT de extlinux/extlinux.conf change, et une copie de l\'ancien fichier est gardée dans extlinux/backups. Un mauvais choix donne un écran noir : appliquez un autre modèle pour corriger.</string>
+    <string name="r36_os_paperplane">Firmware Linux 7.2 à démarrage rapide (moins de 2 s jusqu\'au menu), une image par console (PaperPlane, bêta)</string>
+    <string name="r36_paperplane_no_dtb">Rien à régler ici : PaperPlane a une image par console et détecte l\'écran tout seul. Si l\'image manque ou est fausse, maintenez Volume bas en allumant.</string>
 </resources>

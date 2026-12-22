@@ -39,6 +39,12 @@ Selector (names and `.dtb` file names, 86 models), reduced to the English names.
 what that tool does (the `FDT` line of `extlinux.conf`); no code is copied. The images are downloaded
 from Zenith's releases and never bundled.
 
+## PaperPlane
+
+PaperPlane ([PaperPlaneOS/paperplane](https://github.com/PaperPlaneOS/paperplane)) is GPL-3.0-or-later
+(some parts GPL-2.0, see its `LICENSE` and `THIRD_PARTY.md`). The app only downloads its images from
+its releases and never bundles them; no code or data of PaperPlane is in the app.
+
 ## AndR36oid
 
 The AndR36oid support (profile list on BOOT, profile files, hotfixes, kernel updates) follows the
@@ -47,7 +53,7 @@ team, GPL-3.0. No code is copied: it is rewritten in Kotlin from its source.
 
 ## Systems that are only downloaded
 
-ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith and AndR36oid
+ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith, PaperPlane and AndR36oid
 images are downloaded from their authors' releases and never bundled. Their licenses apply to
 them, not to the app.
 

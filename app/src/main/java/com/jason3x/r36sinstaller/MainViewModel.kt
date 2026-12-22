@@ -422,6 +422,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                             val l = com.jason3x.r36sinstaller.dtb.AndrFlow.profiles(f); val cur = com.jason3x.r36sinstaller.dtb.AndrFlow.current(f)
                             withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
                         }
+                        OsTarget.PAPERPLANE -> Unit
                         OsTarget.ZENITH -> {
                             val m = ZenithFlow.modelsOnCard(f, zenithCatalog); val cur = ZenithFlow.currentDtb(f)
                             withContext(Dispatchers.Main) { zenithModels.clear(); zenithModels.addAll(m); zenithCurrent = cur }

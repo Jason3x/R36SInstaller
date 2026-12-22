@@ -12,7 +12,7 @@ enum class OsTarget(
     val includePrereleases: Boolean,
     /** Accent colour of the system's card, ARGB. */
     val accent: Long,
-    /** The pre-release switch of this system is called "beta versions" (Zenith) instead of "pre-releases". */
+    /** The pre-release switch of this system is called "beta versions" (Zenith, PaperPlane) instead of "pre-releases". */
     val betaLabel: Boolean = false,
 ) {
     ARKOS4CLONE("arkos4clone", "ArkOS4Clone", "lcdyk0517/arkos4clone", false, 0xFF34507AL),
@@ -21,6 +21,7 @@ enum class OsTarget(
     ROCKNIX("rocknix", "ROCKNIX", "ROCKNIX/distribution", false, 0xFF7A2E3AL),
     ZYPEROS("zyperos", "ZyperOS", "tarikbc/ZyperOS", true, 0xFF2E6457L),
     ZENITH("zenith", "Zenith", "zenmode-adri/Zenith", true, 0xFF2D6A8AL, betaLabel = true),
+    PAPERPLANE("paperplane", "PaperPlane", "PaperPlaneOS/paperplane", true, 0xFF5B5BA8L, betaLabel = true),
     ANDR36OID("andr36oid", "AndR36oid", "andr36oid/releases", false, 0xFF3D7A4AL);
 
     /**
@@ -39,12 +40,15 @@ enum class OsTarget(
             ZYPEROS -> n.contains("r36s")
             // the RK3326 card image (.img.gz); the .tar next to it is for the console's own updater
             ZENITH -> n.contains("rk3326") && n.endsWith(".img.gz")
+            // one image per console; the Allwinner H700 ones (Anbernic RG...) are not for the R36S family
+            PAPERPLANE -> !H700.containsMatchIn(n)
             // full card images only: the "OTA" zips are for the recovery of an installed system
             ANDR36OID -> !n.contains("ota")
         }
     }
 
     companion object {
+        private val H700 = Regex("""h700|(^|[^a-z])rg[-_]?(sp|cube|\d)""")
         fun byId(id: String?) = entries.firstOrNull { it.id == id }
     }
 }
