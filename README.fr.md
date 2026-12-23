@@ -3,6 +3,7 @@
 ![Plateforme](https://img.shields.io/badge/Plateforme-Android%20%7C%20Windows%20%7C%20macOS-green)
 
 <p>
+  <img src="https://img.shields.io/badge/-Syst%C3%A8mes%20pris%20en%20charge-555555?style=for-the-badge" alt="Systèmes pris en charge"><br>
   <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=for-the-badge" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=for-the-badge" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=for-the-badge" alt="dArkOSen"><br>
   <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=for-the-badge" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=for-the-badge" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=for-the-badge" alt="Zenith"><br>
   <img src="https://img.shields.io/badge/-PaperPlane-blue?style=for-the-badge" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=for-the-badge" alt="X7 Game"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=for-the-badge" alt="AndR36oid">
