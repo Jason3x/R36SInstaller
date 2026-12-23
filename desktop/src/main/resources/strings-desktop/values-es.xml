@@ -11,7 +11,7 @@
     <string name="r36_desktop_erase_yes">Borrar y escribir</string>
     <string name="r36_desktop_open_hint">La tarjeta debe estar conectada y visible en el ordenador (su pequeña partición FAT, llamada por ejemplo BOOT o R36SBOOT).</string>
     <string name="r36_desktop_pick_local_image">Usar un archivo de imagen de este ordenador</string>
-    <string name="r36_desktop_about_text">Escribe ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane o AndR36oid en una tarjeta microSD mediante un lector y después ajusta el DTB o la pantalla de la consola. Para Windows y macOS.</string>
+    <string name="r36_desktop_about_text">Escribe ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game o AndR36oid en una tarjeta microSD mediante un lector y después ajusta el DTB o la pantalla de la consola. Para Windows y macOS.</string>
     <string name="r36_desktop_about_libs">fat32-lib (LGPL 2.1), Apache Commons Compress, Compose Multiplatform y Material (Apache 2.0), XZ for Java (dominio público).</string>
     <string name="r36_desktop_prepare_hint">Esperando la herramienta de escritura de administrador (acepte el aviso del sistema si aparece). No desconecte la tarjeta.</string>
     <string name="r36_desktop_write_hint">Escribiendo la tarjeta. No la desconecte ni cierre la aplicación hasta que termine.</string>

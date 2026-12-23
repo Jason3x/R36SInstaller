@@ -12,7 +12,7 @@ enum class OsTarget(
     val includePrereleases: Boolean,
     /** Accent colour of the system's card, ARGB. */
     val accent: Long,
-    /** The pre-release switch of this system is called "beta versions" (Zenith, PaperPlane) instead of "pre-releases". */
+    /** The pre-release switch of this system is called "beta versions" (Zenith, PaperPlane, X7 Game) instead of "pre-releases". */
     val betaLabel: Boolean = false,
 ) {
     ARKOS4CLONE("arkos4clone", "ArkOS4Clone", "lcdyk0517/arkos4clone", false, 0xFF34507AL),
@@ -22,6 +22,7 @@ enum class OsTarget(
     ZYPEROS("zyperos", "ZyperOS", "tarikbc/ZyperOS", true, 0xFF2E6457L),
     ZENITH("zenith", "Zenith", "zenmode-adri/Zenith", true, 0xFF2D6A8AL, betaLabel = true),
     PAPERPLANE("paperplane", "PaperPlane", "PaperPlaneOS/paperplane", true, 0xFF5B5BA8L, betaLabel = true),
+    X7GAME("x7game", "X7 Game", "MarsInsanity/X7Game", true, 0xFF5B4FCFL, betaLabel = true),
     ANDR36OID("andr36oid", "AndR36oid", "andr36oid/releases", false, 0xFF3D7A4AL);
 
     /**
@@ -42,6 +43,8 @@ enum class OsTarget(
             ZENITH -> n.contains("rk3326") && n.endsWith(".img.gz")
             // one image per console; the Allwinner H700 ones (Anbernic RG...) are not for the R36S family
             PAPERPLANE -> !H700.containsMatchIn(n)
+            // the two card images (.img.zip: standard and v27protected); vmlinux.xz and the .x7update files are not images to flash
+            X7GAME -> n.startsWith("x7game-") && n.endsWith(".img.zip")
             // full card images only: the "OTA" zips are for the recovery of an installed system
             ANDR36OID -> !n.contains("ota")
         }

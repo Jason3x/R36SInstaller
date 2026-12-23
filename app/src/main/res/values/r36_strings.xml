@@ -98,7 +98,7 @@
     <string name="r36_repair_none">Nothing damaged found.</string>
     <string name="r36_pick_dtbo">Pick a .dtbo file</string>
 
-    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
+    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
     <string name="r36_about_credits">The systems and their authors</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress and AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (public domain).</string>
     <string name="r36_reconnect_title">Card disconnected</string>
@@ -164,7 +164,7 @@
     <string name="r36_andr_kernel_none">Your kernel is up to date.</string>
     <string name="r36_andr_kernel_done">Kernel %1$s installed.</string>
     <string name="r36_about_andr">AndR36oid support (profiles, hotfixes, kernel updates) follows the andr36oid_sdflasher flasher by the andr36oid team (GPL-3.0).</string>
-    <string name="r36_about_licenses">R36S Installer is free software under the GNU GPL v3. Writing engine: EtchDroid by Davide Depau (GPL-3.0). ZyperOS and its installer data: © Tarik Caramanico (GPL-3.0); the ZyperOS name and the Zyper mascot are his trademarks. andr36oid_sdflasher: andr36oid team (GPL-3.0). Zenith (zenmode-adri, a fork of AURKNIX and ROCKNIX, GPL-2.0): the list of its consoles comes from its DTB Selector. PaperPlane (PaperPlaneOS, GPL-3.0-or-later), ROCKNIX, Zenith, ArkOS4Clone, dArkOS4Clone, dArkOSen and AndR36oid images are downloaded from their authors, not bundled.</string>
+    <string name="r36_about_licenses">R36S Installer is free software under the GNU GPL v3. Writing engine: EtchDroid by Davide Depau (GPL-3.0). ZyperOS and its installer data: © Tarik Caramanico (GPL-3.0); the ZyperOS name and the Zyper mascot are his trademarks. andr36oid_sdflasher: andr36oid team (GPL-3.0). Zenith (zenmode-adri, a fork of AURKNIX and ROCKNIX, GPL-2.0): the list of its consoles comes from its DTB Selector. PaperPlane (PaperPlaneOS, GPL-3.0-or-later), X7 Game (MarsInsanity, GPL-3.0), ROCKNIX, Zenith, ArkOS4Clone, dArkOS4Clone, dArkOSen and AndR36oid images are downloaded from their authors, not bundled.</string>
     <string name="r36_usb_lost">The reader stopped answering in the middle of the copy. Unplug it and plug it back in (or try another cable or port), reopen the card, then press Apply again: it can be repeated safely.</string>
     <string name="r36_board_group">Board type</string>
     <string name="r36_os_zenith">Mainline Linux 6.12 firmware with fast boot and suspend, for RK3326 handhelds (zenmode-adri, beta)</string>
@@ -182,4 +182,6 @@
     <string name="r36_confirm_note_zenith">Only the FDT line of extlinux/extlinux.conf changes, and a copy of the old file is kept in extlinux/backups. A wrong choice gives a black screen: apply another model to fix it.</string>
     <string name="r36_os_paperplane">Fast-booting Linux 7.2 firmware (under 2 s to the menu), one image per console (PaperPlane, beta)</string>
     <string name="r36_paperplane_no_dtb">Nothing to set here: PaperPlane has one image per console and detects the screen by itself. If the picture is missing or wrong, hold Volume Down while powering on.</string>
+    <string name="r36_os_x7game">Game OS for the R36SX clones (SF3000 / GB350 chip), booted from the TF1 card, 13 s start. Two images: standard (V2.6 firmware) and v27protected (V2.7 / V3.0); try the first one, the wrong one does no harm (X7 Game, beta)</string>
+    <string name="r36_x7game_no_dtb">Nothing to set here: X7 Game has no console file to choose. If it does not start, flash the other image (the v27protected one for V2.7 or V3.0 firmware).</string>
 </resources>

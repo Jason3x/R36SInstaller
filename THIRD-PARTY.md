@@ -45,6 +45,12 @@ PaperPlane ([PaperPlaneOS/paperplane](https://github.com/PaperPlaneOS/paperplane
 (some parts GPL-2.0, see its `LICENSE` and `THIRD_PARTY.md`). The app only downloads its images from
 its releases and never bundles them; no code or data of PaperPlane is in the app.
 
+## X7 Game
+
+X7 Game ([MarsInsanity/X7Game](https://github.com/MarsInsanity/X7Game)) is GPL-3.0 and is based on
+NZEUS Deck (nzeuslab) and SiarheiVolkau's linux-hichip. The app only downloads its images from its
+releases and never bundles them; no code or data of X7 Game is in the app.
+
 ## AndR36oid
 
 The AndR36oid support (profile list on BOOT, profile files, hotfixes, kernel updates) follows the
@@ -53,7 +59,7 @@ team, GPL-3.0. No code is copied: it is rewritten in Kotlin from its source.
 
 ## Systems that are only downloaded
 
-ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith, PaperPlane and AndR36oid
+ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game and AndR36oid
 images are downloaded from their authors' releases and never bundled. Their licenses apply to
 them, not to the app.
 

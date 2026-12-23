@@ -403,7 +403,7 @@ class MainViewModel {
                             val l = com.jason3x.r36sinstaller.dtb.AndrFlow.profiles(f); val cur = com.jason3x.r36sinstaller.dtb.AndrFlow.current(f)
                             withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
                         }
-                        OsTarget.PAPERPLANE -> Unit
+                        OsTarget.PAPERPLANE, OsTarget.X7GAME -> Unit
                         OsTarget.ZENITH -> {
                             val m = com.jason3x.r36sinstaller.dtb.ZenithFlow.modelsOnCard(f, zenithCatalog); val cur = com.jason3x.r36sinstaller.dtb.ZenithFlow.currentDtb(f)
                             withContext(Dispatchers.Main) { zenithModels.clear(); zenithModels.addAll(m); zenithCurrent = cur }

@@ -70,6 +70,7 @@ fun DtbScreen(vm: MainViewModel) {
                 OsTarget.ZYPEROS -> ZyperPanel(vm)
                 OsTarget.ZENITH -> ZenithPanel(vm)
                 OsTarget.PAPERPLANE -> Notice(stringResource(R.string.r36_paperplane_no_dtb), Palette.AccentLight)
+                OsTarget.X7GAME -> Notice(stringResource(R.string.r36_x7game_no_dtb), Palette.AccentLight)
                 OsTarget.ROCKNIX -> RocknixPanel(vm)
                 OsTarget.ANDR36OID -> AndrPanel(vm)
                 null -> Unit

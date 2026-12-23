@@ -63,7 +63,7 @@ fun App(vm: MainViewModel) {
         Column(Modifier.fillMaxSize().widthIn(max = 760.dp).padding(horizontal = 20.dp)) {
             Spacer(Modifier.height(16.dp))
             Text("R36S Installer", color = Palette.Text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-            Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · AndR36oid")
+            Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · X7 Game · AndR36oid")
             Spacer(Modifier.height(14.dp))
             PillTabs(
                 listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_about)),
