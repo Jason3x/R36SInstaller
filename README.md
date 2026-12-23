@@ -3,10 +3,10 @@
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20macOS-green)
 
 <p>
-  <img src="https://img.shields.io/badge/-Supported%20systems-555555?style=for-the-badge" alt="Supported systems"><br>
-  <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=for-the-badge" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=for-the-badge" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=for-the-badge" alt="dArkOSen"><br>
-  <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=for-the-badge" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=for-the-badge" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=for-the-badge" alt="Zenith"><br>
-  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=for-the-badge" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=for-the-badge" alt="X7 Game"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=for-the-badge" alt="AndR36oid">
+  <img src="https://img.shields.io/badge/-Supported%20systems-555555?style=flat" alt="Supported systems"><br>
+  <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=flat" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=flat" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=flat" alt="dArkOSen"><br>
+  <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=flat" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=flat" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=flat" alt="Zenith"><br>
+  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
 </p>
 
 ![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
