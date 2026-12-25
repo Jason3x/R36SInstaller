@@ -20,6 +20,10 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,23 +77,23 @@ private fun StepHeader(n: Int, title: String) {
 
 @Composable
 private fun OsStep(vm: MainViewModel) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    var sel by remember { mutableStateOf(OsTarget.DARKOSEN) }
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         StepHeader(1, stringResource(R.string.r36_choose_system))
-        OsTarget.entries.forEach { os ->
-            Card(onClick = { vm.pickOs(os) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(Color(os.accent)), contentAlignment = Alignment.Center) {
-                        Text(os.displayName.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(os.displayName, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Palette.Text)
-                        Muted(stringResource(osDescription(os)))
-                        Text(os.repo, color = Palette.AccentLight, fontSize = 12.sp)
+        HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
+        Muted(stringResource(R.string.r36_change_system))
+        val beta = stringResource(R.string.r36_beta)
+        OsTarget.entries.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { os ->
+                    Box(Modifier.weight(1f)) {
+                        IconTile(os.displayName, Color(os.accent), if (os.includePrereleases && os.betaLabel) beta else null, os == sel) { sel = os }
                     }
                 }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+        MainButton(stringResource(R.string.r36_continue_with, sel.displayName)) { vm.pickOs(sel) }
     }
 }
 

@@ -8,6 +8,9 @@
     <string name="r36_os_darkosen">dArkOS pour R36S d\'origine, clones et Soy Sauce (djparentx)</string>
     <string name="r36_os_rocknix">Firmware moderne au noyau mainline, pour de nombreuses consoles</string>
     <string name="r36_os_zyperos">Firmware rapide et léger, avec un accueil en pixel art (tarikbc)</string>
+    <string name="r36_selected">Sélectionné</string>
+    <string name="r36_change_system">Changer de système</string>
+    <string name="r36_continue_with">Continuer avec %1$s</string>
     <string name="r36_choose_system">Choisis un système</string>
     <string name="r36_choose_image">Choisis une image %1$s</string>
     <string name="r36_rocknix_ab_hint">ROCKNIX RK3326 a deux images : « a » pour la R36S d\'origine / R33S / R35S, RG351 et RGB10, « b » pour les clones EE, XU Mini M et RGB10X.</string>

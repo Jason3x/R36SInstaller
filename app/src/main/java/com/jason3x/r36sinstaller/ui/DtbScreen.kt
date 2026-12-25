@@ -480,9 +480,9 @@ private fun PickedCard(title: String, value: String, onChange: () -> Unit) {
 /** Two columns of equal tiles. */
 @Composable
 private fun <T> Grid(items: List<T>, tile: @Composable (T) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { Box(Modifier.weight(1f)) { tile(it) } }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
@@ -495,13 +495,13 @@ private fun Tile(name: String, note: String?, selected: Boolean = false, onClick
     Column(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
-            .background(Palette.SurfaceHigh)
-            .border(1.5.dp, if (selected) Palette.AccentLight else androidx.compose.ui.graphics.Color.Transparent, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+            .heightIn(min = 72.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(if (selected) androidx.compose.ui.graphics.Color(0xFF1F1C14) else androidx.compose.ui.graphics.Color(0xFF181B20))
+            .border(1.5.dp, if (selected) Palette.Accent else androidx.compose.ui.graphics.Color(0xFF2C3139), androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Bottom,
     ) {
         Text(name, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
         note?.let { Text(it, color = Palette.Muted, fontSize = 11.sp) }

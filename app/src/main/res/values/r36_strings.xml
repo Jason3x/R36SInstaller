@@ -11,6 +11,9 @@
     <string name="r36_os_rocknix">Modern, mainline-kernel firmware for many handhelds</string>
     <string name="r36_os_zyperos">Fast, light firmware with a pixel-art home screen (tarikbc)</string>
 
+    <string name="r36_selected">Selected</string>
+    <string name="r36_change_system">Change system</string>
+    <string name="r36_continue_with">Continue with %1$s</string>
     <string name="r36_choose_system">Choose a system</string>
     <string name="r36_choose_image">Choose a %1$s image</string>
     <string name="r36_rocknix_ab_hint">ROCKNIX RK3326 has two images: \"a\" for the genuine R36S / R33S / R35S, RG351 and RGB10, \"b\" for EE clones, XU Mini M and RGB10X.</string>

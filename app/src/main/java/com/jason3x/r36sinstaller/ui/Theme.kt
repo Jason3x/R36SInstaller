@@ -7,6 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -120,7 +126,7 @@ fun Card(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, selected:
 @Composable
 fun MainButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     Button(
-        onClick, modifier.fillMaxWidth(), enabled = enabled, shape = RoundedCornerShape(50),
+        onClick, modifier.fillMaxWidth(), enabled = enabled, shape = RoundedCornerShape(18.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Palette.Accent, contentColor = Palette.OnAccent, disabledContainerColor = Palette.SurfaceHigh),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 14.dp),
     ) { Text(text, fontWeight = FontWeight.Bold, fontSize = 16.sp) }
@@ -153,4 +159,56 @@ fun formatSize(bytes: Long): String = when {
     bytes >= 1_000_000_000 -> "%.2f GB".format(bytes / 1e9)
     bytes >= 1_000_000 -> "%.0f MB".format(bytes / 1e6)
     else -> "%.0f kB".format(bytes / 1e3)
+}
+
+/** Big card for the chosen item, gold gradient. */
+@Composable
+fun HeroCard(title: String, text: String, meta: String?, badge: String, tint: Color = Palette.Accent, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(26.dp)
+    val base = Color(0xFF16181C)
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(lerp(base, tint, 0.38f), lerp(base, tint, 0.10f), base)))
+            .border(1.dp, lerp(base, tint, 0.45f), shape)
+            .padding(20.dp),
+    ) {
+        Text(
+            badge, color = Palette.OnAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.Accent).padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+        Spacer(Modifier.height(28.dp))
+        Text(title, color = Palette.Text, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(4.dp))
+        Text(text, color = Color(0xFFCFC9BB), fontSize = 13.sp)
+        meta?.let { Spacer(Modifier.height(8.dp)); Text(it, color = Palette.AccentLight, fontSize = 12.sp) }
+    }
+}
+
+/** A square-ish tile with a coloured initial, a name and an optional small tag (beta...). */
+@Composable
+fun IconTile(name: String, accent: Color, tag: String?, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 84.dp)
+            .clip(shape)
+            .background(if (selected) Color(0xFF1F1C14) else Color(0xFF181B20))
+            .border(1.5.dp, if (selected) Palette.Accent else Color(0xFF2C3139), shape)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+    ) {
+        Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(accent), contentAlignment = Alignment.Center) {
+            Text(name.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        }
+        tag?.let {
+            Text(
+                it, color = Palette.Warn, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.align(Alignment.TopEnd).border(1.dp, Color(0xFF6B5A2A), RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 2.dp),
+            )
+        }
+        Text(name, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.align(Alignment.BottomStart))
+    }
 }
