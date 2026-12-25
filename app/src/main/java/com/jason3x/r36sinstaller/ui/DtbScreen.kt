@@ -39,6 +39,7 @@ import com.jason3x.r36sinstaller.dtb.CloneConsole
 import com.jason3x.r36sinstaller.dtb.CloneFlow
 import com.jason3x.r36sinstaller.dtb.DarkosenFlow
 import com.jason3x.r36sinstaller.dtb.ZenithFlow
+import com.jason3x.r36sinstaller.dtb.MuosModel
 import com.jason3x.r36sinstaller.dtb.Overclock
 import com.jason3x.r36sinstaller.dtb.ZyperFlow
 
@@ -71,6 +72,7 @@ fun DtbScreen(vm: MainViewModel) {
                 OsTarget.ZENITH -> ZenithPanel(vm)
                 OsTarget.PAPERPLANE -> Notice(stringResource(R.string.r36_paperplane_no_dtb), Palette.AccentLight)
                 OsTarget.X7GAME -> Notice(stringResource(R.string.r36_x7game_no_dtb), Palette.AccentLight)
+                OsTarget.MUOS -> MuosPanel(vm)
                 OsTarget.ROCKNIX -> RocknixPanel(vm)
                 OsTarget.ANDR36OID -> AndrPanel(vm)
                 null -> Unit
@@ -266,6 +268,37 @@ private fun ZenithPanel(vm: MainViewModel) {
         }
     }
     MainButton(stringResource(R.string.r36_apply_to_card), enabled = model != null && !vm.dtbBusy) { model?.let(vm::applyZenith) }
+}
+
+@Composable
+private fun MuosPanel(vm: MainViewModel) {
+    val models = vm.muosModels
+    var pick by remember { mutableStateOf<MuosModel?>(null) }
+    var query by remember { mutableStateOf("") }
+    Card {
+        Text(stringResource(R.string.r36_muos_title), fontWeight = FontWeight.Bold, color = Palette.Text)
+        Muted(stringResource(R.string.r36_muos_hint))
+        Spacer(Modifier.size(6.dp))
+        val cur = vm.muosCurrent
+        Muted(if (cur == null) stringResource(R.string.r36_muos_default) else stringResource(R.string.r36_muos_current, models.firstOrNull { it.id == cur }?.name ?: cur))
+    }
+    if (models.isEmpty()) { Notice(stringResource(R.string.r36_muos_none), Palette.Warn); return }
+    val model = pick
+    if (model != null) PickedCard("DTB", model.name) { pick = null }
+    else Card {
+        Text("DTB", fontWeight = FontWeight.Bold, color = Palette.Text)
+        Spacer(Modifier.size(4.dp))
+        Muted(stringResource(R.string.r36_board_hint))
+        Spacer(Modifier.size(8.dp))
+        if (models.size > 8) {
+            SearchField(query) { query = it }
+            Spacer(Modifier.size(10.dp))
+        }
+        val shown = models.filter { query.isBlank() || it.name.contains(query.trim(), true) || it.id.contains(query.trim(), true) }
+        if (shown.isEmpty()) Muted(stringResource(R.string.r36_no_match))
+        Grid(shown) { m -> Tile(m.name, if (m.id == vm.muosCurrent) stringResource(R.string.r36_muos_in_use) else null, selected = m.id == vm.muosCurrent) { pick = m } }
+    }
+    MainButton(stringResource(R.string.r36_apply_to_card), enabled = model != null && !vm.dtbBusy) { model?.let(vm::applyMuos) }
 }
 
 @Composable

@@ -183,6 +183,15 @@
     <string name="r36_zenith_in_use">in use</string>
     <string name="r36_zenith_dtb_file">DTB file</string>
     <string name="r36_confirm_note_zenith">Only the FDT line of extlinux/extlinux.conf changes, and a copy of the old file is kept in extlinux/backups. A wrong choice gives a black screen: apply another model to fix it.</string>
+    <string name="r36_os_muos">MustardOS (muOS) for the R36S and R35S: console-style menu, about 30 libretro cores and standalone emulators (unofficial port by laurorual)</string>
+    <string name="r36_muos_title">muOS: your console\'s model</string>
+    <string name="r36_muos_hint">Without a choice the card starts for an R35S / R36S with the Panel 0 screen. Pick your model: it is applied at the first start, and the console restarts once by itself. Models other than Panel 0 are experimental. Keep headphones unplugged at that start.</string>
+    <string name="r36_muos_default">Model in use: none chosen (R35S / R36S Panel 0)</string>
+    <string name="r36_muos_current">Model in use: %1$s</string>
+    <string name="r36_muos_none">No model list (models.txt) was found on the card. Is it a muOS port card?</string>
+    <string name="r36_muos_in_use">in use</string>
+    <string name="r36_muos_model_id">Model id</string>
+    <string name="r36_confirm_note_muos">The model\'s U-Boot file is copied over the one the card starts with, and model.txt is written, as the port\'s own select-model script does. A wrong choice gives a black or garbled screen: apply another model to fix it. If the console freezes before the menu, turn it off and on again.</string>
     <string name="r36_os_paperplane">Fast-booting Linux 7.2 firmware (under 2 s to the menu), one image per console (PaperPlane, beta)</string>
     <string name="r36_paperplane_no_dtb">Nothing to set here: PaperPlane has one image per console and detects the screen by itself. If the picture is missing or wrong, hold Volume Down while powering on.</string>
     <string name="r36_os_x7game">Game OS for the R36SX clones (SF3000 / GB350 chip), booted from the TF1 card, 13 s start. Two images: standard (V2.6 firmware) and v27protected (V2.7 / V3.0); try the first one, the wrong one does no harm (X7 Game, beta)</string>

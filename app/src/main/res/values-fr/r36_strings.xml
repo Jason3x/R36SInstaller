@@ -171,6 +171,15 @@
     <string name="r36_zenith_in_use">utilisé</string>
     <string name="r36_zenith_dtb_file">Fichier DTB</string>
     <string name="r36_confirm_note_zenith">Seule la ligne FDT de extlinux/extlinux.conf change, et une copie de l\'ancien fichier est gardée dans extlinux/backups. Un mauvais choix donne un écran noir : appliquez un autre modèle pour corriger.</string>
+    <string name="r36_os_muos">MustardOS (muOS) pour R36S et R35S : menu façon console, environ 30 cores libretro et émulateurs autonomes (port non officiel de laurorual)</string>
+    <string name="r36_muos_title">muOS : le modèle de votre console</string>
+    <string name="r36_muos_hint">Sans choix, la carte démarre pour une R35S / R36S avec l\'écran Panel 0. Choisissez votre modèle : il s\'applique au premier démarrage, et la console redémarre une fois toute seule. Les modèles autres que Panel 0 sont expérimentaux. Gardez le casque débranché à ce démarrage.</string>
+    <string name="r36_muos_default">Modèle utilisé : aucun choisi (R35S / R36S Panel 0)</string>
+    <string name="r36_muos_current">Modèle utilisé : %1$s</string>
+    <string name="r36_muos_none">Aucune liste de modèles (models.txt) trouvée sur la carte. Est-ce bien une carte du port muOS ?</string>
+    <string name="r36_muos_in_use">utilisé</string>
+    <string name="r36_muos_model_id">Identifiant du modèle</string>
+    <string name="r36_confirm_note_muos">Le fichier U-Boot du modèle est copié par-dessus celui avec lequel la carte démarre, et model.txt est écrit, comme le fait le script select-model du port. Un mauvais choix donne un écran noir ou déformé : appliquez un autre modèle pour corriger. Si la console se fige avant le menu, éteignez-la puis rallumez-la.</string>
     <string name="r36_os_paperplane">Firmware Linux 7.2 à démarrage rapide (moins de 2 s jusqu\'au menu), une image par console (PaperPlane, bêta)</string>
     <string name="r36_paperplane_no_dtb">Rien à régler ici : PaperPlane a une image par console et détecte l\'écran tout seul. Si l\'image manque ou est fausse, maintenez Volume bas en allumant.</string>
     <string name="r36_os_x7game">OS de jeu pour les clones R36SX (puce SF3000 / GB350), démarré depuis la carte TF1, 13 s de démarrage. Deux images : standard (firmware V2.6) et v27protected (V2.7 / V3.0) ; essayez la première, la mauvaise ne fait aucun mal (X7 Game, bêta)</string>

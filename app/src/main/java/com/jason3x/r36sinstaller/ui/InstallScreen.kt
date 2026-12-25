@@ -59,6 +59,7 @@ fun osDescription(os: OsTarget) = when (os) {
     OsTarget.ZENITH -> R.string.r36_os_zenith
     OsTarget.PAPERPLANE -> R.string.r36_os_paperplane
     OsTarget.X7GAME -> R.string.r36_os_x7game
+    OsTarget.MUOS -> R.string.r36_os_muos
     OsTarget.ANDR36OID -> R.string.r36_os_andr36oid
 }
 

@@ -15,7 +15,7 @@ version = "1.4.0"
 val androidApp = rootDir.resolve("../app/src/main")
 val sharedKotlin = listOf(
     "data/GitHub.kt", "data/ImageReader.kt", "data/OsTarget.kt", "data/Downloader.kt",
-    "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt", "dtb/ZenithFlow.kt",
+    "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt", "dtb/ZenithFlow.kt", "dtb/MuosFlow.kt",
     "usb/RawDisk.kt", "ui/Theme.kt", "ui/DtbScreen.kt",
 )
 val generated = layout.buildDirectory.dir("generated")

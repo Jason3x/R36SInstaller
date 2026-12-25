@@ -6,13 +6,13 @@
   <img src="https://img.shields.io/badge/-Supported%20systems-555555?style=flat" alt="Supported systems"><br>
   <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=flat" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=flat" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=flat" alt="dArkOSen"><br>
   <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=flat" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=flat" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=flat" alt="Zenith"><br>
-  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
+  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
 </p>
 
 ![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
 
-Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
+Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
 All you need is a USB card reader. The same app also exists for **Windows and macOS**.
 
 [🇫🇷 Version française](README.fr.md)
@@ -21,7 +21,7 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 
 ## ✨ Features
 
-- 🎮 **Nine systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game and AndR36oid, with the card images for the R36S family
+- 🎮 **Ten systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS and AndR36oid, with the card images for the R36S family
 - ⬇️ **Latest release, checked** — downloaded from the system's GitHub repository (resumable), SHA-256 verified when the release publishes one
 - 💾 **Write over USB (OTG)** — no root, written and read back to catch a faulty card or reader (the check can be switched off)
 - 📦 **Image never unpacked on the phone** — `.img`, `.img.xz`, `.img.gz`, `.zip`, `.7z` and split archives (`.7z.001`, …) are decompressed on the fly, so only the download needs room (4.3 GB for ArkOS4Clone instead of 17 GB)
@@ -85,6 +85,7 @@ The apps are **not code-signed**: Windows SmartScreen says "Windows protected yo
 | **Zenith** | `zenmode-adri/Zenith` | Image `.img.gz` of the RK3326 card (the `.tar` next to it is for the console's own updater). The latest build is flagged as a pre-release, so the **beta versions** switch shows it. The card boots the R36 Ultra's device tree: the console is picked by brand from Zenith's own list of 86 models, and only the `FDT` line of `extlinux/extlinux.conf` changes (old copy kept in `extlinux/backups`). Other `.dtb` files found on the card are offered too |
 | **PaperPlane** | `PaperPlaneOS/paperplane` | One image per console, so there is nothing to set in the DTB tab: pick the image of your console in the list. Only the RK3326 images (A10 Mini V4, R36S, R36S universal, R36H Pro Max) are shown; the Allwinner H700 ones (Anbernic RG…) are hidden. The first release is a beta, shown with the **beta versions** switch. *R36S universal is for genuine R36S boards with Panel 4: on a clone its image can damage the device* |
 | **X7 Game** | `MarsInsanity/X7Game` | For the **R36SX** clones (SF3000 / GB350 chip), not for the RK3326 consoles. It starts from the TF1 card and never touches the console's internal memory. Each release has two images, `x7game-r36sx-…img.zip` (V2.6 firmware) and `x7game-r36sx-v27protected-…img.zip` (V2.7 / V3.0): start with the first one, the wrong one does no harm. Nothing to set in the DTB tab. All its releases are release candidates, shown with the **beta versions** switch |
+| **muOS** | `laurorual/MustardOS-R36S-port` | **Unofficial port** of MustardOS (muOS) to the R36S / R35S, not made or supported by the MustardOS team (questions go to the port's own issues). Image `.img.xz`; the `.p2.img.gz` next to it is the firmware update the console installs by itself, so it is not offered. Without a choice it starts for the **Panel 0** screen. The DTB tab reads the card's own `models.txt` and does what the port's `select-model` script does: it copies the model's U-Boot file and writes `model.txt`. Models other than Panel 0 are experimental. Its code is MIT, but the MustardOS name and themes and some cores are non-commercial: the firmware must not be sold |
 | **AndR36oid** | `andr36oid/releases` | Console, then profile, from the card's own `andr36oid-profiles.txt`: the profile's device trees and boot pictures go to the root of BOOT. **Hotfixes** and **kernel updates** are fetched for the card's exact build, checked against their SHA-256 and read back |
 | **ROCKNIX** | `ROCKNIX/distribution` | ROCKNIX detects the console by itself, so only the **screen** is chosen. The panel files are fetched when the page opens and shown as tiles (R36S original, R36S clones, other brands); the chosen one is written as `overlays/mipi-panel.dtbo`, the old one kept as `.orig`. A `.dtbo` of your own can also be picked |
 
@@ -167,7 +168,7 @@ R36S Installer is free software released under the **[GPL-3.0](LICENSE)**.
 
 Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
-**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
+**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
 
 > The names ZyperOS and Zyper, and the Zyper mascot and logos, belong to Tarik Caramanico ([NOTICE](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE)). This app names ZyperOS only to say what it installs, and ships none of its artwork. The app's icon is its own.
 
@@ -182,6 +183,7 @@ Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 - Christian Haitian for ArkOS and dArkOS, which the clone systems descend from
 - [zenmode-adri](https://github.com/zenmode-adri) for [Zenith](https://github.com/zenmode-adri/Zenith), and [lcdyk0517 and AveyondFly](https://github.com/AveyondFly/distribution_rocknix) for AURKNIX, which it builds on
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) for PaperPlane
+- [laurorual](https://github.com/laurorual/MustardOS-R36S-port) for the unofficial muOS port for the R36S, and the [MustardOS](https://muos.dev) team for muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) for X7 Game, built on [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) and SiarheiVolkau's [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip)
 - The [ROCKNIX](https://github.com/ROCKNIX/distribution) team and the [andr36oid](https://github.com/andr36oid) team (AndR36oid and andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) and [waldheinz](https://github.com/waldheinz) (fat32-lib)

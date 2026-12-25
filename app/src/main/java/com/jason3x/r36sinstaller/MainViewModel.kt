@@ -29,6 +29,8 @@ import com.jason3x.r36sinstaller.dtb.DarkosenFlow
 import com.jason3x.r36sinstaller.dtb.DarkosenModel
 import com.jason3x.r36sinstaller.dtb.ZenithFlow
 import com.jason3x.r36sinstaller.dtb.ZenithModel
+import com.jason3x.r36sinstaller.dtb.MuosFlow
+import com.jason3x.r36sinstaller.dtb.MuosModel
 import com.jason3x.r36sinstaller.dtb.OsDetector
 import com.jason3x.r36sinstaller.dtb.Overclock
 import com.jason3x.r36sinstaller.dtb.RocknixFlow
@@ -103,6 +105,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** Zenith: the consoles of its list whose device tree the card holds (plus unknown .dtb files), and the DTB in use. */
     val zenithModels = mutableStateListOf<ZenithModel>()
     var zenithCurrent by mutableStateOf<String?>(null)
+    /** muOS: the models of the card's models.txt, and the one chosen (model.txt). */
+    val muosModels = mutableStateListOf<MuosModel>()
+    var muosCurrent by mutableStateOf<String?>(null)
     private var zenithCatalog = emptyList<ZenithModel>()
     val andrProfiles = mutableStateListOf<com.jason3x.r36sinstaller.dtb.AndrProfile>()
     var andrCurrent by mutableStateOf<String?>(null)
@@ -423,6 +428,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                             withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
                         }
                         OsTarget.PAPERPLANE, OsTarget.X7GAME -> Unit
+                        OsTarget.MUOS -> {
+                            val m = MuosFlow.modelsOnCard(f); val cur = MuosFlow.current(f)
+                            withContext(Dispatchers.Main) { muosModels.clear(); muosModels.addAll(m); muosCurrent = cur }
+                        }
                         OsTarget.ZENITH -> {
                             val m = ZenithFlow.modelsOnCard(f, zenithCatalog); val cur = ZenithFlow.currentDtb(f)
                             withContext(Dispatchers.Main) { zenithModels.clear(); zenithModels.addAll(m); zenithCurrent = cur }
@@ -525,6 +534,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             note = ctx.getString(R.string.r36_confirm_note_zenith)) {
             runDtb { ZenithFlow.apply(it, m.dtb, ::log) }
             zenithCurrent = m.dtb
+        }
+
+    fun applyMuos(m: MuosModel) =
+        ask(R.string.r36_confirm_board to m.name, R.string.r36_muos_model_id to m.id, note = ctx.getString(R.string.r36_confirm_note_muos)) {
+            runDtb { MuosFlow.apply(it, m, ::log) }
+            muosCurrent = m.id
         }
 
     fun applyAndr(p: com.jason3x.r36sinstaller.dtb.AndrProfile) =

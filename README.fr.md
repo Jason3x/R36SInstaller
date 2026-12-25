@@ -6,13 +6,13 @@
   <img src="https://img.shields.io/badge/-Syst%C3%A8mes%20pris%20en%20charge-555555?style=flat" alt="Systèmes pris en charge"><br>
   <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=flat" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=flat" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=flat" alt="dArkOSen"><br>
   <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=flat" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=flat" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=flat" alt="Zenith"><br>
-  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
+  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
 </p>
 
 ![Écriture](https://img.shields.io/badge/%C3%89criture%20Android-EtchDroid-orange)
 ![Licence](https://img.shields.io/badge/Licence-GPL--3.0-lightgrey)
 
-Installez **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game ou AndR36oid** sur une carte microSD directement depuis votre téléphone, puis réglez le DTB ou l'écran de votre console sur la carte : les étapes de l'outil de chaque système, sans ordinateur et sans root.
+Installez **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS ou AndR36oid** sur une carte microSD directement depuis votre téléphone, puis réglez le DTB ou l'écran de votre console sur la carte : les étapes de l'outil de chaque système, sans ordinateur et sans root.
 Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Windows et macOS**.
 
 [🇬🇧 English version](README.md)
@@ -21,7 +21,7 @@ Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Wi
 
 ## ✨ Fonctionnalités
 
-- 🎮 **Neuf systèmes** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game et AndR36oid, avec les images de carte de la famille R36S
+- 🎮 **Dix systèmes** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS et AndR36oid, avec les images de carte de la famille R36S
 - ⬇️ **Dernière version, vérifiée** — téléchargée depuis le dépôt GitHub du système (reprise possible), SHA-256 vérifié quand la release en publie un
 - 💾 **Écriture par USB (OTG)** — sans root, écrite puis relue pour repérer une carte ou un lecteur défectueux (la vérification peut être désactivée)
 - 📦 **Image jamais décompressée sur le téléphone** — `.img`, `.img.xz`, `.img.gz`, `.zip`, `.7z` et archives découpées (`.7z.001`, …) sont décompressées au vol : seul le téléchargement prend de la place (4,3 Go pour ArkOS4Clone au lieu de 17 Go)
@@ -85,6 +85,7 @@ Les applications **ne sont pas signées** : Windows SmartScreen affiche « Windo
 | **Zenith** | `zenmode-adri/Zenith` | Image `.img.gz` de la carte RK3326 (le `.tar` à côté sert à la mise à jour depuis la console). La version la plus récente est marquée comme pré-version : l'interrupteur **versions bêta** l'affiche. La carte démarre avec le device tree de la R36 Ultra : la console se choisit par marque dans la liste de 86 modèles de Zenith, et seule la ligne `FDT` de `extlinux/extlinux.conf` change (l'ancienne copie reste dans `extlinux/backups`). Les autres fichiers `.dtb` trouvés sur la carte sont proposés aussi |
 | **PaperPlane** | `PaperPlaneOS/paperplane` | Une image par console, donc rien à régler dans l'onglet DTB : choisissez l'image de votre console dans la liste. Seules les images RK3326 (A10 Mini V4, R36S, R36S universal, R36H Pro Max) sont affichées ; celles de l'Allwinner H700 (Anbernic RG…) sont masquées. La première version est une bêta, affichée avec l'interrupteur **versions bêta**. *R36S universal est pour les vraies cartes R36S avec écran Panel 4 : sur un clone, son image peut abîmer la console* |
 | **X7 Game** | `MarsInsanity/X7Game` | Pour les clones **R36SX** (puce SF3000 / GB350), pas pour les consoles RK3326. Il démarre depuis la carte TF1 et ne touche jamais à la mémoire interne de la console. Chaque version a deux images, `x7game-r36sx-…img.zip` (firmware V2.6) et `x7game-r36sx-v27protected-…img.zip` (V2.7 / V3.0) : commencez par la première, la mauvaise ne fait aucun mal. Rien à régler dans l'onglet DTB. Toutes ses versions sont des release candidates, affichées avec l'interrupteur **versions bêta** |
+| **muOS** | `laurorual/MustardOS-R36S-port` | **Port non officiel** de MustardOS (muOS) pour R36S / R35S, ni fait ni supporté par l'équipe MustardOS (les questions vont dans les issues du port). Image `.img.xz` ; le `.p2.img.gz` à côté est la mise à jour que la console installe elle-même, il n'est donc pas proposé. Sans choix, la carte démarre pour l'écran **Panel 0**. L'onglet DTB lit le `models.txt` de la carte et fait ce que fait le script `select-model` du port : il copie le fichier U-Boot du modèle et écrit `model.txt`. Les modèles autres que Panel 0 sont expérimentaux. Son code est MIT, mais le nom et les thèmes MustardOS et certains cores sont non commerciaux : le firmware ne doit pas être vendu |
 | **AndR36oid** | `andr36oid/releases` | Console, puis profil, d'après le `andr36oid-profiles.txt` de la carte : les device trees et images de démarrage du profil vont à la racine de BOOT. Les **correctifs** et **mises à jour du noyau** sont récupérés pour la version exacte de la carte, vérifiés par SHA-256 et relus |
 | **ROCKNIX** | `ROCKNIX/distribution` | ROCKNIX détecte la console tout seul : seul l'**écran** se choisit. Les fichiers d'écran sont récupérés à l'ouverture de la page et affichés en tuiles (R36S d'origine, clones de R36S, autres marques) ; celui choisi s'écrit en `overlays/mipi-panel.dtbo`, l'ancien gardé en `.orig`. On peut aussi choisir un `.dtbo` à soi |
 
@@ -167,7 +168,7 @@ R36S Installer est un logiciel libre publié sous **[GPL-3.0](LICENSE)**.
 
 Tout ce dont l'app est faite est listé dans [THIRD-PARTY.md](THIRD-PARTY.md).
 
-**Les systèmes ne sont pas dans l'app.** Les images d'ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game et AndR36oid sont téléchargées depuis les versions de leurs auteurs, et leurs propres licences et conditions s'appliquent.
+**Les systèmes ne sont pas dans l'app.** Les images d'ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS et AndR36oid sont téléchargées depuis les versions de leurs auteurs, et leurs propres licences et conditions s'appliquent.
 
 > Les noms ZyperOS et Zyper, ainsi que la mascotte et les logos Zyper, appartiennent à Tarik Caramanico ([NOTICE](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE)). Cette app nomme ZyperOS uniquement pour dire ce qu'elle installe, et n'embarque aucune de ses illustrations. L'icône de l'app est la sienne.
 
@@ -182,6 +183,7 @@ Tout ce dont l'app est faite est listé dans [THIRD-PARTY.md](THIRD-PARTY.md).
 - Christian Haitian pour ArkOS et dArkOS, dont descendent les systèmes clones
 - [zenmode-adri](https://github.com/zenmode-adri) pour [Zenith](https://github.com/zenmode-adri/Zenith), et [lcdyk0517 et AveyondFly](https://github.com/AveyondFly/distribution_rocknix) pour AURKNIX, sur lequel il s'appuie
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) pour PaperPlane
+- [laurorual](https://github.com/laurorual/MustardOS-R36S-port) pour le port non officiel de muOS pour R36S, et l'équipe [MustardOS](https://muos.dev) pour muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) pour X7 Game, bâti sur [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) et le [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip) de SiarheiVolkau
 - L'équipe [ROCKNIX](https://github.com/ROCKNIX/distribution) et l'équipe [andr36oid](https://github.com/andr36oid) (AndR36oid et andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) et [waldheinz](https://github.com/waldheinz) (fat32-lib)

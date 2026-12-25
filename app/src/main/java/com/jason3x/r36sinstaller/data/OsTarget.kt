@@ -23,6 +23,7 @@ enum class OsTarget(
     ZENITH("zenith", "Zenith", "zenmode-adri/Zenith", true, 0xFF2D6A8AL, betaLabel = true),
     PAPERPLANE("paperplane", "PaperPlane", "PaperPlaneOS/paperplane", true, 0xFF5B5BA8L, betaLabel = true),
     X7GAME("x7game", "X7 Game", "MarsInsanity/X7Game", true, 0xFF5B4FCFL, betaLabel = true),
+    MUOS("muos", "muOS", "laurorual/MustardOS-R36S-port", false, 0xFF9A7B22L),
     ANDR36OID("andr36oid", "AndR36oid", "andr36oid/releases", false, 0xFF3D7A4AL);
 
     /**
@@ -45,6 +46,8 @@ enum class OsTarget(
             PAPERPLANE -> !H700.containsMatchIn(n)
             // the two card images (.img.zip: standard and v27protected); vmlinux.xz and the .x7update files are not images to flash
             X7GAME -> n.startsWith("x7game-") && n.endsWith(".img.zip")
+            // the card image .img.xz; the .p2.img.gz next to it is the firmware update the console installs by itself
+            MUOS -> n.startsWith("mustardos-r36s-port") && n.endsWith(".img.xz")
             // full card images only: the "OTA" zips are for the recovery of an installed system
             ANDR36OID -> !n.contains("ota")
         }

@@ -103,6 +103,9 @@ class MainViewModel {
     /** Zenith: the consoles of its list whose device tree the card holds (plus unknown .dtb files), and the DTB in use. */
     val zenithModels = mutableStateListOf<com.jason3x.r36sinstaller.dtb.ZenithModel>()
     var zenithCurrent by mutableStateOf<String?>(null)
+    /** muOS: the models of the card's models.txt, and the one chosen (model.txt). */
+    val muosModels = mutableStateListOf<com.jason3x.r36sinstaller.dtb.MuosModel>()
+    var muosCurrent by mutableStateOf<String?>(null)
     private var zenithCatalog = emptyList<com.jason3x.r36sinstaller.dtb.ZenithModel>()
     val andrProfiles = mutableStateListOf<com.jason3x.r36sinstaller.dtb.AndrProfile>()
     var andrCurrent by mutableStateOf<String?>(null)
@@ -404,6 +407,10 @@ class MainViewModel {
                             withContext(Dispatchers.Main) { andrProfiles.clear(); andrProfiles.addAll(l); andrCurrent = cur }
                         }
                         OsTarget.PAPERPLANE, OsTarget.X7GAME -> Unit
+                        OsTarget.MUOS -> {
+                            val m = com.jason3x.r36sinstaller.dtb.MuosFlow.modelsOnCard(f); val cur = com.jason3x.r36sinstaller.dtb.MuosFlow.current(f)
+                            withContext(Dispatchers.Main) { muosModels.clear(); muosModels.addAll(m); muosCurrent = cur }
+                        }
                         OsTarget.ZENITH -> {
                             val m = com.jason3x.r36sinstaller.dtb.ZenithFlow.modelsOnCard(f, zenithCatalog); val cur = com.jason3x.r36sinstaller.dtb.ZenithFlow.currentDtb(f)
                             withContext(Dispatchers.Main) { zenithModels.clear(); zenithModels.addAll(m); zenithCurrent = cur }
@@ -462,6 +469,12 @@ class MainViewModel {
         ask("r36_confirm_variant" to m.familyName.ifEmpty { s("r36_zenith_on_card") }, "r36_confirm_board" to m.name, "r36_zenith_dtb_file" to m.dtb, note = s("r36_confirm_note_zenith")) {
             runDtb { com.jason3x.r36sinstaller.dtb.ZenithFlow.apply(it, m.dtb, ::log) }
             zenithCurrent = m.dtb
+        }
+
+    fun applyMuos(m: com.jason3x.r36sinstaller.dtb.MuosModel) =
+        ask("r36_confirm_board" to m.name, "r36_muos_model_id" to m.id, note = s("r36_confirm_note_muos")) {
+            runDtb { com.jason3x.r36sinstaller.dtb.MuosFlow.apply(it, m, ::log) }
+            muosCurrent = m.id
         }
 
     fun applyAndr(p: com.jason3x.r36sinstaller.dtb.AndrProfile) =

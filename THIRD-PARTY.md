@@ -51,6 +51,15 @@ X7 Game ([MarsInsanity/X7Game](https://github.com/MarsInsanity/X7Game)) is GPL-3
 NZEUS Deck (nzeuslab) and SiarheiVolkau's linux-hichip. The app only downloads its images from its
 releases and never bundles them; no code or data of X7 Game is in the app.
 
+## muOS
+
+The unofficial muOS port for the R36S ([laurorual/MustardOS-R36S-port](https://github.com/laurorual/MustardOS-R36S-port))
+has MIT code, and other components under their own licenses (see its `docs/LICENSING.md`): the
+MustardOS name and themes are CC BY-NC 4.0, and some cores are non-commercial only, so the
+firmware must not be sold. The MustardOS team did not make or approve the port. The app only
+downloads its images from its releases and never bundles them. The model choice only reads the
+card's own `models.txt` and does what the port's `select-model.sh` does; no code of the port is in the app.
+
 ## AndR36oid
 
 The AndR36oid support (profile list on BOOT, profile files, hotfixes, kernel updates) follows the
@@ -59,7 +68,7 @@ team, GPL-3.0. No code is copied: it is rewritten in Kotlin from its source.
 
 ## Systems that are only downloaded
 
-ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game and AndR36oid
+ArkOS4Clone and dArkOS4Clone (lcdyk0517), dArkOSen (djparentx), ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS and AndR36oid
 images are downloaded from their authors' releases and never bundled. Their licenses apply to
 them, not to the app.
 
