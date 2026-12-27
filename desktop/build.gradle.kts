@@ -16,7 +16,7 @@ val androidApp = rootDir.resolve("../app/src/main")
 val sharedKotlin = listOf(
     "data/GitHub.kt", "data/ImageReader.kt", "data/OsTarget.kt", "data/Downloader.kt",
     "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt", "dtb/ZenithFlow.kt", "dtb/MuosFlow.kt",
-    "usb/RawDisk.kt", "ui/Theme.kt", "ui/DtbScreen.kt",
+    "usb/RawDisk.kt", "ui/Theme.kt", "ui/DtbScreen.kt", "ui/HelpScreen.kt",
 )
 val generated = layout.buildDirectory.dir("generated")
 val syncShared by tasks.registering(Sync::class) {
@@ -24,7 +24,7 @@ val syncShared by tasks.registering(Sync::class) {
         include(sharedKotlin.map { "com/jason3x/r36sinstaller/$it" })
         include("de/waldheinz/**")
         eachFile {
-            if (name == "DtbScreen.kt") filter { line ->
+            if (name == "DtbScreen.kt" || name == "HelpScreen.kt") filter { line ->
                 when {
                     line.startsWith("import eu.depau.etchdroid.R") -> "import com.jason3x.r36sinstaller.desktop.R"
                     line.startsWith("import androidx.activity") -> ""

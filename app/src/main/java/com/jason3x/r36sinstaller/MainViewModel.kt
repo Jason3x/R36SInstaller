@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-enum class Tab { INSTALL, DTB, ABOUT }
+enum class Tab { INSTALL, DTB, HELP, ABOUT }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
 

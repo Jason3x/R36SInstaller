@@ -40,7 +40,7 @@ import java.io.File
 import java.io.IOException
 import java.util.prefs.Preferences
 
-enum class Tab { INSTALL, DTB, ABOUT }
+enum class Tab { INSTALL, DTB, HELP, ABOUT }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
 
