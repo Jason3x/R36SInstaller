@@ -49,8 +49,8 @@ android {
         applicationId = "com.jason3x.r36sinstaller"
         minSdk = sdkMin
         targetSdk = sdkTarget
-        versionCode = 9
-        versionName = "1.5"
+        versionCode = 10
+        versionName = "2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
