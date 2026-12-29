@@ -92,3 +92,12 @@ The `gplay` flavor also carries Google Play review, Sentry and Firebase Crashlyt
 terms); the published `foss` build has none of them.
 
 Tests only: JUnit, org.json (JSON License). They are not in the APK.
+
+## MIPS tab (TreeFrogUI)
+
+- **TreeFrogUI** is © tzubertowski and its contributors, under CC BY-NC-SA 4.0 (non-commercial). The app does not
+  carry it: it downloads the latest release of <https://github.com/tzubertowski/treefrog-ui> when the user asks,
+  and copies it to the user's card. Its page: <https://github.com/tzubertowski/TreeFrogUI>.
+- **Stock card backups** are made by others and listed in <https://github.com/Jason3x/R36S-MIPS-Assets>:
+  R36HD and SF3000HD without HDMI by tzubertowski (<https://github.com/tzubertowski/H.OS_stock_backup>);
+  SF3000, SF3000 HD, SF3100, SF3500 and GB350 by Q-ta-s (<https://github.com/Q-ta-s/q-ta-s.github.io/releases>).

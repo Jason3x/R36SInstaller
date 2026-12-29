@@ -47,8 +47,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.jason3x.r36sinstaller.mips.Mips
+import com.jason3x.r36sinstaller.mips.MipsDevice
 
-enum class Tab { INSTALL, DTB, HELP, ABOUT }
+enum class Tab { INSTALL, DTB, MIPS, HELP, ABOUT }
+enum class MipsStep { PICK, RESTORE, COPY, DONE }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
 
@@ -186,6 +189,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** EtchDroid's last screen brought the user back: [success] = the card was written (and verified). */
     fun onWriterResult(success: Boolean) {
         if (!FlashSession.takeResult(ctx)) return
+        if (mipsRestoring) {
+            mipsRestoring = false
+            tab = Tab.MIPS
+            if (!success) { mipsError = ctx.getString(R.string.r36_write_not_finished); return }
+            mipsError = null; mipsStep = MipsStep.COPY
+            FlashSession.clearReady(ctx)
+            viewModelScope.launch(Dispatchers.IO) { runCatching { purgeCache(0L) } }
+            viewModelScope.launch { delay(2500); refreshReaders() }
+            return
+        }
         val flashed = FlashSession.flashedOs(ctx) ?: os
         os = flashed
         if (!success) {
@@ -670,6 +683,126 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun writeRocknixOverlay(uri: Uri) = runDtb { fs ->
         val data = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
         RocknixFlow.installPanelOverlay(fs, data)
+    }
+
+    // ---------------------------------------------------------------- MIPS (TreeFrogUI)
+
+    var mipsStep by mutableStateOf(MipsStep.PICK)
+    var mipsDevices by mutableStateOf<List<MipsDevice>?>(null)
+    var mipsLoading by mutableStateOf(false)
+    var mipsDevice by mutableStateOf<MipsDevice?>(null)
+    var mipsError by mutableStateOf<String?>(null)
+    var mipsBusy by mutableStateOf(false)
+    /** 0 = downloading TreeFrogUI, 1 = checking it, 2 = copying to the card. */
+    var mipsPhase by mutableStateOf(0)
+    var mipsDone by mutableStateOf(0L)
+    var mipsTotal by mutableStateOf(-1L)
+    var mipsCurrent by mutableStateOf("")
+    private var mipsLocal: Source.Local? = null
+
+    /** The write of a stock backup is running or waiting for EtchDroid (kept across a process restart). */
+    var mipsRestoring: Boolean
+        get() = ctx.getSharedPreferences("r36", android.content.Context.MODE_PRIVATE).getBoolean("mips_restoring", false)
+        private set(v) { ctx.getSharedPreferences("r36", android.content.Context.MODE_PRIVATE).edit().putBoolean("mips_restoring", v).apply() }
+
+    fun loadMips() {
+        if (mipsLoading) return
+        mipsLoading = true; mipsError = null
+        viewModelScope.launch {
+            try {
+                mipsDevices = withContext(Dispatchers.IO) { Mips.loadDevices() }
+            } catch (e: Exception) {
+                mipsError = ctx.getString(R.string.r36_mips_load_failed) + "\n\n" + (e.message ?: e.toString())
+            } finally { mipsLoading = false }
+        }
+    }
+
+    fun pickMips(d: MipsDevice) { mipsDevice = d; mipsLocal = null; mipsError = null; mipsStep = MipsStep.RESTORE }
+
+    fun mipsBack() {
+        if (mipsBusy || FlashSession.busy) return
+        mipsError = null
+        mipsStep = when (mipsStep) { MipsStep.RESTORE -> MipsStep.PICK; MipsStep.COPY -> MipsStep.RESTORE; MipsStep.DONE -> MipsStep.PICK; else -> MipsStep.PICK }
+    }
+
+    fun mipsSkipRestore() { mipsError = null; mipsStep = MipsStep.COPY; refreshReaders() }
+
+    /** A backup file picked on the phone, for a model that has none published. */
+    fun mipsPickLocal(uri: Uri) {
+        var name = "backup.img"
+        var size = -1L
+        ctx.contentResolver.query(uri, null, null, null, null)?.use { c ->
+            if (c.moveToFirst()) {
+                c.getColumnIndex(OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 }?.let { name = c.getString(it) }
+                c.getColumnIndex(OpenableColumns.SIZE).takeIf { it >= 0 }?.let { size = c.getLong(it) }
+            }
+        }
+        if (ImageFormat.of(name) == null) { mipsError = ctx.getString(R.string.r36_unknown_format, name); return }
+        mipsLocal = Source.Local(uri, name, size)
+        mipsError = null
+        mipsStartRestore()
+    }
+
+    /** Step 1: downloads the stock backup (or takes the picked one) and hands it to EtchDroid. */
+    fun mipsStartRestore() {
+        val d = mipsDevice ?: return
+        val src: Source = mipsLocal ?: d.choice()?.let { Source.Release(it) } ?: return
+        mipsError = null; error = null; flashFailed = false
+        closeCard()
+        mipsRestoring = true
+        FlashSession.start(ctx, src, null)
+    }
+
+    /** Step 2: downloads the latest TreeFrogUI and copies it, with the model's boot files, to the restored card. */
+    fun mipsCopy() {
+        val dev = mipsDevice ?: return
+        if (mipsBusy) return
+        val r = reader ?: run { refreshReaders(); reader } ?: run { mipsError = ctx.getString(R.string.r36_no_reader); return }
+        closeCard()
+        mipsBusy = true; mipsError = null; mipsPhase = 0; mipsDone = 0; mipsTotal = -1; mipsCurrent = ""
+        viewModelScope.launch {
+            val dir = File(ctx.cacheDir, "mips")
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                val choice = withContext(Dispatchers.IO) { Mips.latestPackage() }
+                mipsCurrent = choice.displayName
+                val zip = Downloader.download(choice, dir) { n, t -> mipsDone = n; mipsTotal = t }.single()
+                (choice.checksumSource as? com.jason3x.r36sinstaller.data.ChecksumSource.Known)?.let { k ->
+                    mipsPhase = 1; mipsDone = 0
+                    val got = Downloader.sha256(zip) { n, t -> mipsDone = n; mipsTotal = t }
+                    if (got != k.hex) { zip.delete(); throw IllegalStateException(ctx.getString(R.string.r36_checksum_mismatch)) }
+                }
+                mipsPhase = 2; mipsDone = 0; mipsTotal = -1
+                withContext(Dispatchers.IO) {
+                    // The reader can lose the link in a long copy: the copy can be repeated, so reconnect and start again
+                    var attempt = 0
+                    while (true) {
+                        var d: com.jason3x.r36sinstaller.usb.RawDisk? = null
+                        try {
+                            d = UsbCard.open(ctx, r)
+                            val f = BootFs.open(d)
+                            fs = f; disk = d
+                            Mips.install(f, zip, dev.installFirst, { n, t -> mipsDone = n.toLong(); mipsTotal = t.toLong() }, { mipsCurrent = it })
+                            f.flush()
+                            break
+                        } catch (e: Exception) {
+                            runCatching { fs?.close() }; runCatching { d?.close() }
+                            fs = null; disk = null
+                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            Log.w("R36SInstaller", "USB failure, reconnecting", e)
+                            delay(1500L * attempt)
+                        }
+                    }
+                }
+                mipsStep = MipsStep.DONE
+            } catch (e: Exception) {
+                mipsError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally {
+                closeCard()
+                mipsBusy = false
+                withContext(Dispatchers.IO) { runCatching { dir.deleteRecursively() } }
+            }
+        }
     }
 
     fun closeCard() {

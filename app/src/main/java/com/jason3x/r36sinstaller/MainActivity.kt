@@ -35,6 +35,7 @@ import com.jason3x.r36sinstaller.ui.AppTheme
 import com.jason3x.r36sinstaller.ui.Card
 import com.jason3x.r36sinstaller.ui.DtbScreen
 import com.jason3x.r36sinstaller.ui.HelpScreen
+import com.jason3x.r36sinstaller.ui.MipsScreen
 import com.jason3x.r36sinstaller.ui.InstallScreen
 import com.jason3x.r36sinstaller.ui.Muted
 import com.jason3x.r36sinstaller.ui.Palette
@@ -129,7 +130,7 @@ fun App(vm: MainViewModel) {
         Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · X7 Game · muOS · AndR36oid")
         Spacer(Modifier.height(14.dp))
         PillTabs(
-            listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_help), stringResource(R.string.r36_tab_about)),
+            listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_mips), stringResource(R.string.r36_tab_help), stringResource(R.string.r36_tab_about)),
             vm.tab.ordinal,
             { if (!vm.busy) vm.tab = Tab.entries[it] },
             Modifier.fillMaxWidth(),
@@ -139,6 +140,7 @@ fun App(vm: MainViewModel) {
             when (vm.tab) {
                 Tab.INSTALL -> InstallScreen(vm)
                 Tab.DTB -> DtbScreen(vm)
+                Tab.MIPS -> MipsScreen(vm)
                 Tab.HELP -> HelpScreen(vm)
                 Tab.ABOUT -> AboutScreen()
             }
@@ -163,6 +165,11 @@ fun AboutScreen() {
             Spacer(Modifier.height(6.dp))
             OsTarget.entries.distinctBy { it.repo }.forEach { os ->
                 SecondButton(os.repo, Modifier.fillMaxWidth()) { uri.openUri("https://github.com/${os.repo}") }
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.r36_mips_credits), color = Palette.Text, fontWeight = FontWeight.Bold)
+            com.jason3x.r36sinstaller.mips.Mips.credits.forEach { (label, url) ->
+                SecondButton(label, Modifier.fillMaxWidth()) { uri.openUri(url) }
             }
             Spacer(Modifier.height(6.dp))
             Muted(stringResource(R.string.r36_about_andr))

@@ -96,10 +96,10 @@ object FlashSession {
         if (ready == null && !busy) ImageProvider.clear(ctx)
     }
 
-    fun start(context: Context, src: Source, os: OsTarget) {
+    fun start(context: Context, src: Source, os: OsTarget?) {
         if (busy) return
         val ctx = context.applicationContext
-        prefs(ctx).edit().putString("flash_os", os.id).apply()
+        prefs(ctx).edit().apply { if (os != null) putString("flash_os", os.id) else remove("flash_os") }.apply()
         status = FlashStatus.RUNNING; error = null; ready = null; readyUri = null; autoLaunch = false
         phase = Phase.DOWNLOAD; done = 0; total = -1; imageName = src.name
         ImageProvider.clear(ctx)
