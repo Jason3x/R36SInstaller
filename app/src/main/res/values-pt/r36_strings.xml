@@ -271,4 +271,21 @@
     <string name="r36_mips_license">O TreeFrogUI tem licença CC BY-NC-SA 4.0 (não comercial). A app transfere-o das suas próprias releases; as cópias originais vêm da comunidade (ver Sobre).</string>
     <string name="r36_mips_credits">Separador TreeFrogUI: TreeFrogUI e as cópias originais</string>
     <string name="r36_mips_again">Recomeçar</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">A minha consola é compatível?</string>
+    <string name="r36_help_tf_scope_b">O TreeFrogUI é para portáteis MIPS da Hichip: R36SX, R36HD, família SF3000, GB350.\nA R36S RK3326 e os seus clones não são MIPS: usa os outros sistemas do separador Instalar.\nSe o teu modelo não está na lista do separador TreeFrogUI, este separador não o suporta.</string>
+    <string name="r36_help_tf_list_t">A lista de consolas não carrega</string>
+    <string name="r36_help_tf_list_b">Verifica se o telemóvel está online e toca em Atualizar no separador TreeFrogUI.\nA lista é lida do repositório R36S-MIPS-Assets no GitHub: se o GitHub estiver em baixo ou bloqueado na tua rede, tenta mais tarde ou noutra ligação.\nSe aparecer uma mensagem de erro, copia-a para o teu relatório.</string>
+    <string name="r36_help_tf_boot_t">A consola não arranca depois da cópia</string>
+    <string name="r36_help_tf_boot_b">É quase sempre uma cópia que não é exatamente a do teu modelo e revisão: as R36SX v2.6, v2.7 e v3.0 e a SF3500 v1.1 têm cada uma a sua.\nEscolhe o modelo certo na lista, ou escolhe tu o ficheiro de cópia certo, e escreve-o de novo (passo 1).\nO passo 1 apaga o cartão todo, por isso repete o passo 2 depois.</string>
+    <string name="r36_help_tf_stock_t">A consola arranca mas o TreeFrogUI não aparece</string>
+    <string name="r36_help_tf_stock_b">O passo 2 tem de ser feito no cartão restaurado no passo 1, com o mesmo modelo escolhido no separador TreeFrogUI.\nRepete o passo 2: pode ser repetido sem risco.\nSe escolheste outro modelo, restaura de novo a cópia (passo 1) e repete o passo 2 com o modelo certo: os ficheiros de arranque de outro modelo podem impedir a consola de arrancar.</string>
+    <string name="r36_help_tf_reader_t">O passo 2 não encontra o cartão</string>
+    <string name="r36_help_tf_reader_b">Liga ao telemóvel um leitor USB com o cartão (adaptador OTG) e toca em Atualizar.\nAceita a permissão USB quando o Android a pedir.\nSe o cartão não aparecer, desliga o leitor e volta a ligá-lo.</string>
+    <string name="r36_help_tf_usb_t">A cópia pára ou o leitor deixa de responder</string>
+    <string name="r36_help_tf_usb_b">Desliga o leitor e volta a ligá-lo (ou experimenta outro cabo ou outra porta) e recomeça o passo 2: pode ser repetido sem risco.\nA app já tenta sozinha até 3 vezes antes de desistir.\nMantém o telemóvel carregado: a cópia pode demorar.</string>
+    <string name="r36_help_tf_big_t">A cópia diz que um ficheiro é demasiado grande</string>
+    <string name="r36_help_tf_big_b">O telemóvel copia cada ficheiro pela sua memória e recusa os de mais de 96 MB. Os ficheiros de arranque do teu modelo não são então copiados.\nInstala antes o TreeFrogUI a partir de um computador, seguindo o seu guia de instalação (ligações em Sobre).\nAnota qual foi o ficheiro.</string>
+    <string name="r36_help_tf_games_t">Os jogos não aparecem ou não arrancam</string>
+    <string name="r36_help_tf_games_b">Põe cada ROM na pasta correspondente de roms/ (por exemplo roms/GBA/).\nAlguns sistemas precisam de ficheiros BIOS, que não estão incluídos: és tu que os adicionas.\nSe falta um sistema inteiro no menu, compara o nome da sua pasta com o guia de instalação do TreeFrogUI.</string>
 </resources>

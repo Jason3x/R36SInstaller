@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI tenet sa lissèntzia CC BY-NC-SA 4.0 (no cummertziale). S\'aplicatzione lu iscàrrigat dae is publicatziones suas; is copias originales benint dae sa comunidade (càstia Informatziones).</string>
     <string name="r36_mips_credits">Ischeda TreeFrogUI: TreeFrogUI e is copias originales</string>
     <string name="r36_mips_again">Cumintza dae su cumintzu</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Sa cunsola mia est suportada?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI est pro is cunsolas portàtiles MIPS de Hichip: R36SX, R36HD, famìlia SF3000, GB350.\nSa R36S cun RK3326 e is clònes suos no sunt MIPS: imprea is àteros sistemas de sa ischeda Installa.\nSi su modellu tuo no est in sa lista de sa ischeda TreeFrogUI, custa ischeda no lu suportat.</string>
+    <string name="r36_help_tf_list_t">Sa lista de is cunsolas no si carrigat</string>
+    <string name="r36_help_tf_list_b">Controlla chi su telèfonu siat in lìnia e toca Atualiza in sa ischeda TreeFrogUI.\nSa lista benit lèghida dae su depòsitu R36S-MIPS-Assets in GitHub: si GitHub no funtzionat o est blocadu in sa rete tua, torra a proare prus a tardu o cun un\'àtera connessione.\nSi benit una messàgiu de errore, copia·lu in su sinnalamentu tuo.</string>
+    <string name="r36_help_tf_boot_t">Sa cunsola no s\'avviat a pustis de su backup</string>
+    <string name="r36_help_tf_boot_b">Est cuasi sempre unu backup chi no est esatamente su de su modellu e de sa revisione tua: R36SX v2.6, v2.7 e v3.0 e SF3500 v1.1 tenent ognuna su suo.\nSèbera su modellu giustu in sa lista, o sèbera tue su file de backup giustu, e iscrie·lu torra (passu 1).\nSu passu 1 cantzellat totu sa carta, duncas faghe su passu 2 torra a pustis.</string>
+    <string name="r36_help_tf_stock_t">Sa cunsola s\'avviat ma TreeFrogUI no apàrrit</string>
+    <string name="r36_help_tf_stock_b">Su passu 2 depet èssere fatu in sa carta ripristinada in su passu 1, cun su matessi modellu seberadu in sa ischeda TreeFrogUI.\nFaghe su passu 2 torra: si podet repìtere sena perìgulu.\nSi as seberadu un\'àteru modellu, ripristina su backup torra (passu 1) e repiti su passu 2 cun su modellu giustu: is files de avviamentu de un\'àteru modellu podent impedire a sa cunsola de s\'avviare.</string>
+    <string name="r36_help_tf_reader_t">Su passu 2 no agatat sa carta</string>
+    <string name="r36_help_tf_reader_b">Collega a su telèfonu unu letore USB cun sa carta (adatadore OTG) e toca Atualiza.\nAtzeta su permissu USB cando Android lu domandat.\nSi sa carta no apàrrit, istaca su letore e collega·lu torra.</string>
+    <string name="r36_help_tf_usb_t">Sa còpia si firmat o su letore no rispondet prus</string>
+    <string name="r36_help_tf_usb_b">Istaca su letore e collega·lu torra (o proa un\'àteru cavu o un\'àtera porta) e torra a cumintzare su passu 2: si podet repìtere sena perìgulu.\nS\'app proat giai deretu a sola finas a 3 bortas in antis de si rèndere.\nTene su telèfonu carrigadu: sa còpia podet pigare tempus.</string>
+    <string name="r36_help_tf_big_t">Sa còpia narat chi unu file est tropu mannu</string>
+    <string name="r36_help_tf_big_b">Su telèfonu copiat ogni file pro mèdiu de sa memòria sua e refudat is files de prus de 96 MB. Tando is files de avviamentu de su modellu tuo non benint copiados.\nInstalla TreeFrogUI de unu computer, sighende sa guida de installatzione sua (ligòngios in Informatziones).\nIscrie cale file fiat.</string>
+    <string name="r36_help_tf_games_t">Is giogos no aparent o no partint</string>
+    <string name="r36_help_tf_games_b">Pone ogni ROM in sa cartella currispondente de roms/ (pro esempru roms/GBA/).\nCalicunu sistema tenet bisòngiu de files BIOS, chi no sunt includidos: los agiunghes tue.\nSi mancat unu sistema intreu in su menù, cunfronta su nùmene de sa cartella cun sa guida de installatzione de TreeFrogUI.</string>
 </resources>

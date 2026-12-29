@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI het die CC BY-NC-SA 4.0-lisensie (nie-kommersieel). Die toep laai dit af van sy eie vrystellings; die oorspronklike rugsteune kom van die gemeenskap (sien Oor).</string>
     <string name="r36_mips_credits">TreeFrogUI-oortjie: TreeFrogUI en die oorspronklike rugsteune</string>
     <string name="r36_mips_again">Begin van voor af</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Word my konsole ondersteun?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI is vir Hichip MIPS-handhouers: R36SX, R36HD, SF3000-familie, GB350.\nDie RK3326 R36S en sy klone is nie MIPS nie: gebruik die ander stelsels op die Installeer-oortjie.\nAs jou model nie in die lys van die TreeFrogUI-oortjie is nie, ondersteun hierdie oortjie dit nie.</string>
+    <string name="r36_help_tf_list_t">Die lys konsoles laai nie</string>
+    <string name="r36_help_tf_list_b">Kontroleer dat die foon aanlyn is en tik Verfris in die TreeFrogUI-oortjie.\nDie lys word gelees uit die R36S-MIPS-Assets-bewaarplek op GitHub: as GitHub af is of op jou netwerk geblokkeer is, probeer later of op \'n ander verbinding.\nAs \'n foutboodskap verskyn, kopieer dit in jou verslag.</string>
+    <string name="r36_help_tf_boot_t">Die konsole begin nie na die rugsteun nie</string>
+    <string name="r36_help_tf_boot_b">Dit is byna altyd \'n rugsteun wat nie presies jou model en hersiening s\'n is nie: die R36SX v2.6, v2.7 en v3.0 en die SF3500 v1.1 het elk hul eie.\nKies die regte model in die lys, of kies self die regte rugsteenlêer, en skryf dit weer (stap 1).\nStap 1 vee die hele kaart uit, so doen stap 2 daarna weer.</string>
+    <string name="r36_help_tf_stock_t">Die konsole begin maar TreeFrogUI verskyn nie</string>
+    <string name="r36_help_tf_stock_b">Stap 2 moet gedoen word op die kaart wat in stap 1 herstel is, met dieselfde model wat in die TreeFrogUI-oortjie gekies is.\nDoen stap 2 weer: dit kan veilig herhaal word.\nAs jy \'n ander model gekies het, herstel die rugsteun weer (stap 1) en doen stap 2 weer met die regte model: die opstartlêers van \'n ander model kan keer dat die konsole begin.</string>
+    <string name="r36_help_tf_reader_t">Stap 2 vind nie die kaart nie</string>
+    <string name="r36_help_tf_reader_b">Steek \'n USB-kaartleser met die kaart in die foon (OTG-adapter) en tik Verfris.\nKeur die USB-toestemming goed wanneer Android daarvoor vra.\nAs die kaart nie verskyn nie, trek die leser uit en steek dit weer in.</string>
+    <string name="r36_help_tf_usb_t">Die kopiëring stop of die leser reageer nie meer nie</string>
+    <string name="r36_help_tf_usb_b">Trek die leser uit en steek dit weer in (of probeer \'n ander kabel of poort) en begin stap 2 weer: dit kan veilig herhaal word.\nDie toep probeer self reeds tot 3 keer weer voordat dit opgee.\nHou die foon gelaai: die kopiëring kan \'n rukkie neem.</string>
+    <string name="r36_help_tf_big_t">Die kopiëring sê \'n lêer is te groot</string>
+    <string name="r36_help_tf_big_b">Die foon kopieer elke lêer deur sy geheue en weier lêers groter as 96 MB. Die opstartlêers van jou model word dan nie gekopieer nie.\nInstalleer TreeFrogUI eerder vanaf \'n rekenaar, volgens sy installasiegids (skakels in Oor).\nNoteer watter lêer dit was.</string>
+    <string name="r36_help_tf_games_t">Speletjies verskyn nie of begin nie</string>
+    <string name="r36_help_tf_games_b">Sit elke ROM in die ooreenstemmende gids in roms/ (byvoorbeeld roms/GBA/).\nSommige stelsels het BIOS-lêers nodig, wat nie ingesluit is nie: jy voeg dit self by.\nAs \'n hele stelsel in die kieslys ontbreek, vergelyk sy gidsnaam met die TreeFrogUI-installasiegids.</string>
 </resources>

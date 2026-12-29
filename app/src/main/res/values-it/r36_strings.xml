@@ -271,4 +271,21 @@
     <string name="r36_mips_license">TreeFrogUI è sotto licenza CC BY-NC-SA 4.0 (non commerciale). L\'app lo scarica dalle sue release; i backup originali vengono dalla comunità (vedi Info).</string>
     <string name="r36_mips_credits">Scheda TreeFrogUI: TreeFrogUI e i backup originali</string>
     <string name="r36_mips_again">Ricomincia</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">La mia console è supportata?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI è per le portatili MIPS Hichip: R36SX, R36HD, famiglia SF3000, GB350.\nLa R36S RK3326 e i suoi cloni non sono MIPS: usa gli altri sistemi della scheda Installa.\nSe il tuo modello non è nell\'elenco della scheda TreeFrogUI, questa scheda non lo supporta.</string>
+    <string name="r36_help_tf_list_t">L\'elenco delle console non si carica</string>
+    <string name="r36_help_tf_list_b">Controlla che il telefono sia online, poi tocca Aggiorna nella scheda TreeFrogUI.\nL\'elenco viene letto dal repository R36S-MIPS-Assets su GitHub: se GitHub non funziona o è bloccato sulla tua rete, riprova più tardi o con un\'altra connessione.\nSe compare un messaggio di errore, copialo nella tua segnalazione.</string>
+    <string name="r36_help_tf_boot_t">La console non si avvia dopo il backup</string>
+    <string name="r36_help_tf_boot_b">Quasi sempre il backup non è esattamente quello del tuo modello e della tua revisione: R36SX v2.6, v2.7 e v3.0 e SF3500 v1.1 hanno ciascuna il proprio.\nScegli il modello giusto nell\'elenco, oppure scegli tu il file di backup giusto, e scrivilo di nuovo (passaggio 1).\nIl passaggio 1 cancella tutta la scheda: rifai quindi il passaggio 2 dopo.</string>
+    <string name="r36_help_tf_stock_t">La console si avvia ma TreeFrogUI non compare</string>
+    <string name="r36_help_tf_stock_b">Il passaggio 2 va fatto sulla scheda ripristinata nel passaggio 1, con lo stesso modello scelto nella scheda TreeFrogUI.\nRifai il passaggio 2: si può ripetere senza rischi.\nSe hai scelto un altro modello, ripristina di nuovo il backup (passaggio 1) e rifai il passaggio 2 con il modello giusto: i file di avvio di un altro modello possono impedire l\'avvio della console.</string>
+    <string name="r36_help_tf_reader_t">Il passaggio 2 non trova la scheda</string>
+    <string name="r36_help_tf_reader_b">Collega al telefono un lettore USB con la scheda (adattatore OTG), poi tocca Aggiorna.\nAccetta il permesso USB quando Android lo chiede.\nSe la scheda non compare, scollega il lettore e ricollegalo.</string>
+    <string name="r36_help_tf_usb_t">La copia si ferma o il lettore non risponde più</string>
+    <string name="r36_help_tf_usb_b">Scollega il lettore e ricollegalo (o prova un altro cavo o un\'altra porta), poi riavvia il passaggio 2: si può ripetere senza rischi.\nL\'app riprova già da sola fino a 3 volte prima di arrendersi.\nTieni il telefono carico: la copia può richiedere tempo.</string>
+    <string name="r36_help_tf_big_t">La copia dice che un file è troppo grande</string>
+    <string name="r36_help_tf_big_b">Il telefono copia ogni file tramite la sua memoria e rifiuta i file oltre 96 MB. I file di avvio del tuo modello non vengono allora copiati.\nInstalla invece TreeFrogUI da un computer, seguendo la sua guida all\'installazione (link in Info).\nAnnota di quale file si tratta.</string>
+    <string name="r36_help_tf_games_t">I giochi non compaiono o non si avviano</string>
+    <string name="r36_help_tf_games_b">Metti ogni ROM nella cartella corrispondente di roms/ (per esempio roms/GBA/).\nAlcuni sistemi richiedono file BIOS, che non sono inclusi: li aggiungi tu.\nSe manca un intero sistema nel menu, confronta il nome della sua cartella con la guida all\'installazione di TreeFrogUI.</string>
 </resources>

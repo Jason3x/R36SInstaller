@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI는 CC BY-NC-SA 4.0(비상업) 라이선스입니다. 앱은 TreeFrogUI 자체 릴리스에서 다운로드하며, 정품 백업은 커뮤니티에서 제공한 것입니다(\'정보\' 참고).</string>
     <string name="r36_mips_credits">TreeFrogUI 탭: TreeFrogUI와 정품 백업</string>
     <string name="r36_mips_again">처음부터 다시</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">내 기기가 지원되나요?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI는 Hichip MIPS 휴대용 게임기용입니다: R36SX, R36HD, SF3000 계열, GB350.\nRK3326 R36S와 그 복제품은 MIPS가 아닙니다. 설치 탭의 다른 시스템을 사용하세요.\n내 모델이 TreeFrogUI 탭의 목록에 없으면 이 탭에서는 지원하지 않습니다.</string>
+    <string name="r36_help_tf_list_t">기기 목록이 불러와지지 않음</string>
+    <string name="r36_help_tf_list_b">휴대폰이 온라인인지 확인한 뒤 TreeFrogUI 탭에서 새로고침을(를) 누르세요.\n목록은 GitHub의 R36S-MIPS-Assets 저장소에서 읽어옵니다. GitHub가 중단되었거나 네트워크에서 차단되었다면 나중에 또는 다른 연결로 다시 시도하세요.\n오류 메시지가 표시되면 신고 내용에 복사하세요.</string>
+    <string name="r36_help_tf_boot_t">백업 후 기기가 켜지지 않음</string>
+    <string name="r36_help_tf_boot_b">거의 항상 모델과 리비전에 정확히 맞지 않는 백업이 원인입니다. R36SX v2.6, v2.7, v3.0과 SF3500 v1.1은 각각 자체 백업이 있습니다.\n목록에서 올바른 모델을 고르거나 올바른 백업 파일을 직접 골라 다시 쓰세요(1단계).\n1단계는 카드 전체를 지우므로 그 뒤에 2단계를 다시 하세요.</string>
+    <string name="r36_help_tf_stock_t">기기는 켜지지만 TreeFrogUI가 나타나지 않음</string>
+    <string name="r36_help_tf_stock_b">2단계는 1단계에서 복원한 카드에, TreeFrogUI 탭에서 고른 것과 같은 모델로 해야 합니다.\n2단계를 다시 하세요. 안전하게 반복할 수 있습니다.\n다른 모델을 골랐다면 백업을 다시 복원하고(1단계) 올바른 모델로 2단계를 다시 하세요. 다른 모델의 부팅 파일 때문에 기기가 켜지지 않을 수 있습니다.</string>
+    <string name="r36_help_tf_reader_t">2단계에서 카드를 찾지 못함</string>
+    <string name="r36_help_tf_reader_b">카드가 든 USB 카드 리더를 휴대폰에 연결(OTG 어댑터)한 뒤 새로고침을(를) 누르세요.\nAndroid가 요청하면 USB 권한을 허용하세요.\n카드가 보이지 않으면 리더를 뽑았다가 다시 꽂으세요.</string>
+    <string name="r36_help_tf_usb_t">복사가 멈추거나 리더가 응답하지 않음</string>
+    <string name="r36_help_tf_usb_b">리더를 뽑았다가 다시 꽂고(또는 다른 케이블이나 포트를 사용) 2단계를 다시 시작하세요. 안전하게 반복할 수 있습니다.\n앱은 포기하기 전에 스스로 최대 3번 다시 시도합니다.\n휴대폰을 충전된 상태로 유지하세요. 복사에 시간이 걸릴 수 있습니다.</string>
+    <string name="r36_help_tf_big_t">파일이 너무 크다고 복사가 알림</string>
+    <string name="r36_help_tf_big_b">휴대폰은 각 파일을 메모리를 거쳐 복사하며 96MB를 넘는 파일은 거부합니다. 이 경우 내 모델의 부팅 파일이 복사되지 않습니다.\n대신 컴퓨터에서 설치 가이드를 따라 TreeFrogUI를 설치하세요(링크는 정보에 있음).\n어떤 파일이었는지 적어 두세요.</string>
+    <string name="r36_help_tf_games_t">게임이 보이지 않거나 실행되지 않음</string>
+    <string name="r36_help_tf_games_b">각 ROM을 roms/ 안의 해당 폴더(예: roms/GBA/)에 넣으세요.\n일부 시스템은 BIOS 파일이 필요하며 포함되어 있지 않습니다. 직접 추가해야 합니다.\n메뉴에서 시스템 전체가 빠졌다면 폴더 이름을 TreeFrogUI 설치 가이드와 비교해 보세요.</string>
 </resources>

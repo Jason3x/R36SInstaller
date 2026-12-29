@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI har lisensen CC BY-NC-SA 4.0 (ikke-kommersiell). Appen laster det ned fra dets egne utgivelser; de opprinnelige sikkerhetskopiene kommer fra fellesskapet (se Om).</string>
     <string name="r36_mips_credits">Fanen TreeFrogUI: TreeFrogUI og de opprinnelige sikkerhetskopiene</string>
     <string name="r36_mips_again">Start på nytt</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Støttes konsollen min?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI er for MIPS-håndholdte fra Hichip: R36SX, R36HD, SF3000-familien, GB350.\nRK3326-baserte R36S og klonene er ikke MIPS: bruk de andre systemene i Installer-fanen.\nHvis modellen din ikke står i listen i TreeFrogUI-fanen, støtter ikke denne fanen den.</string>
+    <string name="r36_help_tf_list_t">Listen over konsoller lastes ikke</string>
+    <string name="r36_help_tf_list_b">Sjekk at telefonen er på nett, og trykk Oppdater i TreeFrogUI-fanen.\nListen leses fra R36S-MIPS-Assets-depotet på GitHub: hvis GitHub er nede eller blokkert på nettverket ditt, prøv igjen senere eller med en annen tilkobling.\nHvis en feilmelding vises, kopier den inn i rapporten din.</string>
+    <string name="r36_help_tf_boot_t">Konsollen starter ikke etter sikkerhetskopien</string>
+    <string name="r36_help_tf_boot_b">Det er nesten alltid en sikkerhetskopi som ikke er nøyaktig den for modellen og revisjonen din: R36SX v2.6, v2.7 og v3.0 og SF3500 v1.1 har hver sin.\nVelg riktig modell i listen, eller velg riktig sikkerhetskopifil selv, og skriv den på nytt (trinn 1).\nTrinn 1 sletter hele kortet, så gjør trinn 2 på nytt etterpå.</string>
+    <string name="r36_help_tf_stock_t">Konsollen starter, men TreeFrogUI vises ikke</string>
+    <string name="r36_help_tf_stock_b">Trinn 2 må gjøres på kortet som ble gjenopprettet i trinn 1, med samme modell som er valgt i TreeFrogUI-fanen.\nGjør trinn 2 på nytt: det kan gjentas trygt.\nHvis du valgte en annen modell, gjenopprett sikkerhetskopien på nytt (trinn 1) og gjør trinn 2 med riktig modell: oppstartsfilene til en annen modell kan hindre konsollen i å starte.</string>
+    <string name="r36_help_tf_reader_t">Trinn 2 finner ikke kortet</string>
+    <string name="r36_help_tf_reader_b">Koble en USB-kortleser med kortet til telefonen (OTG-adapter), og trykk Oppdater.\nGodta USB-tillatelsen når Android spør.\nHvis kortet ikke vises, koble fra leseren og koble den til igjen.</string>
+    <string name="r36_help_tf_usb_t">Kopieringen stopper eller leseren slutter å svare</string>
+    <string name="r36_help_tf_usb_b">Koble fra leseren og koble den til igjen (eller prøv en annen kabel eller port), og start trinn 2 på nytt: det kan gjentas trygt.\nAppen prøver allerede selv på nytt opptil 3 ganger før den gir opp.\nHold telefonen ladet: kopieringen kan ta en stund.</string>
+    <string name="r36_help_tf_big_t">Kopieringen sier at en fil er for stor</string>
+    <string name="r36_help_tf_big_b">Telefonen kopierer hver fil gjennom minnet sitt og avviser filer over 96 MB. Oppstartsfilene til modellen din blir da ikke kopiert.\nInstaller TreeFrogUI fra en datamaskin i stedet, etter installasjonsguiden (lenker i Om).\nNoter hvilken fil det var.</string>
+    <string name="r36_help_tf_games_t">Spill vises ikke eller starter ikke</string>
+    <string name="r36_help_tf_games_b">Legg hver ROM i den tilsvarende mappen i roms/ (for eksempel roms/GBA/).\nNoen systemer trenger BIOS-filer, som ikke følger med: du legger dem til selv.\nHvis et helt system mangler i menyen, sammenlign mappenavnet med TreeFrogUI-installasjonsguiden.</string>
 </resources>

@@ -36,6 +36,21 @@ private fun generalProblems(): List<Pair<String, String>> = listOf(
         stringResource(R.string.r36_help_g_report_t) to stringResource(R.string.r36_help_g_report_b),
 )
 
+/** What goes wrong with the TreeFrogUI tab (MIPS consoles). */
+@Composable
+private fun treeFrogProblems(): List<Pair<String, String>> = listOf(
+    stringResource(R.string.r36_help_tf_scope_t) to stringResource(R.string.r36_help_tf_scope_b),
+    stringResource(R.string.r36_help_tf_list_t) to stringResource(R.string.r36_help_tf_list_b),
+    stringResource(R.string.r36_help_tf_boot_t) to stringResource(R.string.r36_help_tf_boot_b),
+    stringResource(R.string.r36_help_tf_stock_t) to stringResource(R.string.r36_help_tf_stock_b),
+    stringResource(R.string.r36_help_tf_reader_t) to stringResource(R.string.r36_help_tf_reader_b),
+    stringResource(R.string.r36_help_tf_usb_t) to stringResource(R.string.r36_help_tf_usb_b),
+    stringResource(R.string.r36_help_tf_big_t) to stringResource(R.string.r36_help_tf_big_b),
+    stringResource(R.string.r36_help_tf_games_t) to stringResource(R.string.r36_help_tf_games_b),
+)
+
+private const val TREEFROG = "treefrog"
+
 /** What goes wrong on [os] in particular. */
 @Composable
 private fun problemsFor(os: OsTarget): List<Pair<String, String>> = when (os) {
@@ -94,12 +109,13 @@ private fun problemsFor(os: OsTarget): List<Pair<String, String>> = when (os) {
 }
 
 @Composable
-fun HelpScreen(vm: MainViewModel) {
+fun HelpScreen(vm: MainViewModel, showTreeFrog: Boolean = false) {
     var sel by remember { mutableStateOf(vm.os ?: OsTarget.DARKOSEN) }
+    var tree by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
     var copied by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
-    val report = listOf("R36S Installer", sel.displayName).joinToString("\n")
+    val report = listOf("R36S Installer", if (tree) "TreeFrogUI" else sel.displayName).joinToString("\n")
     val copiedText = stringResource(R.string.r36_help_copied)
     val copyText = stringResource(R.string.r36_help_copy)
 
@@ -109,9 +125,16 @@ fun HelpScreen(vm: MainViewModel) {
         Card {
             Muted(stringResource(R.string.r36_help_system_hint))
             Spacer(Modifier.size(6.dp))
-            Chips(OsTarget.entries.map { it.id }, sel.id, { sel = OsTarget.byId(it) ?: sel; open = null; copied = false }) { OsTarget.byId(it)!!.displayName }
+            val ids = OsTarget.entries.map { it.id } + if (showTreeFrog) listOf(TREEFROG) else emptyList()
+            Chips(ids, if (tree) TREEFROG else sel.id, {
+                if (it == TREEFROG) tree = true else { tree = false; sel = OsTarget.byId(it) ?: sel }
+                open = null; copied = false
+            }) { if (it == TREEFROG) "TreeFrogUI" else OsTarget.byId(it)!!.displayName }
         }
-        sel.let { os ->
+        if (tree) {
+            Text(stringResource(R.string.r36_mips_title), color = Palette.AccentLight, fontWeight = FontWeight.Bold)
+            treeFrogProblems().forEach { (t, b) -> Problem("$TREEFROG/$t", t, b, open) { open = it } }
+        } else sel.let { os ->
             Text(os.displayName, color = Palette.AccentLight, fontWeight = FontWeight.Bold)
             problemsFor(os).forEach { (t, b) -> Problem("${os.id}/$t", t, b, open) { open = it } }
         }

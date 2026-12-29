@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI valt onder CC BY-NC-SA 4.0 (niet-commercieel). De app downloadt het van zijn eigen releases; de originele back-ups komen van de community (zie Over).</string>
     <string name="r36_mips_credits">Tabblad TreeFrogUI: TreeFrogUI en de originele back-ups</string>
     <string name="r36_mips_again">Opnieuw beginnen</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Wordt mijn console ondersteund?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI is voor MIPS-handhelds van Hichip: R36SX, R36HD, SF3000-familie, GB350.\nDe RK3326 R36S en zijn klonen zijn geen MIPS: gebruik de andere systemen op het tabblad Installeren.\nStaat je model niet in de lijst van het tabblad TreeFrogUI, dan ondersteunt dit tabblad het niet.</string>
+    <string name="r36_help_tf_list_t">De lijst met consoles laadt niet</string>
+    <string name="r36_help_tf_list_b">Controleer of de telefoon online is en tik op Vernieuwen in het tabblad TreeFrogUI.\nDe lijst wordt gelezen uit de GitHub-repository R36S-MIPS-Assets: ligt GitHub eruit of is het geblokkeerd op je netwerk, probeer het later of via een andere verbinding opnieuw.\nVerschijnt er een foutmelding, kopieer die dan in je melding.</string>
+    <string name="r36_help_tf_boot_t">De console start niet na de back-up</string>
+    <string name="r36_help_tf_boot_b">Het is bijna altijd een back-up die niet exact bij je model en revisie hoort: de R36SX v2.6, v2.7 en v3.0 en de SF3500 v1.1 hebben elk hun eigen back-up.\nKies het juiste model in de lijst, of kies zelf het juiste back-upbestand, en schrijf het opnieuw (stap 1).\nStap 1 wist de hele kaart, doe daarna dus stap 2 opnieuw.</string>
+    <string name="r36_help_tf_stock_t">De console start, maar TreeFrogUI verschijnt niet</string>
+    <string name="r36_help_tf_stock_b">Stap 2 moet gebeuren op de kaart die in stap 1 is teruggezet, met hetzelfde model gekozen in het tabblad TreeFrogUI.\nDoe stap 2 opnieuw: dat kan veilig herhaald worden.\nHeb je een ander model gekozen, zet de back-up dan opnieuw terug (stap 1) en herhaal stap 2 met het juiste model: de opstartbestanden van een ander model kunnen voorkomen dat de console start.</string>
+    <string name="r36_help_tf_reader_t">Stap 2 vindt de kaart niet</string>
+    <string name="r36_help_tf_reader_b">Sluit een USB-kaartlezer met de kaart aan op de telefoon (OTG-adapter) en tik op Vernieuwen.\nGeef toestemming voor USB als Android erom vraagt.\nVerschijnt de kaart niet, haal de lezer er dan uit en steek hem opnieuw in.</string>
+    <string name="r36_help_tf_usb_t">Het kopiëren stopt of de lezer reageert niet meer</string>
+    <string name="r36_help_tf_usb_b">Haal de lezer eruit en steek hem opnieuw in (of probeer een andere kabel of poort) en start stap 2 opnieuw: dat kan veilig herhaald worden.\nDe app probeert het zelf al tot 3 keer opnieuw voordat ze opgeeft.\nHoud de telefoon opgeladen: het kopiëren kan even duren.</string>
+    <string name="r36_help_tf_big_t">Het kopiëren meldt dat een bestand te groot is</string>
+    <string name="r36_help_tf_big_b">De telefoon kopieert elk bestand via zijn geheugen en weigert bestanden boven 96 MB. De opstartbestanden van je model worden dan niet gekopieerd.\nInstalleer TreeFrogUI in plaats daarvan vanaf een computer, volgens de installatiehandleiding (links bij Over).\nNoteer om welk bestand het ging.</string>
+    <string name="r36_help_tf_games_t">Spellen verschijnen niet of starten niet</string>
+    <string name="r36_help_tf_games_b">Zet elke ROM in de bijbehorende map van roms/ (bijvoorbeeld roms/GBA/).\nSommige systemen hebben BIOS-bestanden nodig, die niet meegeleverd zijn: die voeg je zelf toe.\nOntbreekt een heel systeem in het menu, vergelijk dan de mapnaam met de installatiehandleiding van TreeFrogUI.</string>
 </resources>

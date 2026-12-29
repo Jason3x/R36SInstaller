@@ -313,4 +313,21 @@
     <string name="r36_mips_license">TreeFrogUI is under CC BY-NC-SA 4.0 (non-commercial). The app downloads it from its own releases; the stock backups come from the community (see About).</string>
     <string name="r36_mips_credits">TreeFrogUI tab: TreeFrogUI and the stock backups</string>
     <string name="r36_mips_again">Start over</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Is my console supported?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI is for Hichip MIPS handhelds: R36SX, R36HD, SF3000 family, GB350.\nThe RK3326 R36S and its clones are not MIPS: use the other systems of the Install tab.\nIf your model is not in the list of the TreeFrogUI tab, this tab does not support it.</string>
+    <string name="r36_help_tf_list_t">The list of consoles does not load</string>
+    <string name="r36_help_tf_list_b">Check that the phone is online, then tap Refresh in the TreeFrogUI tab.\nThe list is read from the R36S-MIPS-Assets repository on GitHub: if GitHub is down or blocked on your network, try again later or on another connection.\nIf an error message is shown, copy it into your report.</string>
+    <string name="r36_help_tf_boot_t">The console does not start after the backup</string>
+    <string name="r36_help_tf_boot_b">It is almost always a backup that is not the exact one of your model and revision: the R36SX v2.6, v2.7 and v3.0 and the SF3500 v1.1 each have their own backup.\nPick the right model in the list, or choose the right backup file yourself, then write it again (step 1).\nStep 1 erases the whole card, so do step 2 again after it.</string>
+    <string name="r36_help_tf_stock_t">The console starts but TreeFrogUI does not show</string>
+    <string name="r36_help_tf_stock_b">Step 2 must be done on the card restored in step 1, with the same model picked in the TreeFrogUI tab.\nDo step 2 again: it can be repeated safely.\nIf you picked another model, restore the backup (step 1) again and redo step 2 with the right model: the boot files of another model can stop the console from starting.</string>
+    <string name="r36_help_tf_reader_t">Step 2 does not find the card</string>
+    <string name="r36_help_tf_reader_b">Plug a USB card reader with the card into the phone (OTG adapter), then tap Refresh.\nAccept the USB permission when Android asks.\nIf the card does not show, unplug the reader and plug it back in.</string>
+    <string name="r36_help_tf_usb_t">The copy stops or the reader stops answering</string>
+    <string name="r36_help_tf_usb_b">Unplug the reader and plug it back in (or try another cable or port), then start step 2 again: it can be repeated safely.\nThe app already tries again by itself up to 3 times before it gives up.\nKeep the phone charged: the copy can take a while.</string>
+    <string name="r36_help_tf_big_t">The copy says a file is too big</string>
+    <string name="r36_help_tf_big_b">The phone copies each file through its memory and refuses a file over 96 MB. The boot files of your model are then not copied.\nInstall TreeFrogUI from a computer instead, following its install guide (links in About).\nNote which file it was.</string>
+    <string name="r36_help_tf_games_t">Games do not show or do not start</string>
+    <string name="r36_help_tf_games_b">Put each ROM in the matching folder of roms/ (for example roms/GBA/).\nSome systems need BIOS files, which are not included: you add them yourself.\nIf a whole system is missing from the menu, check its folder name against the TreeFrogUI install guide.</string>
 </resources>

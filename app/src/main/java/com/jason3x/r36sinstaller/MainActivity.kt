@@ -141,7 +141,7 @@ fun App(vm: MainViewModel) {
                 Tab.INSTALL -> InstallScreen(vm)
                 Tab.DTB -> DtbScreen(vm)
                 Tab.MIPS -> MipsScreen(vm)
-                Tab.HELP -> HelpScreen(vm)
+                Tab.HELP -> HelpScreen(vm, showTreeFrog = true)
                 Tab.ABOUT -> AboutScreen()
             }
             Spacer(Modifier.height(24.dp))

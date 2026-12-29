@@ -256,4 +256,21 @@
     <string name="r36_mips_license">TreeFrogUI má licenci CC BY-NC-SA 4.0 (nekomerční). Aplikace ho stahuje z jeho vlastních vydání; původní zálohy pocházejí od komunity (viz O aplikaci).</string>
     <string name="r36_mips_credits">Záložka TreeFrogUI: TreeFrogUI a původní zálohy</string>
     <string name="r36_mips_again">Začít znovu</string>
+    <!-- Help: TreeFrogUI -->
+    <string name="r36_help_tf_scope_t">Je moje konzole podporována?</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI je pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350.\nR36S s RK3326 a její klony nejsou MIPS: použij ostatní systémy na záložce Instalace.\nPokud tvůj model není v seznamu na záložce TreeFrogUI, tato záložka ho nepodporuje.</string>
+    <string name="r36_help_tf_list_t">Seznam konzolí se nenačte</string>
+    <string name="r36_help_tf_list_b">Zkontroluj, že je telefon online, a klepni na Obnovit na záložce TreeFrogUI.\nSeznam se čte z repozitáře R36S-MIPS-Assets na GitHubu: pokud GitHub nefunguje nebo je ve tvé síti blokován, zkus to později nebo přes jiné připojení.\nPokud se zobrazí chybová zpráva, zkopíruj ji do svého hlášení.</string>
+    <string name="r36_help_tf_boot_t">Konzole po záloze nenaběhne</string>
+    <string name="r36_help_tf_boot_b">Téměř vždy jde o zálohu, která není přesně pro tvůj model a revizi: R36SX v2.6, v2.7 a v3.0 a SF3500 v1.1 mají každá svou.\nVyber v seznamu správný model, nebo si sám vyber správný soubor zálohy a zapiš ji znovu (krok 1).\nKrok 1 vymaže celou kartu, takže po něm zopakuj krok 2.</string>
+    <string name="r36_help_tf_stock_t">Konzole naběhne, ale TreeFrogUI se nezobrazí</string>
+    <string name="r36_help_tf_stock_b">Krok 2 se musí provést na kartě obnovené v kroku 1, se stejným modelem vybraným na záložce TreeFrogUI.\nZopakuj krok 2: lze ho bezpečně opakovat.\nPokud jsi vybral jiný model, obnov zálohu znovu (krok 1) a zopakuj krok 2 se správným modelem: spouštěcí soubory jiného modelu mohou konzoli zabránit v nastartování.</string>
+    <string name="r36_help_tf_reader_t">Krok 2 nenajde kartu</string>
+    <string name="r36_help_tf_reader_b">Připoj k telefonu USB čtečku s kartou (adaptér OTG) a klepni na Obnovit.\nPotvrď oprávnění USB, až se Android zeptá.\nPokud se karta nezobrazí, odpoj čtečku a znovu ji připoj.</string>
+    <string name="r36_help_tf_usb_t">Kopírování se zastaví nebo čtečka přestane odpovídat</string>
+    <string name="r36_help_tf_usb_b">Odpoj čtečku a znovu ji připoj (nebo zkus jiný kabel či port) a spusť krok 2 znovu: lze ho bezpečně opakovat.\nAplikace to už sama zkusí až 3krát, než to vzdá.\nMěj telefon nabitý: kopírování může chvíli trvat.</string>
+    <string name="r36_help_tf_big_t">Kopírování hlásí, že je soubor příliš velký</string>
+    <string name="r36_help_tf_big_b">Telefon kopíruje každý soubor přes svou paměť a odmítá soubory nad 96 MB. Spouštěcí soubory tvého modelu se pak nezkopírují.\nNainstaluj TreeFrogUI raději z počítače podle jeho instalační příručky (odkazy v O aplikaci).\nPoznamenej si, o který soubor šlo.</string>
+    <string name="r36_help_tf_games_t">Hry se nezobrazují nebo se nespustí</string>
+    <string name="r36_help_tf_games_b">Dej každou ROM do odpovídající složky v roms/ (například roms/GBA/).\nNěkteré systémy potřebují soubory BIOS, které nejsou součástí: přidáš je sám.\nPokud v nabídce chybí celý systém, porovnej název jeho složky s instalační příručkou TreeFrogUI.</string>
 </resources>
