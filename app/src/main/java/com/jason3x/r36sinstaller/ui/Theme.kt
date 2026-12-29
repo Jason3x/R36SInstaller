@@ -75,14 +75,19 @@ fun PillTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modif
             val on = i == selected
             Box(
                 Modifier
-                    .weight(1f)
+                    // A long label gets more room, so none wraps onto a second line and makes the bar taller
+                    .weight(label.length.coerceIn(5, 14).toFloat())
                     .clip(RoundedCornerShape(50))
                     .background(if (on) Palette.Accent else Color.Transparent)
                     .clickable { onSelect(i) }
-                    .padding(vertical = 10.dp),
+                    .padding(vertical = 10.dp, horizontal = 2.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, color = if (on) Palette.OnAccent else Palette.Muted, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium, fontSize = 14.sp, textAlign = TextAlign.Center)
+                Text(
+                    label, color = if (on) Palette.OnAccent else Palette.Muted, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = if (labels.size > 4) 13.sp else 14.sp, textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
             }
         }
     }
