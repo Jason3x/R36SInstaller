@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Bản cập nhật thay thế kernel trên BOOT và giữ nguyên ứng dụng, cài đặt, bản sao lưu và game của bạn.</string>
     <string name="r36_help_an_changed_t">Ứng dụng báo thẻ đã thay đổi trong lúc thao tác</string>
     <string name="r36_help_an_changed_b">Đừng rút gì cả và chạy lại phần kiểm tra: ứng dụng so sánh thẻ trước và sau để không bao giờ ghi vào thẻ khác.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (máy MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI là menu cho máy chơi game cầm tay MIPS của Hichip: R36SX, R36HD, dòng SF3000, GB350. Hai bước: khôi phục bản sao lưu thẻ gốc của máy, rồi chép TreeFrogUI vào thẻ.</string>
+    <string name="r36_mips_not_r36s">Không dành cho R36S RK3326 và các bản nhái: chúng dùng thẻ Cài đặt.</string>
+    <string name="r36_mips_pick">Chọn máy của bạn</string>
+    <string name="r36_mips_loading">Đang tải danh sách…</string>
+    <string name="r36_mips_load_failed">Không đọc được danh sách máy</string>
+    <string name="r36_mips_no_backup_short">Chưa có bản sao lưu được đăng: bạn tự chọn tệp</string>
+    <string name="r36_mips_no_backup">Chưa có tệp sao lưu nào được đăng cho mẫu này. Hãy chọn đúng bản sao lưu gốc của mẫu và phiên bản của bạn, hoặc bỏ qua bước này nếu thẻ đã được khôi phục.</string>
+    <string name="r36_mips_pick_file">Chọn tệp sao lưu trên điện thoại</string>
+    <string name="r36_mips_step1">Khôi phục bản sao lưu gốc</string>
+    <string name="r36_mips_step1_hint">Toàn bộ thẻ sẽ bị xóa và thay bằng hệ thống gốc của %1$s. Hãy dùng đúng bản sao lưu của mẫu và phiên bản của bạn.</string>
+    <string name="r36_mips_write">Tải và ghi bản sao lưu</string>
+    <string name="r36_mips_skip">Thẻ của tôi đã được khôi phục: sang bước 2</string>
+    <string name="r36_mips_step2">Cài TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Cắm thẻ đã khôi phục vào đầu đọc. Ứng dụng tải TreeFrogUI mới nhất và chép vào thẻ cùng các tệp khởi động của %1$s.</string>
+    <string name="r36_mips_copy">Tải TreeFrogUI và chép vào thẻ</string>
+    <string name="r36_mips_phase_download">Đang tải TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Đang kiểm tra bản tải</string>
+    <string name="r36_mips_phase_copy">Đang chép tệp vào thẻ</string>
+    <string name="r36_mips_done_title">TreeFrogUI đã có trong thẻ</string>
+    <string name="r36_mips_done_text">Tháo thẻ an toàn, cho vào máy rồi bật nguồn. Thêm ROM vào các thư mục tương ứng trong roms/. Một số hệ thống cần tệp BIOS mà bạn phải tự chuẩn bị.</string>
+    <string name="r36_mips_license">TreeFrogUI dùng giấy phép CC BY-NC-SA 4.0 (phi thương mại). Ứng dụng tải nó từ các bản phát hành riêng của nó; các bản sao lưu gốc do cộng đồng cung cấp (xem Giới thiệu).</string>
+    <string name="r36_mips_credits">Thẻ TreeFrogUI: TreeFrogUI và các bản sao lưu gốc</string>
+    <string name="r36_mips_again">Bắt đầu lại</string>
 </resources>

@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Güncelleme BOOT üzerindeki çekirdeği değiştirir ve uygulamalarını, ayarlarını, yedeklerini ve oyunlarını korur.</string>
     <string name="r36_help_an_changed_t">Uygulama işlem sırasında kartın değiştiğini söylüyor</string>
     <string name="r36_help_an_changed_b">Hiçbir şeyi çıkarma ve denetimi yeniden çalıştır: uygulama başka bir karta asla yazmamak için kartı önce ve sonra karşılaştırır.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS konsollar)</string>
+    <string name="r36_mips_intro">TreeFrogUI, Hichip MIPS el konsolları için bir menüdür: R36SX, R36HD, SF3000 ailesi, GB350. İki adım: konsolunun orijinal kart yedeğini geri yükle, sonra TreeFrogUI\'yi karta kopyala.</string>
+    <string name="r36_mips_not_r36s">RK3326\'lı R36S ve klonları için değildir: onlar Kurulum sekmesini kullanır.</string>
+    <string name="r36_mips_pick">Konsolunu seç</string>
+    <string name="r36_mips_loading">Liste yükleniyor…</string>
+    <string name="r36_mips_load_failed">Konsol listesi okunamadı</string>
+    <string name="r36_mips_no_backup_short">Yedek yayınlanmamış: kendi dosyanı seçersin</string>
+    <string name="r36_mips_no_backup">Bu model için yayınlanmış bir yedek dosyası yok. Modelinin ve revizyonunun tam orijinal yedeğini seç veya kart zaten geri yüklendiyse bu adımı atla.</string>
+    <string name="r36_mips_pick_file">Telefondan bir yedek dosyası seç</string>
+    <string name="r36_mips_step1">Orijinal yedeği geri yükle</string>
+    <string name="r36_mips_step1_hint">Kartın tamamı silinir ve %1$s için orijinal sistemle değiştirilir. Modelinin ve revizyonunun tam yedeğini kullan.</string>
+    <string name="r36_mips_write">Yedeği indir ve yaz</string>
+    <string name="r36_mips_skip">Kartım zaten geri yüklendi: 2. adıma geç</string>
+    <string name="r36_mips_step2">TreeFrogUI\'yi kur</string>
+    <string name="r36_mips_step2_hint">Geri yüklenen kartı okuyucuya tak. Uygulama TreeFrogUI\'nin son sürümünü indirir ve %1$s için açılış dosyalarıyla birlikte karta kopyalar.</string>
+    <string name="r36_mips_copy">TreeFrogUI\'yi indir ve kopyala</string>
+    <string name="r36_mips_phase_download">TreeFrogUI indiriliyor</string>
+    <string name="r36_mips_phase_checksum">İndirme kontrol ediliyor</string>
+    <string name="r36_mips_phase_copy">Dosyalar karta kopyalanıyor</string>
+    <string name="r36_mips_done_title">TreeFrogUI kartta</string>
+    <string name="r36_mips_done_text">Kartı güvenle çıkar, konsola tak ve aç. ROM\'larını roms/ içindeki ilgili klasörlere ekle. Bazı sistemler BIOS dosyaları ister; bunları kendin sağlamalısın.</string>
+    <string name="r36_mips_license">TreeFrogUI, CC BY-NC-SA 4.0 (ticari olmayan) lisanslıdır. Uygulama onu kendi sürümlerinden indirir; orijinal yedekler topluluktan gelir (Hakkında bölümüne bak).</string>
+    <string name="r36_mips_credits">TreeFrogUI sekmesi: TreeFrogUI ve orijinal yedekler</string>
+    <string name="r36_mips_again">Baştan başla</string>
 </resources>

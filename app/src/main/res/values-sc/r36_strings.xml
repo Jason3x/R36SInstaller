@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">S\'agiornamentu cambiat su nùcleu in BOOT e contivigiat is aplicatziones, is impostatziones, is còpias de seguresa e is giogos tuos.</string>
     <string name="r36_help_an_changed_t">S\'aplicatzione narat chi sa carta est cambiada durante s\'operatzione</string>
     <string name="r36_help_an_changed_b">No iscollegues nudda e torra a fàghere su controllu: s\'aplicatzione cunfrontat sa carta in antis e a pustis pro no iscrìere mai in un\'àtera carta.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (cunsolas MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI est unu menù pro is cunsolas portàtiles MIPS de Hichip: R36SX, R36HD, famìlia SF3000, GB350. Duas fasis: ripristina sa copia de seguresa originale de sa carta de sa cunsola tua e a pustis còpia TreeFrogUI in sa carta.</string>
+    <string name="r36_mips_not_r36s">No est pro sa R36S RK3326 nen pro is clones suos: impreant sa ischeda Installa.</string>
+    <string name="r36_mips_pick">Sèbera sa cunsola tua</string>
+    <string name="r36_mips_loading">Carrighende sa lista…</string>
+    <string name="r36_mips_load_failed">Non si podet leghere sa lista de is cunsolas</string>
+    <string name="r36_mips_no_backup_short">Peruna copia pubblicada: sèberas s\'archìviu tuo</string>
+    <string name="r36_mips_no_backup">Pro custu modellu non b\'at perunu archìviu de copia pubblicadu. Sèbera sa copia originale pretzisa de su modellu e de sa revisione tua, o brinca custu passu si sa carta est giai ripristinada.</string>
+    <string name="r36_mips_pick_file">Sèbera un\'archìviu de copia in su telèfonu</string>
+    <string name="r36_mips_step1">Ripristina sa copia originale</string>
+    <string name="r36_mips_step1_hint">Totu sa carta benit cantzellada e sustituida dae su sistema originale de %1$s. Imprea sa copia pretzisa de su modellu e de sa revisione tua.</string>
+    <string name="r36_mips_write">Iscàrriga e iscrie sa copia</string>
+    <string name="r36_mips_skip">Sa carta mea est giai ripristinada: bae a su passu 2</string>
+    <string name="r36_mips_step2">Installa TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Cunnete sa carta ripristinada a su letore. S\'aplicatzione iscàrrigat s\'ùrtima versione de TreeFrogUI e sa còpiat in sa carta cun is archìvios de avviu de %1$s.</string>
+    <string name="r36_mips_copy">Iscàrriga TreeFrogUI e còpialu</string>
+    <string name="r36_mips_phase_download">Iscarrighende TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Controllende s\'iscarrigamentu</string>
+    <string name="r36_mips_phase_copy">Copiende archìvios in sa carta</string>
+    <string name="r36_mips_done_title">TreeFrogUI est in sa carta</string>
+    <string name="r36_mips_done_text">Bogaa sa carta in manera segura, ponila in sa cunsola e allughe. Agiunghe is ROM tuas in is cartellas currispondentes de roms/. Calicunu sistema tenet bisòngiu de archìvios BIOS, chi depes agatare tue.</string>
+    <string name="r36_mips_license">TreeFrogUI tenet sa lissèntzia CC BY-NC-SA 4.0 (no cummertziale). S\'aplicatzione lu iscàrrigat dae is publicatziones suas; is copias originales benint dae sa comunidade (càstia Informatziones).</string>
+    <string name="r36_mips_credits">Ischeda TreeFrogUI: TreeFrogUI e is copias originales</string>
+    <string name="r36_mips_again">Cumintza dae su cumintzu</string>
 </resources>

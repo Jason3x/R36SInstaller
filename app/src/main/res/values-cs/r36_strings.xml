@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Aktualizace nahradí jádro na BOOT a zachová vaše aplikace, nastavení, zálohy a hry.</string>
     <string name="r36_help_an_changed_t">Aplikace říká, že se karta během operace změnila</string>
     <string name="r36_help_an_changed_b">Nic neodpojujte a spusťte kontrolu znovu: aplikace porovnává kartu před a po, aby nikdy nezapsala na jinou kartu.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (konzole MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI je menu pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350. Dva kroky: obnov původní zálohu karty své konzole a pak zkopíruj TreeFrogUI na kartu.</string>
+    <string name="r36_mips_not_r36s">Ne pro R36S s RK3326 a její klony: ty používají záložku Instalace.</string>
+    <string name="r36_mips_pick">Vyber svou konzoli</string>
+    <string name="r36_mips_loading">Načítání seznamu…</string>
+    <string name="r36_mips_load_failed">Seznam konzolí se nepodařilo načíst</string>
+    <string name="r36_mips_no_backup_short">Záloha není zveřejněna: vybereš si vlastní soubor</string>
+    <string name="r36_mips_no_backup">Pro tento model není zveřejněn žádný soubor zálohy. Vyber přesnou původní zálohu svého modelu a revize, nebo tento krok přeskoč, pokud je karta už obnovená.</string>
+    <string name="r36_mips_pick_file">Vybrat soubor zálohy v telefonu</string>
+    <string name="r36_mips_step1">Obnovit původní zálohu</string>
+    <string name="r36_mips_step1_hint">Celá karta se vymaže a nahradí původním systémem pro %1$s. Použij přesnou zálohu svého modelu a revize.</string>
+    <string name="r36_mips_write">Stáhnout a zapsat zálohu</string>
+    <string name="r36_mips_skip">Moje karta je už obnovená: přejít na krok 2</string>
+    <string name="r36_mips_step2">Nainstalovat TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Zasuň obnovenou kartu do čtečky. Aplikace stáhne nejnovější TreeFrogUI a zkopíruje ho na kartu se spouštěcími soubory pro %1$s.</string>
+    <string name="r36_mips_copy">Stáhnout TreeFrogUI a zkopírovat</string>
+    <string name="r36_mips_phase_download">Stahování TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Kontrola stažení</string>
+    <string name="r36_mips_phase_copy">Kopírování souborů na kartu</string>
+    <string name="r36_mips_done_title">TreeFrogUI je na kartě</string>
+    <string name="r36_mips_done_text">Kartu bezpečně vysuň, vlož ji do konzole a zapni. Své ROM přidej do odpovídajících složek v roms/. Některé systémy potřebují soubory BIOS, které si musíš obstarat sám.</string>
+    <string name="r36_mips_license">TreeFrogUI má licenci CC BY-NC-SA 4.0 (nekomerční). Aplikace ho stahuje z jeho vlastních vydání; původní zálohy pocházejí od komunity (viz O aplikaci).</string>
+    <string name="r36_mips_credits">Záložka TreeFrogUI: TreeFrogUI a původní zálohy</string>
+    <string name="r36_mips_again">Začít znovu</string>
 </resources>

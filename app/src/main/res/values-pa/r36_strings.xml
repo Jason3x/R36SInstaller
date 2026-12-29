@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">ਅੱਪਡੇਟ BOOT ਉੱਤੇ ਕਰਨਲ ਬਦਲਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੀਆਂ ਐਪਾਂ, ਸੈਟਿੰਗਾਂ, ਬੈਕਅੱਪ ਅਤੇ ਗੇਮਾਂ ਸੰਭਾਲ ਕੇ ਰੱਖਦਾ ਹੈ।</string>
     <string name="r36_help_an_changed_t">ਐਪ ਕਹਿੰਦੀ ਹੈ ਕਿ ਕਾਰਵਾਈ ਦੌਰਾਨ ਕਾਰਡ ਬਦਲ ਗਿਆ</string>
     <string name="r36_help_an_changed_b">ਕੁਝ ਵੀ ਨਾ ਕੱਢੋ ਅਤੇ ਜਾਂਚ ਦੁਬਾਰਾ ਚਲਾਓ: ਐਪ ਕਾਰਡ ਦੀ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਤੁਲਨਾ ਕਰਦੀ ਹੈ ਤਾਂ ਜੋ ਕਦੇ ਕਿਸੇ ਹੋਰ ਕਾਰਡ ਉੱਤੇ ਨਾ ਲਿਖੇ।</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS ਕੰਸੋਲ)</string>
+    <string name="r36_mips_intro">TreeFrogUI, Hichip ਦੇ MIPS ਹੈਂਡਹੈਲਡ (R36SX, R36HD, SF3000 ਪਰਿਵਾਰ, GB350) ਲਈ ਇੱਕ ਮੀਨੂ ਹੈ। ਦੋ ਕਦਮ: ਆਪਣੇ ਕੰਸੋਲ ਦਾ ਅਸਲੀ ਕਾਰਡ ਬੈਕਅੱਪ ਬਹਾਲ ਕਰੋ, ਫਿਰ TreeFrogUI ਨੂੰ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਕਰੋ।</string>
+    <string name="r36_mips_not_r36s">RK3326 ਵਾਲੇ R36S ਅਤੇ ਇਸਦੇ ਕਲੋਨਾਂ ਲਈ ਨਹੀਂ ਹੈ: ਉਹ ਇੰਸਟਾਲ ਕਰੋ ਟੈਬ ਵਰਤਦੇ ਹਨ।</string>
+    <string name="r36_mips_pick">ਆਪਣਾ ਕੰਸੋਲ ਚੁਣੋ</string>
+    <string name="r36_mips_loading">ਸੂਚੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="r36_mips_load_failed">ਕੰਸੋਲਾਂ ਦੀ ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ</string>
+    <string name="r36_mips_no_backup_short">ਕੋਈ ਬੈਕਅੱਪ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ: ਤੁਸੀਂ ਆਪਣੀ ਫ਼ਾਈਲ ਚੁਣਦੇ ਹੋ</string>
+    <string name="r36_mips_no_backup">ਇਸ ਮਾਡਲ ਲਈ ਕੋਈ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਹੈ। ਆਪਣੇ ਮਾਡਲ ਅਤੇ ਰੀਵੀਜ਼ਨ ਦਾ ਬਿਲਕੁਲ ਸਹੀ ਅਸਲੀ ਬੈਕਅੱਪ ਚੁਣੋ, ਜਾਂ ਜੇ ਕਾਰਡ ਪਹਿਲਾਂ ਹੀ ਬਹਾਲ ਹੈ ਤਾਂ ਇਹ ਕਦਮ ਛੱਡ ਦਿਓ।</string>
+    <string name="r36_mips_pick_file">ਫ਼ੋਨ ਵਿੱਚੋਂ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਚੁਣੋ</string>
+    <string name="r36_mips_step1">ਅਸਲੀ ਬੈਕਅੱਪ ਬਹਾਲ ਕਰੋ</string>
+    <string name="r36_mips_step1_hint">ਪੂਰਾ ਕਾਰਡ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ ਅਤੇ %1$s ਦੇ ਅਸਲੀ ਸਿਸਟਮ ਨਾਲ ਬਦਲ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਆਪਣੇ ਮਾਡਲ ਅਤੇ ਰੀਵੀਜ਼ਨ ਦਾ ਬਿਲਕੁਲ ਸਹੀ ਬੈਕਅੱਪ ਵਰਤੋ।</string>
+    <string name="r36_mips_write">ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਲਿਖੋ</string>
+    <string name="r36_mips_skip">ਮੇਰਾ ਕਾਰਡ ਪਹਿਲਾਂ ਹੀ ਬਹਾਲ ਹੈ: ਕਦਮ 2 ਉੱਤੇ ਜਾਓ</string>
+    <string name="r36_mips_step2">TreeFrogUI ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="r36_mips_step2_hint">ਬਹਾਲ ਕੀਤਾ ਕਾਰਡ ਰੀਡਰ ਵਿੱਚ ਲਗਾਓ। ਐਪ TreeFrogUI ਦਾ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਡਾਊਨਲੋਡ ਕਰਕੇ %1$s ਦੀਆਂ ਬੂਟ ਫ਼ਾਈਲਾਂ ਸਮੇਤ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਕਰਦੀ ਹੈ।</string>
+    <string name="r36_mips_copy">TreeFrogUI ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="r36_mips_phase_download">TreeFrogUI ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="r36_mips_phase_checksum">ਡਾਊਨਲੋਡ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ</string>
+    <string name="r36_mips_phase_copy">ਫ਼ਾਈਲਾਂ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਹੋ ਰਹੀਆਂ ਹਨ</string>
+    <string name="r36_mips_done_title">TreeFrogUI ਕਾਰਡ ਉੱਤੇ ਹੈ</string>
+    <string name="r36_mips_done_text">ਕਾਰਡ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਕੱਢੋ, ਕੰਸੋਲ ਵਿੱਚ ਪਾਓ ਅਤੇ ਚਾਲੂ ਕਰੋ। ਆਪਣੇ ROM roms/ ਦੇ ਸੰਬੰਧਿਤ ਫ਼ੋਲਡਰਾਂ ਵਿੱਚ ਪਾਓ। ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ BIOS ਫ਼ਾਈਲਾਂ ਚਾਹੀਦੀਆਂ ਹਨ, ਜੋ ਤੁਹਾਨੂੰ ਆਪ ਜੁਟਾਉਣੀਆਂ ਪੈਣਗੀਆਂ।</string>
+    <string name="r36_mips_license">TreeFrogUI ਦਾ ਲਾਇਸੰਸ CC BY-NC-SA 4.0 (ਗ਼ੈਰ-ਵਪਾਰਕ) ਹੈ। ਐਪ ਇਸਨੂੰ ਇਸਦੀਆਂ ਆਪਣੀਆਂ ਰਿਲੀਜ਼ਾਂ ਤੋਂ ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ; ਅਸਲੀ ਬੈਕਅੱਪ ਭਾਈਚਾਰੇ ਵੱਲੋਂ ਹਨ (ਬਾਰੇ ਵੇਖੋ)।</string>
+    <string name="r36_mips_credits">TreeFrogUI ਟੈਬ: TreeFrogUI ਅਤੇ ਅਸਲੀ ਬੈਕਅੱਪ</string>
+    <string name="r36_mips_again">ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
 </resources>

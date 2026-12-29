@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Actualizarea înlocuiește nucleul de pe BOOT și păstrează aplicațiile, setările, copiile de siguranță și jocurile tale.</string>
     <string name="r36_help_an_changed_t">Aplicația spune că cardul s-a schimbat în timpul operației</string>
     <string name="r36_help_an_changed_b">Nu deconecta nimic și repetă verificarea: aplicația compară cardul înainte și după, ca să nu scrie niciodată pe alt card.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (console MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI este un meniu pentru consolele portabile MIPS de la Hichip: R36SX, R36HD, familia SF3000, GB350. Doi pași: restaurează backup-ul original al cardului consolei tale, apoi copiază TreeFrogUI pe card.</string>
+    <string name="r36_mips_not_r36s">Nu este pentru R36S cu RK3326 și clonele ei: acestea folosesc fila Instalare.</string>
+    <string name="r36_mips_pick">Alege consola ta</string>
+    <string name="r36_mips_loading">Se încarcă lista…</string>
+    <string name="r36_mips_load_failed">Lista de console nu a putut fi citită</string>
+    <string name="r36_mips_no_backup_short">Niciun backup publicat: îți alegi propriul fișier</string>
+    <string name="r36_mips_no_backup">Pentru acest model nu este publicat niciun fișier de backup. Alege backup-ul original exact al modelului și al reviziei tale sau sari peste acest pas dacă cardul este deja restaurat.</string>
+    <string name="r36_mips_pick_file">Alege un fișier de backup din telefon</string>
+    <string name="r36_mips_step1">Restaurează backup-ul original</string>
+    <string name="r36_mips_step1_hint">Tot cardul este șters și înlocuit cu sistemul original pentru %1$s. Folosește backup-ul exact al modelului și al reviziei tale.</string>
+    <string name="r36_mips_write">Descarcă și scrie backup-ul</string>
+    <string name="r36_mips_skip">Cardul meu este deja restaurat: treci la pasul 2</string>
+    <string name="r36_mips_step2">Instalează TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Introdu cardul restaurat în cititor. Aplicația descarcă ultima versiune TreeFrogUI și o copiază pe card, împreună cu fișierele de pornire pentru %1$s.</string>
+    <string name="r36_mips_copy">Descarcă TreeFrogUI și copiază-l</string>
+    <string name="r36_mips_phase_download">Se descarcă TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Se verifică descărcarea</string>
+    <string name="r36_mips_phase_copy">Se copiază fișierele pe card</string>
+    <string name="r36_mips_done_title">TreeFrogUI este pe card</string>
+    <string name="r36_mips_done_text">Scoate cardul în siguranță, pune-l în consolă și pornește-o. Adaugă ROM-urile în folderele potrivite din roms/. Unele sisteme au nevoie de fișiere BIOS, pe care trebuie să le procuri tu.</string>
+    <string name="r36_mips_license">TreeFrogUI are licența CC BY-NC-SA 4.0 (necomercială). Aplicația îl descarcă din versiunile sale proprii; backup-urile originale vin de la comunitate (vezi Despre).</string>
+    <string name="r36_mips_credits">Fila TreeFrogUI: TreeFrogUI și backup-urile originale</string>
+    <string name="r36_mips_again">Reia de la început</string>
 </resources>

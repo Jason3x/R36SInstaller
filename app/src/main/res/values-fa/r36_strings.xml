@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">به‌روزرسانی هسته را در BOOT جایگزین می‌کند و برنامه‌ها، تنظیمات، پشتیبان‌ها و بازی‌های شما را نگه می‌دارد.</string>
     <string name="r36_help_an_changed_t">برنامه می‌گوید کارت در حین عملیات تغییر کرده</string>
     <string name="r36_help_an_changed_b">چیزی را جدا نکنید و بررسی را دوباره اجرا کنید: برنامه کارت را قبل و بعد مقایسه می‌کند تا هرگز روی کارت دیگری ننویسد.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (کنسول‌های MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI منویی برای کنسول‌های دستی MIPS شرکت Hichip است: R36SX، R36HD، خانوادهٔ SF3000 و GB350. دو مرحله: پشتیبان اصلی کارت کنسول را بازیابی کنید، سپس TreeFrogUI را روی کارت کپی کنید.</string>
+    <string name="r36_mips_not_r36s">برای R36S با RK3326 و کلون‌هایش نیست: آن‌ها از زبانهٔ نصب استفاده می‌کنند.</string>
+    <string name="r36_mips_pick">کنسول خود را انتخاب کنید</string>
+    <string name="r36_mips_loading">در حال بارگیری فهرست…</string>
+    <string name="r36_mips_load_failed">فهرست کنسول‌ها خوانده نشد</string>
+    <string name="r36_mips_no_backup_short">پشتیبانی منتشر نشده: فایل خودتان را انتخاب می‌کنید</string>
+    <string name="r36_mips_no_backup">برای این مدل فایل پشتیبانی منتشر نشده است. پشتیبان اصلیِ دقیقِ مدل و نسخهٔ خود را انتخاب کنید، یا اگر کارت از قبل بازیابی شده این مرحله را رد کنید.</string>
+    <string name="r36_mips_pick_file">انتخاب فایل پشتیبان در گوشی</string>
+    <string name="r36_mips_step1">بازیابی پشتیبان اصلی</string>
+    <string name="r36_mips_step1_hint">کل کارت پاک می‌شود و با سیستم اصلی %1$s جایگزین می‌گردد. از پشتیبان دقیق مدل و نسخهٔ خود استفاده کنید.</string>
+    <string name="r36_mips_write">دانلود و نوشتن پشتیبان</string>
+    <string name="r36_mips_skip">کارت من از قبل بازیابی شده: برو به مرحلهٔ ۲</string>
+    <string name="r36_mips_step2">نصب TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">کارت بازیابی‌شده را در کارت‌خوان بگذارید. برنامه آخرین TreeFrogUI را دانلود می‌کند و همراه فایل‌های بوت %1$s روی کارت کپی می‌کند.</string>
+    <string name="r36_mips_copy">دانلود TreeFrogUI و کپی</string>
+    <string name="r36_mips_phase_download">در حال دانلود TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">در حال بررسی دانلود</string>
+    <string name="r36_mips_phase_copy">در حال کپی فایل‌ها روی کارت</string>
+    <string name="r36_mips_done_title">TreeFrogUI روی کارت است</string>
+    <string name="r36_mips_done_text">کارت را با امنیت خارج کنید، در کنسول بگذارید و روشن کنید. رام‌های خود را در پوشه‌های مربوط در roms/ بگذارید. برخی سیستم‌ها به فایل‌های BIOS نیاز دارند که باید خودتان تهیه کنید.</string>
+    <string name="r36_mips_license">TreeFrogUI مجوز CC BY-NC-SA 4.0 (غیرتجاری) دارد. برنامه آن را از انتشارهای خودش دانلود می‌کند؛ پشتیبان‌های اصلی از جامعه هستند (به درباره نگاه کنید).</string>
+    <string name="r36_mips_credits">زبانهٔ TreeFrogUI: TreeFrogUI و پشتیبان‌های اصلی</string>
+    <string name="r36_mips_again">شروع دوباره</string>
 </resources>

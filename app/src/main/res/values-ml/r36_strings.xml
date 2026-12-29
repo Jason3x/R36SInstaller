@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">അപ്ഡേറ്റ് BOOT-ലെ കെർണൽ മാറ്റിസ്ഥാപിക്കുകയും നിങ്ങളുടെ ആപ്പുകൾ, ക്രമീകരണങ്ങൾ, ബാക്കപ്പുകൾ, ഗെയിമുകൾ എന്നിവ നിലനിർത്തുകയും ചെയ്യും.</string>
     <string name="r36_help_an_changed_t">പ്രവർത്തനത്തിനിടെ കാർഡ് മാറിയെന്ന് ആപ്പ് പറയുന്നു</string>
     <string name="r36_help_an_changed_b">ഒന്നും ഊരരുത്, പരിശോധന വീണ്ടും പ്രവർത്തിപ്പിക്കുക: മറ്റൊരു കാർഡിൽ ഒരിക്കലും എഴുതാതിരിക്കാൻ ആപ്പ് കാർഡിനെ മുമ്പും ശേഷവും താരതമ്യം ചെയ്യുന്നു.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS കൺസോളുകൾ)</string>
+    <string name="r36_mips_intro">Hichip-ന്റെ MIPS ഹാൻഡ്‌ഹെൽഡുകൾക്കുള്ള (R36SX, R36HD, SF3000 കുടുംബം, GB350) മെനുവാണ് TreeFrogUI. രണ്ട് ഘട്ടങ്ങൾ: നിങ്ങളുടെ കൺസോളിന്റെ യഥാർത്ഥ കാർഡ് ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക, തുടർന്ന് TreeFrogUI കാർഡിലേക്ക് പകർത്തുക.</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S-നും അതിന്റെ ക്ലോണുകൾക്കുമുള്ളതല്ല: അവ ഇൻസ്റ്റാൾ ടാബ് ഉപയോഗിക്കുന്നു.</string>
+    <string name="r36_mips_pick">നിങ്ങളുടെ കൺസോൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="r36_mips_loading">ലിസ്റ്റ് ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="r36_mips_load_failed">കൺസോളുകളുടെ ലിസ്റ്റ് വായിക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="r36_mips_no_backup_short">ബാക്കപ്പ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല: നിങ്ങൾ സ്വന്തം ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="r36_mips_no_backup">ഈ മോഡലിന് ബാക്കപ്പ് ഫയൽ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. നിങ്ങളുടെ മോഡലിനും റിവിഷനും കൃത്യമായി ചേരുന്ന യഥാർത്ഥ ബാക്കപ്പ് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ കാർഡ് ഇതിനകം പുനഃസ്ഥാപിച്ചതാണെങ്കിൽ ഈ ഘട്ടം ഒഴിവാക്കുക.</string>
+    <string name="r36_mips_pick_file">ഫോണിൽ നിന്ന് ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="r36_mips_step1">യഥാർത്ഥ ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
+    <string name="r36_mips_step1_hint">കാർഡ് മുഴുവൻ മായ്ച്ച് %1$s-ന്റെ യഥാർത്ഥ സിസ്റ്റം കൊണ്ട് മാറ്റും. നിങ്ങളുടെ മോഡലിനും റിവിഷനും കൃത്യമായി ചേരുന്ന ബാക്കപ്പ് ഉപയോഗിക്കുക.</string>
+    <string name="r36_mips_write">ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്ത് എഴുതുക</string>
+    <string name="r36_mips_skip">എന്റെ കാർഡ് ഇതിനകം പുനഃസ്ഥാപിച്ചു: ഘട്ടം 2-ലേക്ക് പോകുക</string>
+    <string name="r36_mips_step2">TreeFrogUI ഇൻസ്റ്റാൾ ചെയ്യുക</string>
+    <string name="r36_mips_step2_hint">പുനഃസ്ഥാപിച്ച കാർഡ് റീഡറിൽ ഇടുക. ആപ്പ് TreeFrogUI-ന്റെ ഏറ്റവും പുതിയ പതിപ്പ് ഡൗൺലോഡ് ചെയ്ത് %1$s-ന്റെ ബൂട്ട് ഫയലുകൾക്കൊപ്പം കാർഡിലേക്ക് പകർത്തുന്നു.</string>
+    <string name="r36_mips_copy">TreeFrogUI ഡൗൺലോഡ് ചെയ്ത് പകർത്തുക</string>
+    <string name="r36_mips_phase_download">TreeFrogUI ഡൗൺലോഡ് ചെയ്യുന്നു</string>
+    <string name="r36_mips_phase_checksum">ഡൗൺലോഡ് പരിശോധിക്കുന്നു</string>
+    <string name="r36_mips_phase_copy">ഫയലുകൾ കാർഡിലേക്ക് പകർത്തുന്നു</string>
+    <string name="r36_mips_done_title">TreeFrogUI കാർഡിലുണ്ട്</string>
+    <string name="r36_mips_done_text">കാർഡ് സുരക്ഷിതമായി പുറത്തെടുത്ത് കൺസോളിൽ ഇട്ട് ഓൺ ചെയ്യുക. നിങ്ങളുടെ ROM-കൾ roms/-ലെ ചേരുന്ന ഫോൾഡറുകളിൽ ചേർക്കുക. ചില സിസ്റ്റങ്ങൾക്ക് BIOS ഫയലുകൾ വേണം, അവ നിങ്ങൾ തന്നെ കണ്ടെത്തണം.</string>
+    <string name="r36_mips_license">TreeFrogUI-ക്ക് CC BY-NC-SA 4.0 (വാണിജ്യേതര) ലൈസൻസാണ്. ആപ്പ് അത് അതിന്റെ സ്വന്തം റിലീസുകളിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുന്നു; യഥാർത്ഥ ബാക്കപ്പുകൾ കമ്മ്യൂണിറ്റിയിൽ നിന്നാണ് (വിവരങ്ങൾ കാണുക).</string>
+    <string name="r36_mips_credits">TreeFrogUI ടാബ്: TreeFrogUI-യും യഥാർത്ഥ ബാക്കപ്പുകളും</string>
+    <string name="r36_mips_again">വീണ്ടും തുടങ്ങുക</string>
 </resources>

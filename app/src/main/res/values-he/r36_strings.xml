@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">העדכון מחליף את הגרעין ב־BOOT ושומר על האפליקציות, ההגדרות, הגיבויים והמשחקים שלכם.</string>
     <string name="r36_help_an_changed_t">האפליקציה אומרת שהכרטיס השתנה במהלך הפעולה</string>
     <string name="r36_help_an_changed_b">אל תנתקו דבר והריצו שוב את הבדיקה: האפליקציה משווה את הכרטיס לפני ואחרי כדי לא לכתוב לעולם לכרטיס אחר.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (קונסולות MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI הוא תפריט לקונסולות כף יד MIPS של Hichip: ‏R36SX, ‏R36HD, משפחת SF3000, ‏GB350. שני שלבים: שחזור גיבוי הכרטיס המקורי של הקונסולה, ואז העתקת TreeFrogUI לכרטיס.</string>
+    <string name="r36_mips_not_r36s">לא מיועד ל-R36S עם RK3326 ולשכפולים שלו: הם משתמשים בלשונית התקנה.</string>
+    <string name="r36_mips_pick">בחר את הקונסולה שלך</string>
+    <string name="r36_mips_loading">טוען את הרשימה…</string>
+    <string name="r36_mips_load_failed">לא ניתן לקרוא את רשימת הקונסולות</string>
+    <string name="r36_mips_no_backup_short">אין גיבוי שפורסם: בחר קובץ משלך</string>
+    <string name="r36_mips_no_backup">לא פורסם קובץ גיבוי לדגם הזה. בחר את הגיבוי המקורי המדויק של הדגם והגרסה שלך, או דלג על השלב אם הכרטיס כבר שוחזר.</string>
+    <string name="r36_mips_pick_file">בחר קובץ גיבוי בטלפון</string>
+    <string name="r36_mips_step1">שחזר את הגיבוי המקורי</string>
+    <string name="r36_mips_step1_hint">כל הכרטיס יימחק ויוחלף במערכת המקורית של %1$s. השתמש בגיבוי המדויק של הדגם והגרסה שלך.</string>
+    <string name="r36_mips_write">הורד וכתוב את הגיבוי</string>
+    <string name="r36_mips_skip">הכרטיס שלי כבר שוחזר: עבור לשלב 2</string>
+    <string name="r36_mips_step2">התקן את TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">חבר את הכרטיס ששוחזר לקורא הכרטיסים. האפליקציה מורידה את TreeFrogUI העדכני ומעתיקה אותו לכרטיס יחד עם קובצי האתחול של %1$s.</string>
+    <string name="r36_mips_copy">הורד את TreeFrogUI והעתק</string>
+    <string name="r36_mips_phase_download">מוריד את TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">בודק את ההורדה</string>
+    <string name="r36_mips_phase_copy">מעתיק קבצים לכרטיס</string>
+    <string name="r36_mips_done_title">TreeFrogUI נמצא בכרטיס</string>
+    <string name="r36_mips_done_text">הוצא את הכרטיס בבטחה, הכנס אותו לקונסולה והדלק. הוסף את ה-ROM שלך לתיקיות המתאימות ב-roms/. חלק מהמערכות דורשות קובצי BIOS שעליך להשיג בעצמך.</string>
+    <string name="r36_mips_license">TreeFrogUI ברישיון CC BY-NC-SA 4.0 (לא מסחרי). האפליקציה מורידה אותו מהגרסאות שלו; הגיבויים המקוריים מגיעים מהקהילה (ראה אודות).</string>
+    <string name="r36_mips_credits">לשונית TreeFrogUI: TreeFrogUI והגיבויים המקוריים</string>
+    <string name="r36_mips_again">התחל מחדש</string>
 </resources>

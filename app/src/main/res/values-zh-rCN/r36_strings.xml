@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">更新会替换 BOOT 上的内核，并保留你的应用、设置、备份和游戏。</string>
     <string name="r36_help_an_changed_t">应用提示存储卡在操作期间发生了变化</string>
     <string name="r36_help_an_changed_b">不要拔出任何东西，重新运行检查：应用会比较前后的存储卡，确保绝不会写入另一张卡。</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI（MIPS 掌机）</string>
+    <string name="r36_mips_intro">TreeFrogUI 是适用于 Hichip MIPS 掌机（R36SX、R36HD、SF3000 系列、GB350）的菜单。分两步：先恢复掌机的原厂存储卡备份，再把 TreeFrogUI 复制到卡上。</string>
+    <string name="r36_mips_not_r36s">不适用于 RK3326 的 R36S 及其克隆机：它们请使用“安装”标签页。</string>
+    <string name="r36_mips_pick">选择你的掌机</string>
+    <string name="r36_mips_loading">正在加载列表…</string>
+    <string name="r36_mips_load_failed">无法读取掌机列表</string>
+    <string name="r36_mips_no_backup_short">没有公开的备份：请自行选择文件</string>
+    <string name="r36_mips_no_backup">该型号没有公开的备份文件。请选择与你的型号和版本完全一致的原厂备份；如果卡已恢复，可跳过此步。</string>
+    <string name="r36_mips_pick_file">在手机上选择备份文件</string>
+    <string name="r36_mips_step1">恢复原厂备份</string>
+    <string name="r36_mips_step1_hint">整张卡将被清空，并替换为 %1$s 的原厂系统。请使用与你的型号和版本完全一致的备份。</string>
+    <string name="r36_mips_write">下载并写入备份</string>
+    <string name="r36_mips_skip">我的卡已恢复：前往第 2 步</string>
+    <string name="r36_mips_step2">安装 TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">把已恢复的卡插入读卡器。应用会下载最新的 TreeFrogUI，并连同 %1$s 的启动文件一起复制到卡上。</string>
+    <string name="r36_mips_copy">下载 TreeFrogUI 并复制</string>
+    <string name="r36_mips_phase_download">正在下载 TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">正在检查下载</string>
+    <string name="r36_mips_phase_copy">正在把文件复制到卡上</string>
+    <string name="r36_mips_done_title">TreeFrogUI 已在卡上</string>
+    <string name="r36_mips_done_text">安全弹出存储卡，放入掌机后开机。把你的 ROM 放进 roms/ 中对应的文件夹。部分系统需要 BIOS 文件，需自行准备。</string>
+    <string name="r36_mips_license">TreeFrogUI 采用 CC BY-NC-SA 4.0 许可（非商业）。应用从其自身的发布页下载；原厂备份来自社区（见“关于”）。</string>
+    <string name="r36_mips_credits">TreeFrogUI 标签页：TreeFrogUI 与原厂备份</string>
+    <string name="r36_mips_again">重新开始</string>
 </resources>

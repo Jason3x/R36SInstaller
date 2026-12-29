@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Aktualizacja zastępuje jądro na BOOT i zachowuje twoje aplikacje, ustawienia, kopie zapasowe i gry.</string>
     <string name="r36_help_an_changed_t">Aplikacja mówi, że karta zmieniła się podczas operacji</string>
     <string name="r36_help_an_changed_b">Niczego nie odłączaj i powtórz sprawdzanie: aplikacja porównuje kartę przed i po, aby nigdy nie zapisać na innej karcie.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (konsole MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI to menu do konsol przenośnych MIPS firmy Hichip: R36SX, R36HD, rodzina SF3000, GB350. Dwa kroki: przywróć oryginalną kopię karty swojej konsoli, a potem skopiuj TreeFrogUI na kartę.</string>
+    <string name="r36_mips_not_r36s">Nie dla R36S z RK3326 i jej klonów: one używają zakładki Instalacja.</string>
+    <string name="r36_mips_pick">Wybierz swoją konsolę</string>
+    <string name="r36_mips_loading">Wczytywanie listy…</string>
+    <string name="r36_mips_load_failed">Nie udało się odczytać listy konsol</string>
+    <string name="r36_mips_no_backup_short">Brak opublikowanej kopii: wybierasz własny plik</string>
+    <string name="r36_mips_no_backup">Dla tego modelu nie opublikowano pliku kopii. Wybierz dokładną oryginalną kopię swojego modelu i rewizji albo pomiń ten krok, jeśli karta jest już przywrócona.</string>
+    <string name="r36_mips_pick_file">Wybierz plik kopii na telefonie</string>
+    <string name="r36_mips_step1">Przywróć oryginalną kopię</string>
+    <string name="r36_mips_step1_hint">Cała karta zostanie wymazana i zastąpiona oryginalnym systemem: %1$s. Użyj dokładnej kopii swojego modelu i rewizji.</string>
+    <string name="r36_mips_write">Pobierz i zapisz kopię</string>
+    <string name="r36_mips_skip">Moja karta jest już przywrócona: przejdź do kroku 2</string>
+    <string name="r36_mips_step2">Zainstaluj TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Włóż przywróconą kartę do czytnika. Aplikacja pobierze najnowszy TreeFrogUI i skopiuje go na kartę razem z plikami startowymi dla: %1$s.</string>
+    <string name="r36_mips_copy">Pobierz TreeFrogUI i skopiuj</string>
+    <string name="r36_mips_phase_download">Pobieranie TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Sprawdzanie pobranego pliku</string>
+    <string name="r36_mips_phase_copy">Kopiowanie plików na kartę</string>
+    <string name="r36_mips_done_title">TreeFrogUI jest na karcie</string>
+    <string name="r36_mips_done_text">Bezpiecznie wysuń kartę, włóż ją do konsoli i włącz. Dodaj swoje ROM-y do odpowiednich folderów w roms/. Niektóre systemy wymagają plików BIOS, które musisz zdobyć sam.</string>
+    <string name="r36_mips_license">TreeFrogUI ma licencję CC BY-NC-SA 4.0 (niekomercyjną). Aplikacja pobiera go z jego własnych wydań; oryginalne kopie pochodzą od społeczności (zobacz O aplikacji).</string>
+    <string name="r36_mips_credits">Zakładka TreeFrogUI: TreeFrogUI i oryginalne kopie</string>
+    <string name="r36_mips_again">Zacznij od nowa</string>
 </resources>

@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Die opdatering vervang die kern op BOOT en behou jou toepassings, instellings, rugsteun en speletjies.</string>
     <string name="r36_help_an_changed_t">Die toepassing sê die kaart het tydens die bewerking verander</string>
     <string name="r36_help_an_changed_b">Moenie enigiets ontkoppel nie en voer die kontrole weer uit: die toepassing vergelyk die kaart voor en na sodat dit nooit na \'n ander kaart skryf nie.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS-konsoles)</string>
+    <string name="r36_mips_intro">TreeFrogUI is \'n kieslys vir Hichip se MIPS-handtoestelle: R36SX, R36HD, die SF3000-familie, GB350. Twee stappe: herstel jou konsole se oorspronklike kaartrugsteun en kopieer dan TreeFrogUI na die kaart.</string>
+    <string name="r36_mips_not_r36s">Nie vir die RK3326 R36S en sy klone nie: hulle gebruik die Installeer-oortjie.</string>
+    <string name="r36_mips_pick">Kies jou konsole</string>
+    <string name="r36_mips_loading">Laai tans die lys…</string>
+    <string name="r36_mips_load_failed">Kon nie die lys konsoles lees nie</string>
+    <string name="r36_mips_no_backup_short">Geen rugsteun gepubliseer nie: jy kies jou eie lêer</string>
+    <string name="r36_mips_no_backup">Daar is geen rugsteunlêer vir hierdie model gepubliseer nie. Kies die presiese oorspronklike rugsteun van jou model en hersiening, of slaan hierdie stap oor as jou kaart reeds herstel is.</string>
+    <string name="r36_mips_pick_file">Kies \'n rugsteunlêer op die foon</string>
+    <string name="r36_mips_step1">Herstel die oorspronklike rugsteun</string>
+    <string name="r36_mips_step1_hint">Die hele kaart word uitgevee en vervang deur die oorspronklike stelsel van %1$s. Gebruik die presiese rugsteun van jou model en hersiening.</string>
+    <string name="r36_mips_write">Laai die rugsteun af en skryf dit</string>
+    <string name="r36_mips_skip">My kaart is reeds herstel: gaan na stap 2</string>
+    <string name="r36_mips_step2">Installeer TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Steek die herstelde kaart in die kaartleser. Die toep laai die nuutste TreeFrogUI af en kopieer dit na die kaart, saam met die opstartlêers vir %1$s.</string>
+    <string name="r36_mips_copy">Laai TreeFrogUI af en kopieer dit</string>
+    <string name="r36_mips_phase_download">Laai tans TreeFrogUI af</string>
+    <string name="r36_mips_phase_checksum">Kontroleer tans die aflaai</string>
+    <string name="r36_mips_phase_copy">Kopieer tans lêers na die kaart</string>
+    <string name="r36_mips_done_title">TreeFrogUI is op die kaart</string>
+    <string name="r36_mips_done_text">Verwyder die kaart veilig, sit dit in die konsole en skakel aan. Voeg jou ROM\'s by die ooreenstemmende vouers in roms/. Sommige stelsels het BIOS-lêers nodig, wat jy self moet verskaf.</string>
+    <string name="r36_mips_license">TreeFrogUI het die CC BY-NC-SA 4.0-lisensie (nie-kommersieel). Die toep laai dit af van sy eie vrystellings; die oorspronklike rugsteune kom van die gemeenskap (sien Oor).</string>
+    <string name="r36_mips_credits">TreeFrogUI-oortjie: TreeFrogUI en die oorspronklike rugsteune</string>
+    <string name="r36_mips_again">Begin van voor af</string>
 </resources>

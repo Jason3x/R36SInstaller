@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">การอัปเดตจะแทนที่เคอร์เนลบน BOOT และเก็บแอป การตั้งค่า ข้อมูลสำรอง และเกมของคุณไว้</string>
     <string name="r36_help_an_changed_t">แอปบอกว่าการ์ดเปลี่ยนไประหว่างการทำงาน</string>
     <string name="r36_help_an_changed_b">อย่าถอดอะไรออก และรันการตรวจสอบอีกครั้ง: แอปเปรียบเทียบการ์ดก่อนและหลังเพื่อไม่ให้เขียนลงการ์ดอื่น</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (คอนโซล MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI เป็นเมนูสำหรับเครื่องเกมพกพา MIPS ของ Hichip ได้แก่ R36SX, R36HD, ตระกูล SF3000 และ GB350 มี 2 ขั้นตอน: กู้คืนข้อมูลสำรองการ์ดดั้งเดิมของเครื่อง แล้วคัดลอก TreeFrogUI ลงการ์ด</string>
+    <string name="r36_mips_not_r36s">ไม่ใช่สำหรับ R36S ที่ใช้ RK3326 และเครื่องโคลน: เครื่องเหล่านั้นใช้แท็บ ติดตั้ง</string>
+    <string name="r36_mips_pick">เลือกเครื่องของคุณ</string>
+    <string name="r36_mips_loading">กำลังโหลดรายการ…</string>
+    <string name="r36_mips_load_failed">อ่านรายการเครื่องไม่ได้</string>
+    <string name="r36_mips_no_backup_short">ไม่มีข้อมูลสำรองที่เผยแพร่: คุณเลือกไฟล์เอง</string>
+    <string name="r36_mips_no_backup">ไม่มีไฟล์ข้อมูลสำรองที่เผยแพร่สำหรับรุ่นนี้ เลือกข้อมูลสำรองดั้งเดิมที่ตรงกับรุ่นและรีวิชันของคุณ หรือข้ามขั้นตอนนี้หากกู้คืนการ์ดแล้ว</string>
+    <string name="r36_mips_pick_file">เลือกไฟล์ข้อมูลสำรองในโทรศัพท์</string>
+    <string name="r36_mips_step1">กู้คืนข้อมูลสำรองดั้งเดิม</string>
+    <string name="r36_mips_step1_hint">การ์ดทั้งใบจะถูกลบและแทนที่ด้วยระบบดั้งเดิมของ %1$s ใช้ข้อมูลสำรองที่ตรงกับรุ่นและรีวิชันของคุณ</string>
+    <string name="r36_mips_write">ดาวน์โหลดและเขียนข้อมูลสำรอง</string>
+    <string name="r36_mips_skip">การ์ดของฉันกู้คืนแล้ว: ไปขั้นตอนที่ 2</string>
+    <string name="r36_mips_step2">ติดตั้ง TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">เสียบการ์ดที่กู้คืนแล้วเข้ากับเครื่องอ่านการ์ด แอปจะดาวน์โหลด TreeFrogUI ล่าสุดและคัดลอกลงการ์ดพร้อมไฟล์บูตของ %1$s</string>
+    <string name="r36_mips_copy">ดาวน์โหลด TreeFrogUI และคัดลอก</string>
+    <string name="r36_mips_phase_download">กำลังดาวน์โหลด TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด</string>
+    <string name="r36_mips_phase_copy">กำลังคัดลอกไฟล์ลงการ์ด</string>
+    <string name="r36_mips_done_title">TreeFrogUI อยู่ในการ์ดแล้ว</string>
+    <string name="r36_mips_done_text">ถอดการ์ดอย่างปลอดภัย ใส่ในเครื่องแล้วเปิดเครื่อง เพิ่มรอมของคุณในโฟลเดอร์ที่ตรงกันใน roms/ บางระบบต้องใช้ไฟล์ BIOS ซึ่งคุณต้องหาเอง</string>
+    <string name="r36_mips_license">TreeFrogUI ใช้สัญญาอนุญาต CC BY-NC-SA 4.0 (ไม่ใช่เชิงพาณิชย์) แอปดาวน์โหลดจากรุ่นที่เผยแพร่ของโครงการเอง ส่วนข้อมูลสำรองดั้งเดิมมาจากชุมชน (ดู เกี่ยวกับ)</string>
+    <string name="r36_mips_credits">แท็บ TreeFrogUI: TreeFrogUI และข้อมูลสำรองดั้งเดิม</string>
+    <string name="r36_mips_again">เริ่มใหม่</string>
 </resources>

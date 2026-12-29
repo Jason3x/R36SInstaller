@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">L\'actualització substitueix el nucli a BOOT i conserva les teves aplicacions, paràmetres, còpies de seguretat i jocs.</string>
     <string name="r36_help_an_changed_t">L\'aplicació diu que la targeta ha canviat durant l\'operació</string>
     <string name="r36_help_an_changed_b">No desconnectis res i torna a executar la comprovació: l\'aplicació compara la targeta abans i després per no escriure mai en una altra targeta.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (consoles MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI és un menú per a consoles portàtils MIPS de Hichip: R36SX, R36HD, família SF3000, GB350. Dos passos: restaura la còpia de seguretat original de la targeta de la consola i després copia TreeFrogUI a la targeta.</string>
+    <string name="r36_mips_not_r36s">No és per a la R36S RK3326 ni els seus clons: fan servir la pestanya Instal·la.</string>
+    <string name="r36_mips_pick">Tria la teva consola</string>
+    <string name="r36_mips_loading">S\'està carregant la llista…</string>
+    <string name="r36_mips_load_failed">No s\'ha pogut llegir la llista de consoles</string>
+    <string name="r36_mips_no_backup_short">Sense còpia publicada: tries el teu propi fitxer</string>
+    <string name="r36_mips_no_backup">No hi ha cap fitxer de còpia publicat per a aquest model. Tria la còpia original exacta del teu model i revisió, o salta aquest pas si la targeta ja està restaurada.</string>
+    <string name="r36_mips_pick_file">Tria un fitxer de còpia al telèfon</string>
+    <string name="r36_mips_step1">Restaura la còpia original</string>
+    <string name="r36_mips_step1_hint">Tota la targeta s\'esborra i se substitueix pel sistema original de %1$s. Fes servir la còpia exacta del teu model i revisió.</string>
+    <string name="r36_mips_write">Baixa i escriu la còpia</string>
+    <string name="r36_mips_skip">La meva targeta ja està restaurada: ves al pas 2</string>
+    <string name="r36_mips_step2">Instal·la TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Connecta la targeta restaurada al lector. L\'aplicació baixa l\'última versió de TreeFrogUI i la copia a la targeta amb els fitxers d\'arrencada de %1$s.</string>
+    <string name="r36_mips_copy">Baixa TreeFrogUI i copia\'l</string>
+    <string name="r36_mips_phase_download">S\'està baixant TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">S\'està comprovant la baixada</string>
+    <string name="r36_mips_phase_copy">S\'estan copiant fitxers a la targeta</string>
+    <string name="r36_mips_done_title">TreeFrogUI és a la targeta</string>
+    <string name="r36_mips_done_text">Expulsa la targeta de manera segura, posa-la a la consola i encén-la. Afegeix les teves ROM a les carpetes corresponents de roms/. Alguns sistemes necessiten fitxers BIOS, que has d\'aconseguir tu.</string>
+    <string name="r36_mips_license">TreeFrogUI té llicència CC BY-NC-SA 4.0 (no comercial). L\'aplicació el baixa de les seves pròpies versions; les còpies originals vénen de la comunitat (vegeu Quant a).</string>
+    <string name="r36_mips_credits">Pestanya TreeFrogUI: TreeFrogUI i les còpies originals</string>
+    <string name="r36_mips_again">Torna a començar</string>
 </resources>

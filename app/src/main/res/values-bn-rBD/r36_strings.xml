@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">আপডেট BOOT-এর কার্নেল বদলায় এবং আপনার অ্যাপ, সেটিংস, ব্যাকআপ ও গেম রেখে দেয়।</string>
     <string name="r36_help_an_changed_t">অ্যাপ বলছে অপারেশনের সময় কার্ড বদলে গেছে</string>
     <string name="r36_help_an_changed_b">কিছু খুলবেন না এবং পরীক্ষা আবার চালান: অ্যাপ আগে ও পরে কার্ডের তুলনা করে, যাতে কখনও অন্য কার্ডে না লেখে।</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS কনসোল)</string>
+    <string name="r36_mips_intro">TreeFrogUI হলো Hichip-এর MIPS হ্যান্ডহেল্ডের (R36SX, R36HD, SF3000 পরিবার, GB350) জন্য একটি মেনু। দুটি ধাপ: আপনার কনসোলের মূল কার্ড ব্যাকআপ পুনরুদ্ধার করুন, তারপর TreeFrogUI কার্ডে কপি করুন।</string>
+    <string name="r36_mips_not_r36s">RK3326-এর R36S ও তার ক্লোনের জন্য নয়: সেগুলো ইনস্টল ট্যাব ব্যবহার করে।</string>
+    <string name="r36_mips_pick">আপনার কনসোল বেছে নিন</string>
+    <string name="r36_mips_loading">তালিকা লোড হচ্ছে…</string>
+    <string name="r36_mips_load_failed">কনসোলের তালিকা পড়া যায়নি</string>
+    <string name="r36_mips_no_backup_short">কোনো ব্যাকআপ প্রকাশিত নেই: আপনি নিজের ফাইল বেছে নেবেন</string>
+    <string name="r36_mips_no_backup">এই মডেলের জন্য কোনো ব্যাকআপ ফাইল প্রকাশিত নেই। আপনার মডেল ও রিভিশনের সঠিক মূল ব্যাকআপ বেছে নিন, অথবা কার্ড আগেই পুনরুদ্ধার করা থাকলে এই ধাপ বাদ দিন।</string>
+    <string name="r36_mips_pick_file">ফোনে ব্যাকআপ ফাইল বেছে নিন</string>
+    <string name="r36_mips_step1">মূল ব্যাকআপ পুনরুদ্ধার করুন</string>
+    <string name="r36_mips_step1_hint">পুরো কার্ড মুছে %1$s-এর মূল সিস্টেম দিয়ে বদলে দেওয়া হবে। আপনার মডেল ও রিভিশনের সঠিক ব্যাকআপ ব্যবহার করুন।</string>
+    <string name="r36_mips_write">ব্যাকআপ ডাউনলোড করে লিখুন</string>
+    <string name="r36_mips_skip">আমার কার্ড আগেই পুনরুদ্ধার করা: ধাপ ২-এ যান</string>
+    <string name="r36_mips_step2">TreeFrogUI ইনস্টল করুন</string>
+    <string name="r36_mips_step2_hint">পুনরুদ্ধার করা কার্ড রিডারে লাগান। অ্যাপ TreeFrogUI-এর সর্বশেষ সংস্করণ ডাউনলোড করে %1$s-এর বুট ফাইলসহ কার্ডে কপি করে।</string>
+    <string name="r36_mips_copy">TreeFrogUI ডাউনলোড করে কপি করুন</string>
+    <string name="r36_mips_phase_download">TreeFrogUI ডাউনলোড হচ্ছে</string>
+    <string name="r36_mips_phase_checksum">ডাউনলোড যাচাই করা হচ্ছে</string>
+    <string name="r36_mips_phase_copy">কার্ডে ফাইল কপি হচ্ছে</string>
+    <string name="r36_mips_done_title">TreeFrogUI কার্ডে আছে</string>
+    <string name="r36_mips_done_text">কার্ড নিরাপদে বের করে কনসোলে লাগান ও চালু করুন। আপনার ROM roms/-এর সংশ্লিষ্ট ফোল্ডারে রাখুন। কিছু সিস্টেমে BIOS ফাইল লাগে, যা আপনাকে নিজে জোগাড় করতে হবে।</string>
+    <string name="r36_mips_license">TreeFrogUI-এর লাইসেন্স CC BY-NC-SA 4.0 (অবাণিজ্যিক)। অ্যাপ এটি তার নিজস্ব রিলিজ থেকে ডাউনলোড করে; মূল ব্যাকআপগুলো কমিউনিটির কাছ থেকে এসেছে (সম্পর্কে দেখুন)।</string>
+    <string name="r36_mips_credits">TreeFrogUI ট্যাব: TreeFrogUI ও মূল ব্যাকআপ</string>
+    <string name="r36_mips_again">আবার শুরু করুন</string>
 </resources>

@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">Oppdateringen erstatter kjernen på BOOT og beholder appene, innstillingene, sikkerhetskopiene og spillene dine.</string>
     <string name="r36_help_an_changed_t">Appen sier at kortet endret seg under operasjonen</string>
     <string name="r36_help_an_changed_b">Ikke koble fra noe, og kjør kontrollen på nytt: appen sammenligner kortet før og etter, slik at den aldri skriver til et annet kort.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS-konsoller)</string>
+    <string name="r36_mips_intro">TreeFrogUI er en meny for MIPS-håndholdte fra Hichip: R36SX, R36HD, SF3000-familien, GB350. To trinn: gjenopprett konsollens opprinnelige kortsikkerhetskopi, og kopier deretter TreeFrogUI til kortet.</string>
+    <string name="r36_mips_not_r36s">Ikke for RK3326-R36S og klonene: de bruker fanen Installer.</string>
+    <string name="r36_mips_pick">Velg konsollen din</string>
+    <string name="r36_mips_loading">Laster listen…</string>
+    <string name="r36_mips_load_failed">Kunne ikke lese konsolllisten</string>
+    <string name="r36_mips_no_backup_short">Ingen sikkerhetskopi publisert: du velger din egen fil</string>
+    <string name="r36_mips_no_backup">Det er ikke publisert noen sikkerhetskopifil for denne modellen. Velg den nøyaktige opprinnelige sikkerhetskopien for modellen og revisjonen din, eller hopp over dette trinnet hvis kortet allerede er gjenopprettet.</string>
+    <string name="r36_mips_pick_file">Velg en sikkerhetskopifil på telefonen</string>
+    <string name="r36_mips_step1">Gjenopprett opprinnelig sikkerhetskopi</string>
+    <string name="r36_mips_step1_hint">Hele kortet slettes og erstattes av det opprinnelige systemet for %1$s. Bruk den nøyaktige sikkerhetskopien for modellen og revisjonen din.</string>
+    <string name="r36_mips_write">Last ned og skriv sikkerhetskopien</string>
+    <string name="r36_mips_skip">Kortet mitt er allerede gjenopprettet: gå til trinn 2</string>
+    <string name="r36_mips_step2">Installer TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Sett det gjenopprettede kortet i kortleseren. Appen laster ned den nyeste TreeFrogUI og kopierer den til kortet, sammen med oppstartsfilene for %1$s.</string>
+    <string name="r36_mips_copy">Last ned TreeFrogUI og kopier det</string>
+    <string name="r36_mips_phase_download">Laster ned TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Kontrollerer nedlastingen</string>
+    <string name="r36_mips_phase_copy">Kopierer filer til kortet</string>
+    <string name="r36_mips_done_title">TreeFrogUI er på kortet</string>
+    <string name="r36_mips_done_text">Løs ut kortet trygt, sett det i konsollen og slå på. Legg ROM-ene dine i de tilsvarende mappene i roms/. Noen systemer trenger BIOS-filer, som du må skaffe selv.</string>
+    <string name="r36_mips_license">TreeFrogUI har lisensen CC BY-NC-SA 4.0 (ikke-kommersiell). Appen laster det ned fra dets egne utgivelser; de opprinnelige sikkerhetskopiene kommer fra fellesskapet (se Om).</string>
+    <string name="r36_mips_credits">Fanen TreeFrogUI: TreeFrogUI og de opprinnelige sikkerhetskopiene</string>
+    <string name="r36_mips_again">Start på nytt</string>
 </resources>

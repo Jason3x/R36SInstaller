@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">يستبدل التحديث النواة على BOOT ويحافظ على تطبيقاتك وإعداداتك ونسخك الاحتياطية وألعابك.</string>
     <string name="r36_help_an_changed_t">التطبيق يقول إن البطاقة تغيّرت أثناء العملية</string>
     <string name="r36_help_an_changed_b">لا تفصل شيئًا وأعد تشغيل الفحص: يقارن التطبيق البطاقة قبل العملية وبعدها كي لا يكتب أبدًا على بطاقة أخرى.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (أجهزة MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI قائمة لأجهزة MIPS المحمولة من Hichip: R36SX وR36HD وعائلة SF3000 وGB350. خطوتان: استعادة النسخة الاحتياطية الأصلية لبطاقة جهازك، ثم نسخ TreeFrogUI إلى البطاقة.</string>
+    <string name="r36_mips_not_r36s">ليس لجهاز R36S بمعالج RK3326 ولا لنسخه المقلّدة: فهي تستخدم تبويب تثبيت.</string>
+    <string name="r36_mips_pick">اختر جهازك</string>
+    <string name="r36_mips_loading">جارٍ تحميل القائمة…</string>
+    <string name="r36_mips_load_failed">تعذّرت قراءة قائمة الأجهزة</string>
+    <string name="r36_mips_no_backup_short">لا توجد نسخة احتياطية منشورة: اختر ملفك بنفسك</string>
+    <string name="r36_mips_no_backup">لا يوجد ملف نسخة احتياطية منشور لهذا الطراز. اختر النسخة الأصلية المطابقة تمامًا لطرازك وإصدارك، أو تخطَّ هذه الخطوة إذا كانت البطاقة مستعادة بالفعل.</string>
+    <string name="r36_mips_pick_file">اختر ملف نسخة احتياطية من الهاتف</string>
+    <string name="r36_mips_step1">استعادة النسخة الأصلية</string>
+    <string name="r36_mips_step1_hint">ستُمسح البطاقة بالكامل وتُستبدل بالنظام الأصلي لـ %1$s. استخدم النسخة المطابقة تمامًا لطرازك وإصدارك.</string>
+    <string name="r36_mips_write">تنزيل النسخة الاحتياطية وكتابتها</string>
+    <string name="r36_mips_skip">بطاقتي مستعادة بالفعل: انتقل إلى الخطوة 2</string>
+    <string name="r36_mips_step2">تثبيت TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">أدخل البطاقة المستعادة في القارئ. ينزّل التطبيق أحدث إصدار من TreeFrogUI وينسخه إلى البطاقة مع ملفات الإقلاع الخاصة بـ %1$s.</string>
+    <string name="r36_mips_copy">تنزيل TreeFrogUI ونسخه</string>
+    <string name="r36_mips_phase_download">جارٍ تنزيل TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">جارٍ فحص التنزيل</string>
+    <string name="r36_mips_phase_copy">جارٍ نسخ الملفات إلى البطاقة</string>
+    <string name="r36_mips_done_title">TreeFrogUI على البطاقة</string>
+    <string name="r36_mips_done_text">أخرج البطاقة بأمان وضعها في الجهاز ثم شغّله. أضف ألعابك (ROM) في المجلدات المناسبة داخل roms/. بعض الأنظمة تحتاج ملفات BIOS عليك توفيرها بنفسك.</string>
+    <string name="r36_mips_license">TreeFrogUI مرخّص بـ CC BY-NC-SA 4.0 (غير تجاري). ينزّله التطبيق من إصداراته الخاصة؛ والنسخ الاحتياطية الأصلية مصدرها المجتمع (انظر حول).</string>
+    <string name="r36_mips_credits">تبويب TreeFrogUI: TreeFrogUI والنسخ الاحتياطية الأصلية</string>
+    <string name="r36_mips_again">البدء من جديد</string>
 </resources>

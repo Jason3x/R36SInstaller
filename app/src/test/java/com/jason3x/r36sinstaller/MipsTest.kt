@@ -87,4 +87,15 @@ class MipsTest {
         assertNull(Mips.plan(listOf("cubegm/x"), "sf3000"))
         assertNotNull(Mips.plan(listOf("install_first/SF3000/a"), "sf3000"))
     }
+
+    @Test fun everyTabStringExistsInEveryLanguage() {
+        val res = File("src/main/res")
+        val kt = File("src/main/java/com/jason3x/r36sinstaller/ui/MipsScreen.kt").readText()
+        val names = Regex("""R\.string\.(r36_mips_[a-z0-9_]+)""").findAll(kt).map { it.groupValues[1] }.toSet()
+        val folders = res.listFiles { f -> f.isDirectory && File(f, "r36_strings.xml").exists() }!!
+        for (dir in folders) {
+            val xml = File(dir, "r36_strings.xml").readText()
+            for (n in names) assert(xml.contains("name=\"$n\"")) { "${dir.name} misses $n" }
+        }
+    }
 }

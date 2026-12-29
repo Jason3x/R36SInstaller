@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">புதுப்பிப்பு BOOT-இல் உள்ள கெர்னலை மாற்றி, உங்கள் ஆப்ஸ், அமைப்புகள், காப்புப் பிரதிகள் மற்றும் கேம்களைப் பாதுகாக்கும்.</string>
     <string name="r36_help_an_changed_t">செயல்பாட்டின்போது அட்டை மாறிவிட்டது என்று ஆப்ஸ் சொல்கிறது</string>
     <string name="r36_help_an_changed_b">எதையும் கழற்றாதீர்கள், சோதனையை மீண்டும் இயக்குங்கள்: வேறு அட்டையில் ஒருபோதும் எழுதாதிருக்க ஆப்ஸ் அட்டையை முன்னும் பின்னும் ஒப்பிடுகிறது.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS கன்சோல்கள்)</string>
+    <string name="r36_mips_intro">TreeFrogUI என்பது Hichip-இன் MIPS கையடக்க கன்சோல்களுக்கான (R36SX, R36HD, SF3000 குடும்பம், GB350) மெனு. இரண்டு படிகள்: உங்கள் கன்சோலின் அசல் கார்டு காப்புப்பிரதியை மீட்டெடுக்கவும், பிறகு TreeFrogUI-ஐ கார்டில் நகலெடுக்கவும்.</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S மற்றும் அதன் குளோன்களுக்கு இது இல்லை: அவை நிறுவு தாவலைப் பயன்படுத்தும்.</string>
+    <string name="r36_mips_pick">உங்கள் கன்சோலைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="r36_mips_loading">பட்டியல் ஏற்றப்படுகிறது…</string>
+    <string name="r36_mips_load_failed">கன்சோல் பட்டியலைப் படிக்க முடியவில்லை</string>
+    <string name="r36_mips_no_backup_short">வெளியிடப்பட்ட காப்புப்பிரதி இல்லை: நீங்களே கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="r36_mips_no_backup">இந்த மாடலுக்கு காப்புப்பிரதி கோப்பு வெளியிடப்படவில்லை. உங்கள் மாடல் மற்றும் திருத்தத்திற்குச் சரியாகப் பொருந்தும் அசல் காப்புப்பிரதியைத் தேர்ந்தெடுக்கவும், அல்லது கார்டு ஏற்கெனவே மீட்டெடுக்கப்பட்டிருந்தால் இந்தப் படியைத் தவிர்க்கவும்.</string>
+    <string name="r36_mips_pick_file">தொலைபேசியில் காப்புப்பிரதி கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="r36_mips_step1">அசல் காப்புப்பிரதியை மீட்டெடுக்கவும்</string>
+    <string name="r36_mips_step1_hint">கார்டு முழுவதும் அழிக்கப்பட்டு %1$s-இன் அசல் அமைப்பால் மாற்றப்படும். உங்கள் மாடல் மற்றும் திருத்தத்திற்குச் சரியாகப் பொருந்தும் காப்புப்பிரதியைப் பயன்படுத்தவும்.</string>
+    <string name="r36_mips_write">காப்புப்பிரதியைப் பதிவிறக்கி எழுதவும்</string>
+    <string name="r36_mips_skip">என் கார்டு ஏற்கெனவே மீட்டெடுக்கப்பட்டது: படி 2-க்குச் செல்லவும்</string>
+    <string name="r36_mips_step2">TreeFrogUI-ஐ நிறுவவும்</string>
+    <string name="r36_mips_step2_hint">மீட்டெடுத்த கார்டை ரீடரில் செருகவும். பயன்பாடு TreeFrogUI-இன் சமீபத்திய பதிப்பைப் பதிவிறக்கி, %1$s-இன் பூட் கோப்புகளுடன் கார்டில் நகலெடுக்கும்.</string>
+    <string name="r36_mips_copy">TreeFrogUI-ஐப் பதிவிறக்கி நகலெடுக்கவும்</string>
+    <string name="r36_mips_phase_download">TreeFrogUI பதிவிறக்கப்படுகிறது</string>
+    <string name="r36_mips_phase_checksum">பதிவிறக்கம் சரிபார்க்கப்படுகிறது</string>
+    <string name="r36_mips_phase_copy">கோப்புகள் கார்டில் நகலெடுக்கப்படுகின்றன</string>
+    <string name="r36_mips_done_title">TreeFrogUI கார்டில் உள்ளது</string>
+    <string name="r36_mips_done_text">கார்டைப் பாதுகாப்பாக வெளியே எடுத்து, கன்சோலில் போட்டு இயக்கவும். உங்கள் ROM-களை roms/-இல் பொருந்தும் கோப்புறைகளில் சேர்க்கவும். சில அமைப்புகளுக்கு BIOS கோப்புகள் தேவை; அவற்றை நீங்களே ஏற்பாடு செய்ய வேண்டும்.</string>
+    <string name="r36_mips_license">TreeFrogUI-க்கு CC BY-NC-SA 4.0 (வணிகமற்ற) உரிமம் உள்ளது. பயன்பாடு அதைத் தன் சொந்த வெளியீடுகளில் இருந்து பதிவிறக்கும்; அசல் காப்புப்பிரதிகள் சமூகத்திடமிருந்து வந்தவை (பற்றி பார்க்கவும்).</string>
+    <string name="r36_mips_credits">TreeFrogUI தாவல்: TreeFrogUI மற்றும் அசல் காப்புப்பிரதிகள்</string>
+    <string name="r36_mips_again">மீண்டும் தொடங்கவும்</string>
 </resources>

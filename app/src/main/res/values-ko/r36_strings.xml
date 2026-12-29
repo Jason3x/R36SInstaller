@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">업데이트는 BOOT의 커널을 교체하며 앱, 설정, 백업, 게임은 그대로 유지합니다.</string>
     <string name="r36_help_an_changed_t">작업 중 카드가 바뀌었다고 앱이 알림</string>
     <string name="r36_help_an_changed_b">아무것도 뽑지 말고 확인을 다시 실행하세요. 앱은 다른 카드에 절대 쓰지 않도록 전후로 카드를 비교합니다.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS 콘솔)</string>
+    <string name="r36_mips_intro">TreeFrogUI는 Hichip MIPS 휴대용 콘솔(R36SX, R36HD, SF3000 계열, GB350)용 메뉴입니다. 두 단계로 진행합니다. 콘솔의 정품 카드 백업을 복원한 다음 TreeFrogUI를 카드에 복사합니다.</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S와 그 클론용이 아닙니다. 해당 기기는 \'설치\' 탭을 사용합니다.</string>
+    <string name="r36_mips_pick">콘솔 선택</string>
+    <string name="r36_mips_loading">목록 불러오는 중…</string>
+    <string name="r36_mips_load_failed">콘솔 목록을 읽을 수 없습니다</string>
+    <string name="r36_mips_no_backup_short">공개된 백업 없음: 직접 파일을 선택합니다</string>
+    <string name="r36_mips_no_backup">이 모델의 백업 파일이 공개되어 있지 않습니다. 사용 중인 모델과 리비전에 맞는 정확한 정품 백업을 선택하거나, 카드가 이미 복원되었다면 이 단계를 건너뛰세요.</string>
+    <string name="r36_mips_pick_file">휴대폰에서 백업 파일 선택</string>
+    <string name="r36_mips_step1">정품 백업 복원</string>
+    <string name="r36_mips_step1_hint">카드 전체가 지워지고 %1$s의 정품 시스템으로 바뀝니다. 사용 중인 모델과 리비전에 맞는 정확한 백업을 사용하세요.</string>
+    <string name="r36_mips_write">백업 다운로드 후 쓰기</string>
+    <string name="r36_mips_skip">카드가 이미 복원됨: 2단계로 이동</string>
+    <string name="r36_mips_step2">TreeFrogUI 설치</string>
+    <string name="r36_mips_step2_hint">복원한 카드를 카드 리더에 꽂으세요. 앱이 최신 TreeFrogUI를 다운로드하여 %1$s의 부팅 파일과 함께 카드에 복사합니다.</string>
+    <string name="r36_mips_copy">TreeFrogUI 다운로드 후 복사</string>
+    <string name="r36_mips_phase_download">TreeFrogUI 다운로드 중</string>
+    <string name="r36_mips_phase_checksum">다운로드 확인 중</string>
+    <string name="r36_mips_phase_copy">카드에 파일 복사 중</string>
+    <string name="r36_mips_done_title">TreeFrogUI가 카드에 설치되었습니다</string>
+    <string name="r36_mips_done_text">카드를 안전하게 제거해 콘솔에 넣고 전원을 켜세요. ROM은 roms/의 해당 폴더에 넣으세요. 일부 시스템은 BIOS 파일이 필요하며, 직접 준비해야 합니다.</string>
+    <string name="r36_mips_license">TreeFrogUI는 CC BY-NC-SA 4.0(비상업) 라이선스입니다. 앱은 TreeFrogUI 자체 릴리스에서 다운로드하며, 정품 백업은 커뮤니티에서 제공한 것입니다(\'정보\' 참고).</string>
+    <string name="r36_mips_credits">TreeFrogUI 탭: TreeFrogUI와 정품 백업</string>
+    <string name="r36_mips_again">처음부터 다시</string>
 </resources>

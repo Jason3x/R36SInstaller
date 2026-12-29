@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">အပ်ဒိတ်သည် BOOT ပေါ်ရှိ ကာနယ်ကိုအစားထိုးပြီး သင့်အက်ပ်များ၊ ဆက်တင်များ၊ ဘက်ကပ်များနှင့် ဂိမ်းများကို ထိန်းသိမ်းထားသည်။</string>
     <string name="r36_help_an_changed_t">လုပ်ဆောင်နေစဉ် ကတ်ပြောင်းသွားသည်ဟု အက်ပ်ကပြောသည်</string>
     <string name="r36_help_an_changed_b">ဘာမှမချွတ်ပါနှင့်၊ စစ်ဆေးမှုကို ပြန်လုပ်ပါ- အက်ပ်သည် အခြားကတ်ပေါ်သို့ မည်သည့်အခါမျှ မရေးမိစေရန် အရင်နှင့်နောက်ကတ်ကို နှိုင်းယှဉ်သည်။</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS ကွန်ဆိုးလ်များ)</string>
+    <string name="r36_mips_intro">TreeFrogUI သည် Hichip MIPS လက်ကိုင်ကွန်ဆိုးလ်များ (R36SX၊ R36HD၊ SF3000 မိသားစု၊ GB350) အတွက် မီနူးဖြစ်သည်။ အဆင့်နှစ်ဆင့်ရှိသည်- သင့်ကွန်ဆိုးလ်၏ မူရင်းကတ်အရန်ကူးကို ပြန်လည်ထည့်သွင်းပြီး TreeFrogUI ကို ကတ်ထဲသို့ ကူးပါ။</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S နှင့် ၎င်း၏ ကလုန်းများအတွက် မဟုတ်ပါ- ၎င်းတို့သည် ထည့်သွင်းရန် တက်ဘ်ကို သုံးကြသည်။</string>
+    <string name="r36_mips_pick">သင့်ကွန်ဆိုးလ်ကို ရွေးပါ</string>
+    <string name="r36_mips_loading">စာရင်းကို ဖွင့်နေသည်…</string>
+    <string name="r36_mips_load_failed">ကွန်ဆိုးလ်စာရင်းကို ဖတ်၍မရပါ</string>
+    <string name="r36_mips_no_backup_short">ထုတ်ပြန်ထားသော အရန်ကူး မရှိပါ- သင့်ဖိုင်ကို ကိုယ်တိုင်ရွေးပါ</string>
+    <string name="r36_mips_no_backup">ဤမော်ဒယ်အတွက် အရန်ကူးဖိုင် ထုတ်ပြန်ထားခြင်း မရှိပါ။ သင့်မော်ဒယ်နှင့် ဗားရှင်းနှင့် အတိအကျကိုက်ညီသော မူရင်းအရန်ကူးကို ရွေးပါ၊ သို့မဟုတ် ကတ်ကို ပြန်လည်ထည့်သွင်းပြီးသားဆိုလျှင် ဤအဆင့်ကို ကျော်ပါ။</string>
+    <string name="r36_mips_pick_file">ဖုန်းထဲမှ အရန်ကူးဖိုင်ကို ရွေးပါ</string>
+    <string name="r36_mips_step1">မူရင်းအရန်ကူးကို ပြန်လည်ထည့်သွင်းပါ</string>
+    <string name="r36_mips_step1_hint">ကတ်တစ်ခုလုံး ဖျက်ခံရပြီး %1$s ၏ မူရင်းစနစ်ဖြင့် အစားထိုးခံရမည်။ သင့်မော်ဒယ်နှင့် ဗားရှင်းနှင့် အတိအကျကိုက်ညီသော အရန်ကူးကို သုံးပါ။</string>
+    <string name="r36_mips_write">အရန်ကူးကို ဒေါင်းလုဒ်လုပ်ပြီး ရေးပါ</string>
+    <string name="r36_mips_skip">ကျွန်ုပ်၏ကတ်ကို ပြန်လည်ထည့်သွင်းပြီးပြီ- အဆင့် ၂ သို့သွားပါ</string>
+    <string name="r36_mips_step2">TreeFrogUI ကို ထည့်သွင်းပါ</string>
+    <string name="r36_mips_step2_hint">ပြန်လည်ထည့်သွင်းထားသော ကတ်ကို ကတ်ဖတ်စက်တွင် ထည့်ပါ။ အက်ပ်သည် နောက်ဆုံး TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်ပြီး %1$s ၏ boot ဖိုင်များနှင့်အတူ ကတ်ထဲသို့ ကူးပေးသည်။</string>
+    <string name="r36_mips_copy">TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်ပြီး ကူးပါ</string>
+    <string name="r36_mips_phase_download">TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="r36_mips_phase_checksum">ဒေါင်းလုဒ်ကို စစ်နေသည်</string>
+    <string name="r36_mips_phase_copy">ဖိုင်များကို ကတ်ထဲသို့ ကူးနေသည်</string>
+    <string name="r36_mips_done_title">TreeFrogUI သည် ကတ်ထဲတွင် ရှိပြီ</string>
+    <string name="r36_mips_done_text">ကတ်ကို ဘေးကင်းစွာ ထုတ်ပြီး ကွန်ဆိုးလ်ထဲထည့်ကာ ဖွင့်ပါ။ သင့် ROM များကို roms/ ၏ သက်ဆိုင်ရာဖိုလ်ဒါများထဲ ထည့်ပါ။ အချို့စနစ်များသည် BIOS ဖိုင်များ လိုအပ်ပြီး ကိုယ်တိုင်ရှာရမည်။</string>
+    <string name="r36_mips_license">TreeFrogUI သည် CC BY-NC-SA 4.0 (စီးပွားရေးမဟုတ်) လိုင်စင်ဖြင့်ဖြစ်သည်။ အက်ပ်သည် ၎င်း၏ကိုယ်ပိုင် release များမှ ဒေါင်းလုဒ်လုပ်သည်၊ မူရင်းအရန်ကူးများသည် အသိုင်းအဝိုင်းမှ လာသည် (အကြောင်း ကိုကြည့်ပါ)။</string>
+    <string name="r36_mips_credits">TreeFrogUI တက်ဘ်- TreeFrogUI နှင့် မူရင်းအရန်ကူးများ</string>
+    <string name="r36_mips_again">အစမှ ပြန်စပါ</string>
 </resources>

@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">A actualización substitúe o núcleo en BOOT e conserva as túas aplicacións, axustes, copias de seguranza e xogos.</string>
     <string name="r36_help_an_changed_t">A aplicación di que a tarxeta cambiou durante a operación</string>
     <string name="r36_help_an_changed_b">Non desconectes nada e volve executar a comprobación: a aplicación compara a tarxeta antes e despois para non escribir nunca noutra tarxeta.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (consolas MIPS)</string>
+    <string name="r36_mips_intro">TreeFrogUI é un menú para consolas portátiles MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350. Dous pasos: restaura a copia de seguridade orixinal da tarxeta da consola e logo copia TreeFrogUI na tarxeta.</string>
+    <string name="r36_mips_not_r36s">Non é para a R36S RK3326 nin os seus clons: usan a lapela Instalar.</string>
+    <string name="r36_mips_pick">Escolle a túa consola</string>
+    <string name="r36_mips_loading">Cargando a lista…</string>
+    <string name="r36_mips_load_failed">Non se puido ler a lista de consolas</string>
+    <string name="r36_mips_no_backup_short">Sen copia publicada: escolles o teu propio ficheiro</string>
+    <string name="r36_mips_no_backup">Non hai ningún ficheiro de copia publicado para este modelo. Escolle a copia orixinal exacta do teu modelo e revisión, ou salta este paso se a tarxeta xa está restaurada.</string>
+    <string name="r36_mips_pick_file">Escolle un ficheiro de copia no teléfono</string>
+    <string name="r36_mips_step1">Restaurar a copia orixinal</string>
+    <string name="r36_mips_step1_hint">Bórrase toda a tarxeta e substitúese polo sistema orixinal de %1$s. Usa a copia exacta do teu modelo e revisión.</string>
+    <string name="r36_mips_write">Descargar e escribir a copia</string>
+    <string name="r36_mips_skip">A miña tarxeta xa está restaurada: ir ao paso 2</string>
+    <string name="r36_mips_step2">Instalar TreeFrogUI</string>
+    <string name="r36_mips_step2_hint">Conecta a tarxeta restaurada ao lector. A app descarga a última versión de TreeFrogUI e cópiaa na tarxeta cos ficheiros de arranque de %1$s.</string>
+    <string name="r36_mips_copy">Descargar TreeFrogUI e copialo</string>
+    <string name="r36_mips_phase_download">Descargando TreeFrogUI</string>
+    <string name="r36_mips_phase_checksum">Comprobando a descarga</string>
+    <string name="r36_mips_phase_copy">Copiando ficheiros á tarxeta</string>
+    <string name="r36_mips_done_title">TreeFrogUI está na tarxeta</string>
+    <string name="r36_mips_done_text">Expulsa a tarxeta con seguridade, métea na consola e acende. Engade as túas ROM nos cartafoles correspondentes de roms/. Algúns sistemas precisan ficheiros BIOS, que debes conseguir ti.</string>
+    <string name="r36_mips_license">TreeFrogUI ten licenza CC BY-NC-SA 4.0 (non comercial). A app descárgao das súas propias versións; as copias orixinais veñen da comunidade (ver Acerca de).</string>
+    <string name="r36_mips_credits">Lapela TreeFrogUI: TreeFrogUI e as copias orixinais</string>
+    <string name="r36_mips_again">Comezar de novo</string>
 </resources>

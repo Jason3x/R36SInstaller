@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">अपडेट BOOT पर कर्नल बदलता है और आपके ऐप, सेटिंग, बैकअप और गेम सुरक्षित रखता है।</string>
     <string name="r36_help_an_changed_t">ऐप कहता है कि ऑपरेशन के दौरान कार्ड बदल गया</string>
     <string name="r36_help_an_changed_b">कुछ भी न निकालें और जाँच दोबारा चलाएँ: ऐप कार्ड की पहले और बाद में तुलना करता है ताकि कभी किसी दूसरे कार्ड पर न लिखे।</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS कंसोल)</string>
+    <string name="r36_mips_intro">TreeFrogUI, Hichip के MIPS हैंडहेल्ड (R36SX, R36HD, SF3000 परिवार, GB350) के लिए एक मेनू है। दो चरण: अपने कंसोल का मूल कार्ड बैकअप रीस्टोर करें, फिर TreeFrogUI को कार्ड पर कॉपी करें।</string>
+    <string name="r36_mips_not_r36s">RK3326 वाले R36S और उसके क्लोन के लिए नहीं है: वे इंस्टॉल करें टैब का उपयोग करते हैं।</string>
+    <string name="r36_mips_pick">अपना कंसोल चुनें</string>
+    <string name="r36_mips_loading">सूची लोड हो रही है…</string>
+    <string name="r36_mips_load_failed">कंसोल की सूची नहीं पढ़ी जा सकी</string>
+    <string name="r36_mips_no_backup_short">कोई बैकअप प्रकाशित नहीं है: आप अपनी फ़ाइल चुनते हैं</string>
+    <string name="r36_mips_no_backup">इस मॉडल के लिए कोई बैकअप फ़ाइल प्रकाशित नहीं है। अपने मॉडल और रिविज़न का सटीक मूल बैकअप चुनें, या कार्ड पहले से रीस्टोर है तो यह चरण छोड़ दें।</string>
+    <string name="r36_mips_pick_file">फ़ोन पर बैकअप फ़ाइल चुनें</string>
+    <string name="r36_mips_step1">मूल बैकअप रीस्टोर करें</string>
+    <string name="r36_mips_step1_hint">पूरा कार्ड मिटा दिया जाएगा और %1$s के मूल सिस्टम से बदल दिया जाएगा। अपने मॉडल और रिविज़न का सटीक बैकअप इस्तेमाल करें।</string>
+    <string name="r36_mips_write">बैकअप डाउनलोड करें और लिखें</string>
+    <string name="r36_mips_skip">मेरा कार्ड पहले से रीस्टोर है: चरण 2 पर जाएँ</string>
+    <string name="r36_mips_step2">TreeFrogUI इंस्टॉल करें</string>
+    <string name="r36_mips_step2_hint">रीस्टोर किया हुआ कार्ड रीडर में लगाएँ। ऐप TreeFrogUI का नवीनतम संस्करण डाउनलोड करके उसे %1$s की बूट फ़ाइलों के साथ कार्ड पर कॉपी करता है।</string>
+    <string name="r36_mips_copy">TreeFrogUI डाउनलोड करें और कॉपी करें</string>
+    <string name="r36_mips_phase_download">TreeFrogUI डाउनलोड हो रहा है</string>
+    <string name="r36_mips_phase_checksum">डाउनलोड जाँचा जा रहा है</string>
+    <string name="r36_mips_phase_copy">फ़ाइलें कार्ड पर कॉपी हो रही हैं</string>
+    <string name="r36_mips_done_title">TreeFrogUI कार्ड पर है</string>
+    <string name="r36_mips_done_text">कार्ड को सुरक्षित रूप से निकालें, कंसोल में लगाएँ और चालू करें। अपने ROM को roms/ के संबंधित फ़ोल्डरों में रखें। कुछ सिस्टम को BIOS फ़ाइलें चाहिए, जो आपको खुद जुटानी होंगी।</string>
+    <string name="r36_mips_license">TreeFrogUI का लाइसेंस CC BY-NC-SA 4.0 (गैर-व्यावसायिक) है। ऐप इसे इसके अपने रिलीज़ से डाउनलोड करता है; मूल बैकअप समुदाय से आते हैं (परिचय देखें)।</string>
+    <string name="r36_mips_credits">TreeFrogUI टैब: TreeFrogUI और मूल बैकअप</string>
+    <string name="r36_mips_again">फिर से शुरू करें</string>
 </resources>

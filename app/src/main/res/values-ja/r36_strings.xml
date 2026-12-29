@@ -231,4 +231,29 @@
     <string name="r36_help_an_kernel_b">更新は BOOT 上のカーネルを置き換え、アプリ、設定、バックアップ、ゲームはそのまま残します。</string>
     <string name="r36_help_an_changed_t">操作中にカードが変わったとアプリに表示される</string>
     <string name="r36_help_an_changed_b">何も抜かずに、確認をもう一度実行してください。アプリは前後でカードを比較し、別のカードに書き込まないようにしています。</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI（MIPS機）</string>
+    <string name="r36_mips_intro">TreeFrogUI は Hichip の MIPS 携帯機（R36SX、R36HD、SF3000 シリーズ、GB350）用のメニューです。手順は2つ：本体の純正カードバックアップを復元し、次に TreeFrogUI をカードにコピーします。</string>
+    <string name="r36_mips_not_r36s">RK3326 の R36S とそのクローン用ではありません。それらは「インストール」タブを使います。</string>
+    <string name="r36_mips_pick">本体を選択</string>
+    <string name="r36_mips_loading">一覧を読み込み中…</string>
+    <string name="r36_mips_load_failed">本体の一覧を読み込めませんでした</string>
+    <string name="r36_mips_no_backup_short">公開バックアップなし：自分のファイルを選びます</string>
+    <string name="r36_mips_no_backup">このモデルのバックアップファイルは公開されていません。お使いのモデルとリビジョンに対応する純正バックアップを選ぶか、カードが復元済みならこの手順をスキップしてください。</string>
+    <string name="r36_mips_pick_file">スマホ内のバックアップファイルを選択</string>
+    <string name="r36_mips_step1">純正バックアップを復元</string>
+    <string name="r36_mips_step1_hint">カード全体が消去され、%1$s の純正システムに置き換えられます。お使いのモデルとリビジョンに対応するバックアップを使ってください。</string>
+    <string name="r36_mips_write">バックアップをダウンロードして書き込む</string>
+    <string name="r36_mips_skip">カードは復元済み：手順2へ</string>
+    <string name="r36_mips_step2">TreeFrogUI をインストール</string>
+    <string name="r36_mips_step2_hint">復元したカードをカードリーダーに挿してください。アプリは最新の TreeFrogUI をダウンロードし、%1$s の起動ファイルとともにカードにコピーします。</string>
+    <string name="r36_mips_copy">TreeFrogUI をダウンロードしてコピー</string>
+    <string name="r36_mips_phase_download">TreeFrogUI をダウンロード中</string>
+    <string name="r36_mips_phase_checksum">ダウンロードを確認中</string>
+    <string name="r36_mips_phase_copy">カードにファイルをコピー中</string>
+    <string name="r36_mips_done_title">TreeFrogUI をカードに入れました</string>
+    <string name="r36_mips_done_text">カードを安全に取り出し、本体に入れて電源を入れてください。ROM は roms/ の対応するフォルダに入れます。一部のシステムでは BIOS ファイルが必要で、ご自身で用意してください。</string>
+    <string name="r36_mips_license">TreeFrogUI のライセンスは CC BY-NC-SA 4.0（非商用）です。アプリは TreeFrogUI 自身のリリースからダウンロードします。純正バックアップはコミュニティ提供です（「このアプリについて」を参照）。</string>
+    <string name="r36_mips_credits">TreeFrogUI タブ：TreeFrogUI と純正バックアップ</string>
+    <string name="r36_mips_again">最初からやり直す</string>
 </resources>

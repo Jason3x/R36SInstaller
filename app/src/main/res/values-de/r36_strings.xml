@@ -246,4 +246,29 @@
     <string name="r36_help_an_kernel_b">Das Update ersetzt den Kernel auf BOOT und behält deine Apps, Einstellungen, Sicherungen und Spiele.</string>
     <string name="r36_help_an_changed_t">Die App sagt, die Karte habe sich während des Vorgangs geändert</string>
     <string name="r36_help_an_changed_b">Ziehe nichts ab und starte die Prüfung erneut: Die App vergleicht die Karte vorher und nachher, damit sie nie auf eine andere Karte schreibt.</string>
+    <!-- TreeFrogUI tab (MIPS consoles) -->
+    <string name="r36_mips_title">TreeFrogUI (MIPS-Konsolen)</string>
+    <string name="r36_mips_intro">TreeFrogUI ist ein Menü für MIPS-Handhelds von Hichip: R36SX, R36HD, SF3000-Familie, GB350. Zwei Schritte: das Original-Karten-Backup deiner Konsole wiederherstellen, dann TreeFrogUI auf die Karte kopieren.</string>
+    <string name="r36_mips_not_r36s">Nicht für die RK3326-R36S und ihre Klone: Sie nutzen den Tab Installieren.</string>
+    <string name="r36_mips_pick">Wähle deine Konsole</string>
+    <string name="r36_mips_loading">Liste wird geladen…</string>
+    <string name="r36_mips_load_failed">Die Liste der Konsolen konnte nicht gelesen werden</string>
+    <string name="r36_mips_no_backup_short">Kein Backup veröffentlicht: Du wählst deine eigene Datei</string>
+    <string name="r36_mips_no_backup">Für dieses Modell ist keine Backup-Datei veröffentlicht. Wähle das exakte Original-Backup deines Modells und deiner Revision oder überspringe diesen Schritt, wenn deine Karte schon wiederhergestellt ist.</string>
+    <string name="r36_mips_pick_file">Backup-Datei auf dem Handy wählen</string>
+    <string name="r36_mips_step1">Original-Backup wiederherstellen</string>
+    <string name="r36_mips_step1_hint">Die ganze Karte wird gelöscht und durch das Originalsystem von %1$s ersetzt. Nimm das exakte Backup deines Modells und deiner Revision.</string>
+    <string name="r36_mips_write">Backup herunterladen und schreiben</string>
+    <string name="r36_mips_skip">Meine Karte ist schon wiederhergestellt: weiter zu Schritt 2</string>
+    <string name="r36_mips_step2">TreeFrogUI installieren</string>
+    <string name="r36_mips_step2_hint">Stecke die wiederhergestellte Karte in den Kartenleser. Die App lädt die neueste TreeFrogUI herunter und kopiert sie mit den Startdateien von %1$s auf die Karte.</string>
+    <string name="r36_mips_copy">TreeFrogUI herunterladen und kopieren</string>
+    <string name="r36_mips_phase_download">TreeFrogUI wird heruntergeladen</string>
+    <string name="r36_mips_phase_checksum">Download wird geprüft</string>
+    <string name="r36_mips_phase_copy">Dateien werden auf die Karte kopiert</string>
+    <string name="r36_mips_done_title">TreeFrogUI ist auf der Karte</string>
+    <string name="r36_mips_done_text">Wirf die Karte sicher aus, setze sie in die Konsole ein und schalte sie ein. Lege deine ROMs in die passenden Ordner von roms/. Manche Systeme brauchen BIOS-Dateien, die du selbst besorgen musst.</string>
+    <string name="r36_mips_license">TreeFrogUI steht unter CC BY-NC-SA 4.0 (nicht kommerziell). Die App lädt es aus seinen eigenen Releases; die Original-Backups stammen aus der Community (siehe Info).</string>
+    <string name="r36_mips_credits">Tab TreeFrogUI: TreeFrogUI und die Original-Backups</string>
+    <string name="r36_mips_again">Von vorn beginnen</string>
 </resources>
