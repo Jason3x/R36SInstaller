@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">Umieść każdy ROM w odpowiednim folderze w roms/ (na przykład roms/GBA/).\nNiektóre systemy wymagają plików BIOS, które nie są dołączone: dodajesz je sam.\nJeśli w menu brakuje całego systemu, porównaj nazwę jego folderu z instrukcją instalacji TreeFrogUI.</string>
     <!-- Console families -->
     <string name="r36_fam_title">Jaką masz konsolę?</string>
-    <string name="r36_fam_orig">R36S (oryginał)</string>
-    <string name="r36_fam_clone">Klon R36S (RK3326)</string>
+    <string name="r36_fam_rk">R36S i klony (RK3326)</string>
     <string name="r36_fam_mips">Układ MIPS, nie RK3326</string>
     <string name="r36_fam_all">Wszystkie systemy</string>
 </resources>

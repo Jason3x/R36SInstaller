@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">Tedd minden ROM-ot a roms/ megfelelő mappájába (például roms/GBA/).\nEgyes rendszerekhez BIOS-fájlok kellenek, amelyek nincsenek mellékelve: te adod hozzá őket.\nHa egy egész rendszer hiányzik a menüből, vesd össze a mappa nevét a TreeFrogUI telepítési útmutatójával.</string>
     <!-- Console families -->
     <string name="r36_fam_title">Melyik konzolod van?</string>
-    <string name="r36_fam_orig">R36S (eredeti)</string>
-    <string name="r36_fam_clone">R36S klón (RK3326)</string>
+    <string name="r36_fam_rk">R36S és klónok (RK3326)</string>
     <string name="r36_fam_mips">MIPS chip, nem RK3326</string>
     <string name="r36_fam_all">Minden rendszer</string>
 </resources>

@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">ROM တစ်ခုချင်းကို roms/ ရှိ သက်ဆိုင်ရာဖိုလ်ဒါတွင် ထားပါ (ဥပမာ roms/GBA/)။\nအချို့စနစ်များသည် BIOS ဖိုင်များ လိုအပ်ပြီး ၎င်းတို့ မပါပါ- ကိုယ်တိုင်ထည့်ရမည်။\nမီနူးတွင် စနစ်တစ်ခုလုံး ပျောက်နေလျှင် ၎င်း၏ဖိုလ်ဒါအမည်ကို TreeFrogUI ထည့်သွင်းလမ်းညွှန်နှင့် နှိုင်းယှဉ်ပါ။</string>
     <!-- Console families -->
     <string name="r36_fam_title">သင့်ထံ ဘယ်ကွန်ဆိုးလ်ရှိသလဲ။</string>
-    <string name="r36_fam_orig">R36S (မူရင်း)</string>
-    <string name="r36_fam_clone">R36S ကလုန်း (RK3326)</string>
+    <string name="r36_fam_rk">R36S နှင့် ကလုန်းများ (RK3326)</string>
     <string name="r36_fam_mips">MIPS ချစ်ပ်၊ RK3326 မဟုတ်</string>
     <string name="r36_fam_all">စနစ်အားလုံး</string>
 </resources>

@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">ใส่ ROM แต่ละไฟล์ลงในโฟลเดอร์ที่ตรงกันใน roms/ (เช่น roms/GBA/)\nบางระบบต้องใช้ไฟล์ BIOS ซึ่งไม่ได้แถมมา: คุณต้องเพิ่มเอง\nถ้าเมนูขาดไปทั้งระบบ ให้เทียบชื่อโฟลเดอร์ของมันกับคู่มือการติดตั้ง TreeFrogUI</string>
     <!-- Console families -->
     <string name="r36_fam_title">คุณมีเครื่องรุ่นไหน</string>
-    <string name="r36_fam_orig">R36S (ของแท้)</string>
-    <string name="r36_fam_clone">R36S โคลน (RK3326)</string>
+    <string name="r36_fam_rk">R36S และโคลน (RK3326)</string>
     <string name="r36_fam_mips">ชิป MIPS ไม่ใช่ RK3326</string>
     <string name="r36_fam_all">ทุกระบบ</string>
 </resources>

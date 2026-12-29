@@ -91,8 +91,7 @@ private fun StepHeader(n: Int, title: String) {
 private fun FamilyStep(vm: MainViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         StepHeader(1, stringResource(R.string.r36_fam_title))
-        Card(onClick = { vm.family = ConsoleFamily.ORIGINAL }) { Text(stringResource(R.string.r36_fam_orig), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
-        Card(onClick = { vm.family = ConsoleFamily.CLONE }) { Text(stringResource(R.string.r36_fam_clone), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
+        Card(onClick = { vm.family = ConsoleFamily.RK3326 }) { Text(stringResource(R.string.r36_fam_rk), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
         Card(onClick = { vm.family = ConsoleFamily.MIPS }) {
             Text("R36SX · SF3000 · GB350", color = Palette.Text, fontWeight = FontWeight.SemiBold)
             Muted(stringResource(R.string.r36_fam_mips))

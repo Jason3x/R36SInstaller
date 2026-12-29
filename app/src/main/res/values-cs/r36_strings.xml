@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">Dej každou ROM do odpovídající složky v roms/ (například roms/GBA/).\nNěkteré systémy potřebují soubory BIOS, které nejsou součástí: přidáš je sám.\nPokud v nabídce chybí celý systém, porovnej název jeho složky s instalační příručkou TreeFrogUI.</string>
     <!-- Console families -->
     <string name="r36_fam_title">Jakou konzoli máš?</string>
-    <string name="r36_fam_orig">R36S (originál)</string>
-    <string name="r36_fam_clone">Klon R36S (RK3326)</string>
+    <string name="r36_fam_rk">R36S a klony (RK3326)</string>
     <string name="r36_fam_mips">Čip MIPS, ne RK3326</string>
     <string name="r36_fam_all">Všechny systémy</string>
 </resources>

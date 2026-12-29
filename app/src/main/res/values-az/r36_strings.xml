@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">Hər ROM-u roms/ içindəki uyğun qovluğa qoy (məsələn, roms/GBA/).\nBəzi sistemlər BIOS faylları tələb edir, onlar daxil deyil: özün əlavə edirsən.\nMenyuda bütöv bir sistem yoxdursa, qovluq adını TreeFrogUI quraşdırma bələdçisi ilə müqayisə et.</string>
     <!-- Console families -->
     <string name="r36_fam_title">Hansı konsolun var?</string>
-    <string name="r36_fam_orig">R36S (orijinal)</string>
-    <string name="r36_fam_clone">R36S klonu (RK3326)</string>
+    <string name="r36_fam_rk">R36S və klonları (RK3326)</string>
     <string name="r36_fam_mips">MIPS çipi, RK3326 deyil</string>
     <string name="r36_fam_all">Bütün sistemlər</string>
 </resources>

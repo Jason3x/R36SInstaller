@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">ഓരോ ROM-ഉം roms/-ലെ അനുയോജ്യമായ ഫോൾഡറിൽ ഇടുക (ഉദാ. roms/GBA/).\nചില സിസ്റ്റങ്ങൾക്ക് BIOS ഫയലുകൾ വേണം, അവ ഉൾപ്പെടുത്തിയിട്ടില്ല: നിങ്ങൾ തന്നെ ചേർക്കണം.\nമെനുവിൽ ഒരു സിസ്റ്റം മുഴുവൻ ഇല്ലെങ്കിൽ അതിന്റെ ഫോൾഡർ പേര് TreeFrogUI ഇൻസ്റ്റാൾ ഗൈഡുമായി താരതമ്യം ചെയ്യുക.</string>
     <!-- Console families -->
     <string name="r36_fam_title">നിങ്ങളുടെ കൈവശം ഏത് കൺസോളാണ്?</string>
-    <string name="r36_fam_orig">R36S (യഥാർത്ഥം)</string>
-    <string name="r36_fam_clone">R36S ക്ലോൺ (RK3326)</string>
+    <string name="r36_fam_rk">R36S, ക്ലോണുകൾ (RK3326)</string>
     <string name="r36_fam_mips">MIPS ചിപ്പ്, RK3326 അല്ല</string>
     <string name="r36_fam_all">എല്ലാ സിസ്റ്റങ്ങളും</string>
 </resources>

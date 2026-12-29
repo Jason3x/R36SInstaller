@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">把每個 ROM 放入 roms/ 中對應的資料夾（例如 roms/GBA/）。\n有些系統需要 BIOS 檔案，但並未附帶：需要你自己加入。\n如果選單中缺少整個系統，請把它的資料夾名稱與 TreeFrogUI 安裝指南對照檢查。</string>
     <!-- Console families -->
     <string name="r36_fam_title">你用的是哪款掌機？</string>
-    <string name="r36_fam_orig">R36S（原版）</string>
-    <string name="r36_fam_clone">R36S 仿製機（RK3326）</string>
+    <string name="r36_fam_rk">R36S 及仿製機（RK3326）</string>
     <string name="r36_fam_mips">MIPS 晶片，非 RK3326</string>
     <string name="r36_fam_all">所有系統</string>
 </resources>

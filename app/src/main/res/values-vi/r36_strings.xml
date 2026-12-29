@@ -275,8 +275,7 @@
     <string name="r36_help_tf_games_b">Đặt mỗi ROM vào thư mục tương ứng trong roms/ (ví dụ roms/GBA/).\nMột số hệ thống cần tệp BIOS, không kèm sẵn: bạn tự thêm vào.\nNếu menu thiếu cả một hệ thống, hãy so sánh tên thư mục của nó với hướng dẫn cài đặt TreeFrogUI.</string>
     <!-- Console families -->
     <string name="r36_fam_title">Bạn có máy nào?</string>
-    <string name="r36_fam_orig">R36S (chính hãng)</string>
-    <string name="r36_fam_clone">Bản nhái R36S (RK3326)</string>
+    <string name="r36_fam_rk">R36S và bản nhái (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, không phải RK3326</string>
     <string name="r36_fam_all">Tất cả hệ thống</string>
 </resources>
