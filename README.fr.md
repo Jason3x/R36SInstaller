@@ -31,7 +31,7 @@ Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Wi
 - 🧰 **Réparer la carte** — supprime les fichiers laissés abîmés par une écriture interrompue (`cluster N is free`)
 - 🔌 **Résiste au débranchement** — débrancher puis rebrancher le lecteur est rattrapé
 - 🧹 **Cache autonettoyant** — les fichiers téléchargés sont supprimés ensuite, les restes de plus de 12 h au lancement
-- 🐸 **Onglet MIPS (TreeFrogUI)** — pour les consoles MIPS Hichip (R36SX, R36HD, famille SF3000, GB350), pas la R36S RK3326 : restaure la sauvegarde d'usine de la console, puis télécharge la dernière version de [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et la copie sur la carte (Android seulement)
+- 🐸 **Onglet TreeFrogUI** — pour les consoles MIPS Hichip (R36SX, R36HD, famille SF3000, GB350), pas la R36S RK3326 : restaure la sauvegarde d'usine de la console, puis télécharge la dernière version de [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et la copie sur la carte (Android seulement)
 - 🌍 **41 langues** — suit la langue du téléphone, la même liste qu'EtchDroid
 
 ---
@@ -186,7 +186,7 @@ Tout ce dont l'app est faite est listé dans [THIRD-PARTY.md](THIRD-PARTY.md).
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) pour PaperPlane
 - [laurorual](https://github.com/laurorual/MustardOS-R36S-port) pour le port non officiel de muOS pour R36S, et l'équipe [MustardOS](https://muos.dev) pour muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) pour X7 Game, bâti sur [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) et le [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip) de SiarheiVolkau
-- [tzubertowski](https://github.com/tzubertowski) pour [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et les [sauvegardes d'usine R36HD et SF3000HD](https://github.com/tzubertowski/H.OS_stock_backup), et [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) pour celles des SF3000, SF3100, SF3500 et GB350 (onglet MIPS ; TreeFrogUI est sous CC BY-NC-SA 4.0, non commercial)
+- [tzubertowski](https://github.com/tzubertowski) pour [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et les [sauvegardes d'usine R36HD et SF3000HD](https://github.com/tzubertowski/H.OS_stock_backup), et [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) pour celles des SF3000, SF3100, SF3500 et GB350 (onglet TreeFrogUI ; TreeFrogUI est sous CC BY-NC-SA 4.0, non commercial)
 - L'équipe [ROCKNIX](https://github.com/ROCKNIX/distribution) et l'équipe [andr36oid](https://github.com/andr36oid) (AndR36oid et andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) et [waldheinz](https://github.com/waldheinz) (fat32-lib)
 - La communauté des consoles rétro pour les tests et les rapports de bugs qui ont façonné chaque correction
