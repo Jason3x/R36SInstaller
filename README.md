@@ -186,7 +186,7 @@ Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) for PaperPlane
 - [laurorual](https://github.com/laurorual/MustardOS-R36S-port) for the unofficial muOS port for the R36S, and the [MustardOS](https://muos.dev) team for muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) for X7 Game, built on [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) and SiarheiVolkau's [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip)
-- [tzubertowski](https://github.com/tzubertowski) for [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and the [R36HD and SF3000HD stock backups](https://github.com/tzubertowski/H.OS_stock_backup), and [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) for the SF3000, SF3100, SF3500 and GB350 stock backups (TreeFrogUI tab; TreeFrogUI is CC BY-NC-SA 4.0, non-commercial)
+- [tzubertowski](https://github.com/tzubertowski) for [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and the [R36HD and SF3000HD stock backups](https://github.com/tzubertowski/H.OS_stock_backup), [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) for the SF3000, SF3100, SF3500 and GB350 stock backups, and [SjslTech](https://m.youtube.com/@SjslTech) for the R36SX stock backups (TreeFrogUI tab; TreeFrogUI is CC BY-NC-SA 4.0, non-commercial)
 - The [ROCKNIX](https://github.com/ROCKNIX/distribution) team and the [andr36oid](https://github.com/andr36oid) team (AndR36oid and andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) and [waldheinz](https://github.com/waldheinz) (fat32-lib)
 - The retro handheld community for the testing and the bug reports that shaped each fix

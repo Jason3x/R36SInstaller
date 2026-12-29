@@ -100,4 +100,5 @@ Tests only: JUnit, org.json (JSON License). They are not in the APK.
   and copies it to the user's card. Its page: <https://github.com/tzubertowski/TreeFrogUI>.
 - **Stock card backups** are made by others and listed in <https://github.com/Jason3x/R36S-MIPS-Assets>:
   R36HD and SF3000HD without HDMI by tzubertowski (<https://github.com/tzubertowski/H.OS_stock_backup>);
-  SF3000, SF3000 HD, SF3100, SF3500 and GB350 by Q-ta-s (<https://github.com/Q-ta-s/q-ta-s.github.io/releases>).
+  SF3000, SF3000 HD, SF3100, SF3500 and GB350 by Q-ta-s (<https://github.com/Q-ta-s/q-ta-s.github.io/releases>);
+  R36SX by SjslTech (<https://m.youtube.com/@SjslTech>).

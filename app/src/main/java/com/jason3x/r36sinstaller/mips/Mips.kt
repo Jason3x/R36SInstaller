@@ -42,6 +42,7 @@ object Mips {
         "TreeFrogUI (tzubertowski)" to TREEFROG_PAGE,
         "Stock backups R36HD, SF3000HD without HDMI (tzubertowski)" to "https://github.com/tzubertowski/H.OS_stock_backup",
         "Stock backups SF3000, SF3100, SF3500, GB350 (Q-ta-s)" to "https://github.com/Q-ta-s/q-ta-s.github.io/releases",
+        "Stock backups R36SX (SjslTech)" to "https://m.youtube.com/@SjslTech",
         "R36S-MIPS-Assets" to ASSETS_PAGE,
     )
 
