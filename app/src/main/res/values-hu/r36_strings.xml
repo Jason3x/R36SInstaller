@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Telepítés</string>
+    <string name="r36_tab_install">Konzolok</string>
     <string name="r36_tab_dtb">DTB és kijelző</string>
     <string name="r36_tab_about">Névjegy</string>
     <string name="r36_os_arkos4clone">ArkOS az eredeti R36S-hez, klónokhoz és számos RK3326-os kézikonzolhoz (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">Az alkalmazás szerint a kártya másik konzolra készült</string>
     <string name="r36_help_zy_console_b">A ZyperOS-kártya viseli a konzolja nevét (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). Az R36S-től eltérő konzolok más panelekkel és más indítófájlokkal rendelkeznek.\nR36S-hez inkább az R36S-képet írd.</string>
     <string name="r36_help_zy_pre_t">Hibák vagy instabilitás</string>
-    <string name="r36_help_zy_pre_b">A \"Telepítés\" alatt kapcsold ki az előzetes verziók kapcsolóját, hogy a legutóbbi végleges verziót kapd: az előzetes verziók instabilak lehetnek.</string>
+    <string name="r36_help_zy_pre_b">A \"Konzolok\" alatt kapcsold ki az előzetes verziók kapcsolóját, hogy a legutóbbi végleges verziót kapd: az előzetes verziók instabilak lehetnek.</string>
     <string name="r36_help_zn_boot_t">A konzol nem indul</string>
     <string name="r36_help_zn_boot_b">A Zenith az R36 Ultra device tree-jével indul. Csak a Zenithhez készült device tree-k működnek: más rendszerekéi nem indulnak.\nA \"DTB és kijelző\" alatt válaszd ki a konzolod márkáját, majd a modelljét.</string>
     <string name="r36_help_zn_black_t">Fekete képernyő a modell kiválasztása után</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">Az alkalmazás nem talál Zenith device tree-t</string>
     <string name="r36_help_zn_none_b">A Zenith listájából egyetlen .dtb fájl sincs a kártyán: ellenőrizd, hogy valóban Zenith-kártya-e, különben írd újra a képet.</string>
     <string name="r36_help_zn_beta_t">Hibák vagy instabilitás</string>
-    <string name="r36_help_zn_beta_b">A Zenith béta. A \"Telepítés\" alatt kapcsold ki a béta verziók kapcsolóját, hogy a legutóbbi stabil verziót kapd, ha van ilyen.</string>
+    <string name="r36_help_zn_beta_b">A Zenith béta. A \"Konzolok\" alatt kapcsold ki a béta verziók kapcsolóját, hogy a legutóbbi stabil verziót kapd, ha van ilyen.</string>
     <string name="r36_help_pp_image_t">A konzol nem indul, vagy a képernyő fekete marad</string>
     <string name="r36_help_pp_image_b">A PaperPlane-nek konzolonként egy képe van: egy másik modell képe nem indul el. Azt írd, amelyik a te konzolodhoz készült.\nÍrás után nincs mit beállítani az alkalmazásban: a PaperPlane magától felismeri a kijelzőt.</string>
     <string name="r36_help_pp_vol_t">A kép hiányzik vagy hibás</string>
     <string name="r36_help_pp_vol_b">Tartsd lenyomva a Hangerő le gombot a konzol bekapcsolásakor.</string>
     <string name="r36_help_pp_beta_t">Hibák vagy instabilitás</string>
-    <string name="r36_help_pp_beta_b">A PaperPlane béta. A \"Telepítés\" alatt kapcsold ki a béta verziók kapcsolóját, hogy a legutóbbi stabil verziót kapd, ha van ilyen.</string>
+    <string name="r36_help_pp_beta_b">A PaperPlane béta. A \"Konzolok\" alatt kapcsold ki a béta verziók kapcsolóját, hogy a legutóbbi stabil verziót kapd, ha van ilyen.</string>
     <string name="r36_help_x7_chip_t">Nem indul el az R36S-emen</string>
     <string name="r36_help_x7_chip_b">Az X7 Game az R36SX-klónokra készült (SF3000 / GB350 lapka), nem az RK3326 lapkás R36S-ekre. Egy hagyományos R36S-en nem fog elindulni.</string>
     <string name="r36_help_x7_image_t">Választás a két kép között</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS konzolok)</string>
     <string name="r36_mips_intro">A TreeFrogUI a Hichip MIPS kézi konzoljaihoz való menü: R36SX, R36HD, SF3000-család, GB350. Két lépés: állítsd vissza a konzolod eredeti kártyamentését, majd másold a TreeFrogUI-t a kártyára.</string>
-    <string name="r36_mips_not_r36s">Nem az RK3326-os R36S-hez és klónjaihoz való: azok a Telepítés fület használják.</string>
+    <string name="r36_mips_not_r36s">Nem az RK3326-os R36S-hez és klónjaihoz való: azok a Konzolok fület használják.</string>
     <string name="r36_mips_pick">Válaszd ki a konzolodat</string>
     <string name="r36_mips_loading">Lista betöltése…</string>
     <string name="r36_mips_load_failed">A konzollista nem olvasható</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Újrakezdés</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Támogatott a konzolom?</string>
-    <string name="r36_help_tf_scope_b">A TreeFrogUI a Hichip MIPS kézi konzoljaihoz való: R36SX, R36HD, SF3000-család, GB350.\nAz RK3326-os R36S és klónjai nem MIPS-esek: használd a Telepítés fül többi rendszerét.\nHa a modelled nincs a TreeFrogUI fül listájában, ez a fül nem támogatja.</string>
+    <string name="r36_help_tf_scope_b">A TreeFrogUI a Hichip MIPS kézi konzoljaihoz való: R36SX, R36HD, SF3000-család, GB350.\nAz RK3326-os R36S és klónjai nem MIPS-esek: használd a Konzolok fül többi rendszerét.\nHa a modelled nincs a TreeFrogUI fül listájában, ez a fül nem támogatja.</string>
     <string name="r36_help_tf_list_t">A konzollista nem töltődik be</string>
     <string name="r36_help_tf_list_b">Ellenőrizd, hogy a telefon online van-e, majd koppints a(z) Frissítés gombra a TreeFrogUI fülön.\nA listát a GitHubon lévő R36S-MIPS-Assets tárolóból olvassa: ha a GitHub nem elérhető vagy le van tiltva a hálózatodon, próbáld később vagy más kapcsolaton.\nHa hibaüzenet jelenik meg, másold be a jelentésedbe.</string>
     <string name="r36_help_tf_boot_t">A konzol a mentés után nem indul</string>

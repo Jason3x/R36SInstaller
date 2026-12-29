@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="r36_app_name" translatable="false">R36S Installer</string>
-    <string name="r36_tab_install">Install</string>
+    <string name="r36_tab_install">Consoles</string>
     <string name="r36_tab_dtb">DTB &amp; panel</string>
     <string name="r36_tab_about">About</string>
 
@@ -248,7 +248,7 @@
     <string name="r36_help_zy_console_t">The app says the card was made for another console</string>
     <string name="r36_help_zy_console_b">A ZyperOS card carries the name of its console (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). Consoles other than the R36S have other panels and other start-up files.\nFor an R36S, write the R36S image instead.</string>
     <string name="r36_help_zy_pre_t">Bugs or instability</string>
-    <string name="r36_help_zy_pre_b">In Install, turn the pre-releases switch off to take the latest final version: pre-releases may be unstable.</string>
+    <string name="r36_help_zy_pre_b">In Consoles, turn the pre-releases switch off to take the latest final version: pre-releases may be unstable.</string>
     <string name="r36_help_zn_boot_t">The console doesn\'t start</string>
     <string name="r36_help_zn_boot_b">Zenith starts with the R36 Ultra device tree. Only device trees made for Zenith work: those of other systems don\'t boot.\nIn \"DTB &amp; panel\", pick your console\'s brand, then its model.</string>
     <string name="r36_help_zn_black_t">Black screen after choosing the model</string>
@@ -256,13 +256,13 @@
     <string name="r36_help_zn_none_t">The app finds no Zenith device tree</string>
     <string name="r36_help_zn_none_b">No .dtb file from Zenith\'s list is on the card: check that it really is a Zenith card, otherwise write the image again.</string>
     <string name="r36_help_zn_beta_t">Bugs or instability</string>
-    <string name="r36_help_zn_beta_b">Zenith is in beta. In Install, turn the beta versions switch off to take the latest stable version, if there is one.</string>
+    <string name="r36_help_zn_beta_b">Zenith is in beta. In Consoles, turn the beta versions switch off to take the latest stable version, if there is one.</string>
     <string name="r36_help_pp_image_t">The console doesn\'t start or the screen stays black</string>
     <string name="r36_help_pp_image_b">PaperPlane has one image per console: the image of another model won\'t boot. Write the one for your console.\nThere is nothing to set in the app after writing: PaperPlane detects the screen by itself.</string>
     <string name="r36_help_pp_vol_t">The image is missing or wrong</string>
     <string name="r36_help_pp_vol_b">Hold Volume down while turning the console on.</string>
     <string name="r36_help_pp_beta_t">Bugs or instability</string>
-    <string name="r36_help_pp_beta_b">PaperPlane is in beta. In Install, turn the beta versions switch off to take the latest stable version, if there is one.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane is in beta. In Consoles, turn the beta versions switch off to take the latest stable version, if there is one.</string>
     <string name="r36_help_x7_chip_t">It doesn\'t start on my R36S</string>
     <string name="r36_help_x7_chip_b">X7 Game is made for the R36SX clones (SF3000 / GB350 chip), not for RK3326 R36S. On a regular R36S it won\'t start.</string>
     <string name="r36_help_x7_image_t">Choosing between the two images</string>
@@ -291,7 +291,7 @@
     <string name="r36_tab_mips">TreeFrog</string>
     <string name="r36_mips_title">TreeFrogUI (MIPS consoles)</string>
     <string name="r36_mips_intro">TreeFrogUI is a menu for Hichip MIPS handhelds: R36SX, R36HD, SF3000 family, GB350. Two steps: restore your console\'s stock card backup, then copy TreeFrogUI onto the card.</string>
-    <string name="r36_mips_not_r36s">Not for the RK3326 R36S and its clones: they use the Install tab.</string>
+    <string name="r36_mips_not_r36s">Not for the RK3326 R36S and its clones: they use the Consoles tab.</string>
     <string name="r36_mips_pick">Pick your console</string>
     <string name="r36_mips_loading">Loading the list…</string>
     <string name="r36_mips_load_failed">Could not read the list of consoles</string>
@@ -315,7 +315,7 @@
     <string name="r36_mips_again">Start over</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Is my console supported?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI is for Hichip MIPS handhelds: R36SX, R36HD, SF3000 family, GB350.\nThe RK3326 R36S and its clones are not MIPS: use the other systems of the Install tab.\nIf your model is not in the list of the TreeFrogUI tab, this tab does not support it.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI is for Hichip MIPS handhelds: R36SX, R36HD, SF3000 family, GB350.\nThe RK3326 R36S and its clones are not MIPS: use the other systems of the Consoles tab.\nIf your model is not in the list of the TreeFrogUI tab, this tab does not support it.</string>
     <string name="r36_help_tf_list_t">The list of consoles does not load</string>
     <string name="r36_help_tf_list_b">Check that the phone is online, then tap Refresh in the TreeFrogUI tab.\nThe list is read from the R36S-MIPS-Assets repository on GitHub: if GitHub is down or blocked on your network, try again later or on another connection.\nIf an error message is shown, copy it into your report.</string>
     <string name="r36_help_tf_boot_t">The console does not start after the backup</string>

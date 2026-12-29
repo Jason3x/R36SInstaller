@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">تثبيت</string>
+    <string name="r36_tab_install">الأجهزة</string>
     <string name="r36_tab_dtb">DTB والشاشة</string>
     <string name="r36_tab_about">حول</string>
     <string name="r36_os_arkos4clone">ArkOS لجهاز R36S الأصلي والنسخ المقلدة والعديد من أجهزة RK3326 المحمولة (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">التطبيق يقول إن البطاقة صُنعت لجهاز آخر</string>
     <string name="r36_help_zy_console_b">تحمل بطاقة ZyperOS اسم جهازها (R36SBOOT وPX2BOOT وBRICKBOOT وSMARTBOOT). للأجهزة غير R36S لوحات وملفات إقلاع مختلفة.\nمن أجل R36S اكتب صورة R36S بدلًا منها.</string>
     <string name="r36_help_zy_pre_t">أخطاء أو عدم استقرار</string>
-    <string name="r36_help_zy_pre_b">في \"تثبيت\" عطّل مفتاح الإصدارات التجريبية للحصول على آخر إصدار نهائي: قد تكون الإصدارات التجريبية غير مستقرة.</string>
+    <string name="r36_help_zy_pre_b">في \"الأجهزة\" عطّل مفتاح الإصدارات التجريبية للحصول على آخر إصدار نهائي: قد تكون الإصدارات التجريبية غير مستقرة.</string>
     <string name="r36_help_zn_boot_t">الجهاز لا يقلع</string>
     <string name="r36_help_zn_boot_b">يقلع Zenith بشجرة أجهزة R36 Ultra. لا تعمل إلا أشجار الأجهزة المصنوعة لـ Zenith: أما أشجار الأنظمة الأخرى فلا تقلع.\nفي \"DTB والشاشة\" اختر علامة جهازك ثم الطراز.</string>
     <string name="r36_help_zn_black_t">شاشة سوداء بعد اختيار الطراز</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">التطبيق لا يجد أي شجرة أجهزة لـ Zenith</string>
     <string name="r36_help_zn_none_b">لا يوجد على البطاقة أي ملف ‎.dtb‎ من قائمة Zenith: تأكد أنها بطاقة Zenith فعلًا، وإلا فأعد كتابة الصورة.</string>
     <string name="r36_help_zn_beta_t">أخطاء أو عدم استقرار</string>
-    <string name="r36_help_zn_beta_b">Zenith في مرحلة بيتا. في \"تثبيت\" عطّل مفتاح إصدارات بيتا للحصول على آخر إصدار مستقر إن وُجد.</string>
+    <string name="r36_help_zn_beta_b">Zenith في مرحلة بيتا. في \"الأجهزة\" عطّل مفتاح إصدارات بيتا للحصول على آخر إصدار مستقر إن وُجد.</string>
     <string name="r36_help_pp_image_t">الجهاز لا يقلع أو تبقى الشاشة سوداء</string>
     <string name="r36_help_pp_image_b">لدى PaperPlane صورة لكل جهاز: صورة طراز آخر لا تقلع. اكتب الصورة المناسبة لجهازك.\nبعد الكتابة لا شيء لضبطه في التطبيق: يكتشف PaperPlane الشاشة بنفسه.</string>
     <string name="r36_help_pp_vol_t">الصورة مفقودة أو خاطئة</string>
     <string name="r36_help_pp_vol_b">اضغط مع الاستمرار على \"خفض الصوت\" عند تشغيل الجهاز.</string>
     <string name="r36_help_pp_beta_t">أخطاء أو عدم استقرار</string>
-    <string name="r36_help_pp_beta_b">PaperPlane في مرحلة بيتا. في \"تثبيت\" عطّل مفتاح إصدارات بيتا للحصول على آخر إصدار مستقر إن وُجد.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane في مرحلة بيتا. في \"الأجهزة\" عطّل مفتاح إصدارات بيتا للحصول على آخر إصدار مستقر إن وُجد.</string>
     <string name="r36_help_x7_chip_t">لا يقلع على R36S الخاص بي</string>
     <string name="r36_help_x7_chip_b">صُنع X7 Game لأجهزة R36SX المستنسخة (شريحة SF3000 / GB350)، وليس لـ R36S بشريحة RK3326. على R36S العادي لن يقلع.</string>
     <string name="r36_help_x7_image_t">الاختيار بين الصورتين</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (أجهزة MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI قائمة لأجهزة MIPS المحمولة من Hichip: R36SX وR36HD وعائلة SF3000 وGB350. خطوتان: استعادة النسخة الاحتياطية الأصلية لبطاقة جهازك، ثم نسخ TreeFrogUI إلى البطاقة.</string>
-    <string name="r36_mips_not_r36s">ليس لجهاز R36S بمعالج RK3326 ولا لنسخه المقلّدة: فهي تستخدم تبويب تثبيت.</string>
+    <string name="r36_mips_not_r36s">ليس لجهاز R36S بمعالج RK3326 ولا لنسخه المقلّدة: فهي تستخدم تبويب الأجهزة.</string>
     <string name="r36_mips_pick">اختر جهازك</string>
     <string name="r36_mips_loading">جارٍ تحميل القائمة…</string>
     <string name="r36_mips_load_failed">تعذّرت قراءة قائمة الأجهزة</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">البدء من جديد</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">هل جهازي مدعوم؟</string>
-    <string name="r36_help_tf_scope_b">يستخدم TreeFrogUI مع أجهزة Hichip المحمولة بمعالج MIPS: R36SX وR36HD وعائلة SF3000 وGB350.\nجهاز R36S بمعالج RK3326 ونسخه المقلدة ليست MIPS: استخدم الأنظمة الأخرى في تبويب تثبيت.\nإذا لم يكن طرازك في قائمة تبويب TreeFrogUI فهذا التبويب لا يدعمه.</string>
+    <string name="r36_help_tf_scope_b">يستخدم TreeFrogUI مع أجهزة Hichip المحمولة بمعالج MIPS: R36SX وR36HD وعائلة SF3000 وGB350.\nجهاز R36S بمعالج RK3326 ونسخه المقلدة ليست MIPS: استخدم الأنظمة الأخرى في تبويب الأجهزة.\nإذا لم يكن طرازك في قائمة تبويب TreeFrogUI فهذا التبويب لا يدعمه.</string>
     <string name="r36_help_tf_list_t">قائمة الأجهزة لا تُحمَّل</string>
     <string name="r36_help_tf_list_b">تأكد من أن الهاتف متصل بالإنترنت ثم اضغط تحديث في تبويب TreeFrogUI.\nتُقرأ القائمة من مستودع R36S-MIPS-Assets على GitHub: إذا كان GitHub معطلًا أو محجوبًا في شبكتك فأعد المحاولة لاحقًا أو عبر اتصال آخر.\nإذا ظهرت رسالة خطأ فانسخها إلى بلاغك.</string>
     <string name="r36_help_tf_boot_t">الجهاز لا يعمل بعد النسخة الاحتياطية</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">يقول النسخ إن ملفًا كبير جدًا</string>
     <string name="r36_help_tf_big_b">ينسخ الهاتف كل ملف عبر ذاكرته ويرفض الملفات التي تزيد على 96 ميغابايت. عندها لا تُنسخ ملفات الإقلاع الخاصة بطرازك.\nثبّت TreeFrogUI من حاسوب بدلًا من ذلك واتبع دليل التثبيت الخاص به (الروابط في حول).\nدوّن اسم الملف.</string>
     <string name="r36_help_tf_games_t">الألعاب لا تظهر أو لا تعمل</string>
-    <string name="r36_help_tf_games_b">ضع كل ROM في المجلد المناسب داخل roms/ (مثلًا roms/GBA/).\nبعض الأنظمة تحتاج ملفات BIOS وهي غير مرفقة: عليك إضافتها بنفسك.\nإذا كان نظام كامل مفقودًا من القائمة فقارن اسم مجلده بدليل تثبيت TreeFrogUI.</string>
+    <string name="r36_help_tf_games_b">ضع كل ROM في المجلد المناسب داخل roms/ (مثلًا roms/GBA/).\nبعض الأنظمة تحتاج ملفات BIOS وهي غير مرفقة: عليك إضافتها بنفسك.\nإذا كان نظام كامل مفقودًا من القائمة فقارن اسم مجلده بدليل الأجهزة TreeFrogUI.</string>
     <!-- Console families -->
     <string name="r36_fam_title">أي جهاز لديك؟</string>
     <string name="r36_fam_rk">R36S ونسخه المقلدة (RK3326)</string>

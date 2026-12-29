@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Installeer</string>
+    <string name="r36_tab_install">Konsoles</string>
     <string name="r36_tab_dtb">DTB en skerm</string>
     <string name="r36_tab_about">Oor</string>
     <string name="r36_os_arkos4clone">ArkOS vir die oorspronklike R36S, klone en baie RK3326-handstelle (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">Die toepassing sê die kaart is vir \'n ander konsole gemaak</string>
     <string name="r36_help_zy_console_b">\'n ZyperOS-kaart dra die naam van sy konsole (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). Konsoles anders as die R36S het ander panele en ander opstartlêers.\nVir die R36S, skryf eerder die R36S-beeld.</string>
     <string name="r36_help_zy_pre_t">Foute of onstabiliteit</string>
-    <string name="r36_help_zy_pre_b">Skakel onder \"Installeer\" die voorvrystellingskakelaar af om die jongste finale weergawe te kry: voorvrystellings kan onstabiel wees.</string>
+    <string name="r36_help_zy_pre_b">Skakel onder \"Konsoles\" die voorvrystellingskakelaar af om die jongste finale weergawe te kry: voorvrystellings kan onstabiel wees.</string>
     <string name="r36_help_zn_boot_t">Die konsole begin nie</string>
     <string name="r36_help_zn_boot_b">Zenith begin met die toestelboom van die R36 Ultra. Slegs toestelbome wat vir Zenith gemaak is, werk: dié van ander stelsels begin nie.\nKies onder \"DTB en skerm\" die handelsmerk van jou konsole, dan die model.</string>
     <string name="r36_help_zn_black_t">Swart skerm nadat die model gekies is</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">Die toepassing vind geen Zenith-toestelbome nie</string>
     <string name="r36_help_zn_none_b">Geen van die .dtb-lêers in die Zenith-lys is op die kaart nie: maak seker dit is werklik \'n Zenith-kaart, anders skryf die beeld weer.</string>
     <string name="r36_help_zn_beta_t">Foute of onstabiliteit</string>
-    <string name="r36_help_zn_beta_b">Zenith is in beta. Skakel onder \"Installeer\" die betaweergawe-skakelaar af om die jongste stabiele weergawe te kry, as daar een is.</string>
+    <string name="r36_help_zn_beta_b">Zenith is in beta. Skakel onder \"Konsoles\" die betaweergawe-skakelaar af om die jongste stabiele weergawe te kry, as daar een is.</string>
     <string name="r36_help_pp_image_t">Die konsole begin nie of die skerm bly swart</string>
     <string name="r36_help_pp_image_b">PaperPlane het een beeld per konsole: die beeld van \'n ander model begin nie. Skryf die een wat by jou konsole pas.\nNa die skryf is daar niks om in die toepassing op te stel nie: PaperPlane bespeur die skerm self.</string>
     <string name="r36_help_pp_vol_t">Die beeld ontbreek of is verkeerd</string>
     <string name="r36_help_pp_vol_b">Hou \"Volume af\" ingedruk wanneer jy die konsole aanskakel.</string>
     <string name="r36_help_pp_beta_t">Foute of onstabiliteit</string>
-    <string name="r36_help_pp_beta_b">PaperPlane is in beta. Skakel onder \"Installeer\" die betaweergawe-skakelaar af om die jongste stabiele weergawe te kry, as daar een is.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane is in beta. Skakel onder \"Konsoles\" die betaweergawe-skakelaar af om die jongste stabiele weergawe te kry, as daar een is.</string>
     <string name="r36_help_x7_chip_t">Begin nie op my R36S nie</string>
     <string name="r36_help_x7_chip_b">X7 Game is gemaak vir R36SX-klone (SF3000 / GB350-skyfie), nie vir die R36S met die RK3326-skyfie nie. Op \'n gewone R36S begin dit nie.</string>
     <string name="r36_help_x7_image_t">Kies tussen die twee beelde</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS-konsoles)</string>
     <string name="r36_mips_intro">TreeFrogUI is \'n kieslys vir Hichip se MIPS-handtoestelle: R36SX, R36HD, die SF3000-familie, GB350. Twee stappe: herstel jou konsole se oorspronklike kaartrugsteun en kopieer dan TreeFrogUI na die kaart.</string>
-    <string name="r36_mips_not_r36s">Nie vir die RK3326 R36S en sy klone nie: hulle gebruik die Installeer-oortjie.</string>
+    <string name="r36_mips_not_r36s">Nie vir die RK3326 R36S en sy klone nie: hulle gebruik die Konsoles-oortjie.</string>
     <string name="r36_mips_pick">Kies jou konsole</string>
     <string name="r36_mips_loading">Laai tans die lys…</string>
     <string name="r36_mips_load_failed">Kon nie die lys konsoles lees nie</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Begin van voor af</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Word my konsole ondersteun?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI is vir Hichip MIPS-handhouers: R36SX, R36HD, SF3000-familie, GB350.\nDie RK3326 R36S en sy klone is nie MIPS nie: gebruik die ander stelsels op die Installeer-oortjie.\nAs jou model nie in die lys van die TreeFrogUI-oortjie is nie, ondersteun hierdie oortjie dit nie.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI is vir Hichip MIPS-handhouers: R36SX, R36HD, SF3000-familie, GB350.\nDie RK3326 R36S en sy klone is nie MIPS nie: gebruik die ander stelsels op die Konsoles-oortjie.\nAs jou model nie in die lys van die TreeFrogUI-oortjie is nie, ondersteun hierdie oortjie dit nie.</string>
     <string name="r36_help_tf_list_t">Die lys konsoles laai nie</string>
     <string name="r36_help_tf_list_b">Kontroleer dat die foon aanlyn is en tik Verfris in die TreeFrogUI-oortjie.\nDie lys word gelees uit die R36S-MIPS-Assets-bewaarplek op GitHub: as GitHub af is of op jou netwerk geblokkeer is, probeer later of op \'n ander verbinding.\nAs \'n foutboodskap verskyn, kopieer dit in jou verslag.</string>
     <string name="r36_help_tf_boot_t">Die konsole begin nie na die rugsteun nie</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">نصب</string>
+    <string name="r36_tab_install">کنسول‌ها</string>
     <string name="r36_tab_dtb">DTB و صفحه‌نمایش</string>
     <string name="r36_tab_about">درباره</string>
     <string name="r36_os_arkos4clone">ArkOS برای R36S اصلی، کلون‌ها و بسیاری از کنسول‌های دستی RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">برنامه می‌گوید کارت برای کنسول دیگری ساخته شده</string>
     <string name="r36_help_zy_console_b">کارت ZyperOS نام کنسول خود را دارد (R36SBOOT، PX2BOOT، BRICKBOOT، SMARTBOOT). کنسول‌های غیر از R36S پنل‌ها و فایل‌های راه‌اندازی دیگری دارند.\nبرای R36S به‌جای آن تصویر R36S را بنویسید.</string>
     <string name="r36_help_zy_pre_t">خطاها یا ناپایداری</string>
-    <string name="r36_help_zy_pre_b">در «نصب» کلید نسخه‌های پیش‌انتشار را خاموش کنید تا آخرین نسخهٔ نهایی را بگیرید: نسخه‌های پیش‌انتشار ممکن است ناپایدار باشند.</string>
+    <string name="r36_help_zy_pre_b">در «کنسول‌ها» کلید نسخه‌های پیش‌انتشار را خاموش کنید تا آخرین نسخهٔ نهایی را بگیرید: نسخه‌های پیش‌انتشار ممکن است ناپایدار باشند.</string>
     <string name="r36_help_zn_boot_t">کنسول راه‌اندازی نمی‌شود</string>
     <string name="r36_help_zn_boot_b">Zenith با درخت دستگاه R36 Ultra راه‌اندازی می‌شود. فقط درخت‌های دستگاهی که برای Zenith ساخته شده کار می‌کنند: درخت‌های سیستم‌های دیگر راه‌اندازی نمی‌شوند.\nدر «DTB و صفحه‌نمایش» برند کنسول خود و سپس مدل را انتخاب کنید.</string>
     <string name="r36_help_zn_black_t">صفحهٔ سیاه پس از انتخاب مدل</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">برنامه هیچ درخت دستگاه Zenith پیدا نمی‌کند</string>
     <string name="r36_help_zn_none_b">هیچ‌یک از فایل‌های ‎.dtb‎ فهرست Zenith روی کارت نیست: مطمئن شوید واقعاً کارت Zenith است، وگرنه تصویر را دوباره بنویسید.</string>
     <string name="r36_help_zn_beta_t">خطاها یا ناپایداری</string>
-    <string name="r36_help_zn_beta_b">Zenith در مرحلهٔ بتا است. در «نصب» کلید نسخه‌های بتا را خاموش کنید تا آخرین نسخهٔ پایدار را، در صورت وجود، بگیرید.</string>
+    <string name="r36_help_zn_beta_b">Zenith در مرحلهٔ بتا است. در «کنسول‌ها» کلید نسخه‌های بتا را خاموش کنید تا آخرین نسخهٔ پایدار را، در صورت وجود، بگیرید.</string>
     <string name="r36_help_pp_image_t">کنسول راه‌اندازی نمی‌شود یا صفحه سیاه می‌ماند</string>
     <string name="r36_help_pp_image_b">PaperPlane برای هر کنسول یک تصویر دارد: تصویر مدل دیگر راه‌اندازی نمی‌شود. تصویر مناسب کنسول خود را بنویسید.\nپس از نوشتن چیزی برای تنظیم در برنامه نیست: PaperPlane صفحه‌نمایش را خودش تشخیص می‌دهد.</string>
     <string name="r36_help_pp_vol_t">تصویر وجود ندارد یا اشتباه است</string>
     <string name="r36_help_pp_vol_b">هنگام روشن‌کردن کنسول «کاهش صدا» را نگه دارید.</string>
     <string name="r36_help_pp_beta_t">خطاها یا ناپایداری</string>
-    <string name="r36_help_pp_beta_b">PaperPlane در مرحلهٔ بتا است. در «نصب» کلید نسخه‌های بتا را خاموش کنید تا آخرین نسخهٔ پایدار را، در صورت وجود، بگیرید.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane در مرحلهٔ بتا است. در «کنسول‌ها» کلید نسخه‌های بتا را خاموش کنید تا آخرین نسخهٔ پایدار را، در صورت وجود، بگیرید.</string>
     <string name="r36_help_x7_chip_t">روی R36S من راه‌اندازی نمی‌شود</string>
     <string name="r36_help_x7_chip_b">X7 Game برای کلون‌های R36SX (تراشهٔ SF3000 / GB350) ساخته شده، نه برای R36S با تراشهٔ RK3326. روی R36S معمولی راه‌اندازی نمی‌شود.</string>
     <string name="r36_help_x7_image_t">انتخاب بین دو تصویر</string>
@@ -225,7 +225,7 @@
     <string name="r36_help_an_black_b">در «DTB و صفحه‌نمایش» نمایهٔ کنسول دیگری انتخاب کنید. نمایهٔ دارای برچسب «آزمایشی» ممکن است صفحهٔ سیاه بدهد.</string>
     <string name="r36_help_an_updates_t">اصلاحات سریع و به‌روزرسانی هسته در دسترس نیست</string>
     <string name="r36_help_an_updates_b">آن‌ها به andr36oid با تاریخ ۲۲ اکتبر ۲۰۲۶ یا جدیدتر نیاز دارند (کارت باید فایل andr36oid-build.txt را داشته باشد) و دستگاه باید به اینترنت وصل باشد.\nدر غیر این صورت کارت را با آخرین تصویر دوباره بنویسید.</string>
-    <string name="r36_help_an_hotfix_t">یک اصلاح سریع نصب کردم اما چیزی عوض نشد</string>
+    <string name="r36_help_an_hotfix_t">یک اصلاح سریع کنسول‌ها کردم اما چیزی عوض نشد</string>
     <string name="r36_help_an_hotfix_b">اصلاحات سریع روی کارت کپی می‌شوند، اما کنسول آن‌ها را در راه‌اندازی بعدی اعمال می‌کند: کارت را در کنسول بگذارید و آن را روشن کنید.</string>
     <string name="r36_help_an_kernel_t">به‌روزرسانی هسته بدون از دست دادن همه‌چیز</string>
     <string name="r36_help_an_kernel_b">به‌روزرسانی هسته را در BOOT جایگزین می‌کند و برنامه‌ها، تنظیمات، پشتیبان‌ها و بازی‌های شما را نگه می‌دارد.</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (کنسول‌های MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI منویی برای کنسول‌های دستی MIPS شرکت Hichip است: R36SX، R36HD، خانوادهٔ SF3000 و GB350. دو مرحله: پشتیبان اصلی کارت کنسول را بازیابی کنید، سپس TreeFrogUI را روی کارت کپی کنید.</string>
-    <string name="r36_mips_not_r36s">برای R36S با RK3326 و کلون‌هایش نیست: آن‌ها از زبانهٔ نصب استفاده می‌کنند.</string>
+    <string name="r36_mips_not_r36s">برای R36S با RK3326 و کلون‌هایش نیست: آن‌ها از زبانهٔ کنسول‌ها استفاده می‌کنند.</string>
     <string name="r36_mips_pick">کنسول خود را انتخاب کنید</string>
     <string name="r36_mips_loading">در حال بارگیری فهرست…</string>
     <string name="r36_mips_load_failed">فهرست کنسول‌ها خوانده نشد</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">شروع دوباره</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">آیا کنسول من پشتیبانی می‌شود؟</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI برای کنسول‌های دستی MIPS شرکت Hichip است: R36SX، R36HD، خانواده SF3000، GB350.\nR36S با RK3326 و کلون‌هایش MIPS نیستند: از سیستم‌های دیگر در زبانهٔ نصب استفاده کنید.\nاگر مدل شما در فهرست زبانهٔ TreeFrogUI نیست، این زبانه آن را پشتیبانی نمی‌کند.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI برای کنسول‌های دستی MIPS شرکت Hichip است: R36SX، R36HD، خانواده SF3000، GB350.\nR36S با RK3326 و کلون‌هایش MIPS نیستند: از سیستم‌های دیگر در زبانهٔ کنسول‌ها استفاده کنید.\nاگر مدل شما در فهرست زبانهٔ TreeFrogUI نیست، این زبانه آن را پشتیبانی نمی‌کند.</string>
     <string name="r36_help_tf_list_t">فهرست کنسول‌ها بارگذاری نمی‌شود</string>
     <string name="r36_help_tf_list_b">مطمئن شوید گوشی آنلاین است و در زبانهٔ TreeFrogUI روی بازآوری بزنید.\nفهرست از مخزن R36S-MIPS-Assets در GitHub خوانده می‌شود: اگر GitHub از کار افتاده یا در شبکهٔ شما مسدود است، بعداً یا با اتصال دیگری دوباره امتحان کنید.\nاگر پیام خطایی نشان داده شد، آن را در گزارش خود کپی کنید.</string>
     <string name="r36_help_tf_boot_t">کنسول پس از پشتیبان‌گیری روشن نمی‌شود</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">کپی می‌گوید فایلی بیش از حد بزرگ است</string>
     <string name="r36_help_tf_big_b">گوشی هر فایل را از طریق حافظهٔ خود کپی می‌کند و فایل‌های بزرگ‌تر از ۹۶ مگابایت را رد می‌کند. در این صورت فایل‌های راه‌اندازی مدل شما کپی نمی‌شوند.\nبه جای آن TreeFrogUI را از رایانه و طبق راهنمای نصبش نصب کنید (پیوندها در درباره).\nیادداشت کنید کدام فایل بود.</string>
     <string name="r36_help_tf_games_t">بازی‌ها دیده نمی‌شوند یا اجرا نمی‌شوند</string>
-    <string name="r36_help_tf_games_b">هر ROM را در پوشهٔ متناظر داخل roms/ بگذارید (مثلاً roms/GBA/).\nبرخی سیستم‌ها به فایل‌های BIOS نیاز دارند که همراه نیستند: خودتان آن‌ها را اضافه می‌کنید.\nاگر یک سیستم کامل در منو نیست، نام پوشهٔ آن را با راهنمای نصب TreeFrogUI مقایسه کنید.</string>
+    <string name="r36_help_tf_games_b">هر ROM را در پوشهٔ متناظر داخل roms/ بگذارید (مثلاً roms/GBA/).\nبرخی سیستم‌ها به فایل‌های BIOS نیاز دارند که همراه نیستند: خودتان آن‌ها را اضافه می‌کنید.\nاگر یک سیستم کامل در منو نیست، نام پوشهٔ آن را با راهنمای کنسول‌ها TreeFrogUI مقایسه کنید.</string>
     <!-- Console families -->
     <string name="r36_fam_title">چه کنسولی دارید؟</string>
     <string name="r36_fam_rk">R36S و کلون‌ها (RK3326)</string>

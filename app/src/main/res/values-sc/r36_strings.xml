@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Installa</string>
+    <string name="r36_tab_install">Cunsolas</string>
     <string name="r36_tab_dtb">DTB e ischermu</string>
     <string name="r36_tab_about">Informatziones</string>
     <string name="r36_os_arkos4clone">ArkOS pro sa R36S originale, is clones e medas cunsolas portàtiles RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">S\'aplicatzione narat chi sa carta est pro un\'àtera consola</string>
     <string name="r36_help_zy_console_b">Una carta ZyperOS portat su nùmene de sa consola sua (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). Is consolas diferentes dae sa R36S tenent àteros pannellos e àteros archìvios de aviu.\nPro sa R36S, iscrie in cuddu logu s\'immàgine de sa R36S.</string>
     <string name="r36_help_zy_pre_t">Errores o istabilidade</string>
-    <string name="r36_help_zy_pre_b">In \"Installa\", disativa s\'interruttore de is versiones pre-publicatzione pro otènnere s\'ùrtima versione definitiva: is pre-publicatziones podent èssere non istàbiles.</string>
+    <string name="r36_help_zy_pre_b">In \"Cunsolas\", disativa s\'interruttore de is versiones pre-publicatzione pro otènnere s\'ùrtima versione definitiva: is pre-publicatziones podent èssere non istàbiles.</string>
     <string name="r36_help_zn_boot_t">Sa consola no partit</string>
     <string name="r36_help_zn_boot_b">Zenith partit cun s\'àrbore de dispositivos de sa R36 Ultra. Funtzionant isceti is àrbores de dispositivos fatas pro Zenith: cussas de àteros sistemas no partint.\nIn \"DTB e ischermu\", sèbera sa marca de sa consola tua e pustis su modellu.</string>
     <string name="r36_help_zn_black_t">Ischermu nieddu a pustis de sebèrrere su modellu</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">S\'aplicatzione no agatat peruna àrbore de dispositivos de Zenith</string>
     <string name="r36_help_zn_none_b">Perunu de is archìvios .dtb de sa lista de Zenith est in sa carta: controlla chi siat deunudda una carta Zenith, si nono torra a iscrìere s\'immàgine.</string>
     <string name="r36_help_zn_beta_t">Errores o istabilidade</string>
-    <string name="r36_help_zn_beta_b">Zenith est in beta. In \"Installa\", disativa s\'interruttore de is versiones beta pro otènnere s\'ùrtima versione istàbile, si bi nd\'at.</string>
+    <string name="r36_help_zn_beta_b">Zenith est in beta. In \"Cunsolas\", disativa s\'interruttore de is versiones beta pro otènnere s\'ùrtima versione istàbile, si bi nd\'at.</string>
     <string name="r36_help_pp_image_t">Sa consola no partit o s\'ischermu abarrat nieddu</string>
     <string name="r36_help_pp_image_b">PaperPlane tenet una immàgine pro cada consola: s\'immàgine de un\'àteru modellu no partit. Iscrie cussa chi andat bene pro sa consola tua.\nDe pustis de s\'iscritura nudda de impostare in s\'aplicatzione: PaperPlane rilevat s\'ischermu a sa sola.</string>
     <string name="r36_help_pp_vol_t">S\'immàgine mancat o est isbagliada</string>
     <string name="r36_help_pp_vol_b">Mantene incarcadu \"Volume in bàsciu\" cando atzendes sa consola.</string>
     <string name="r36_help_pp_beta_t">Errores o istabilidade</string>
-    <string name="r36_help_pp_beta_b">PaperPlane est in beta. In \"Installa\", disativa s\'interruttore de is versiones beta pro otènnere s\'ùrtima versione istàbile, si bi nd\'at.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane est in beta. In \"Cunsolas\", disativa s\'interruttore de is versiones beta pro otènnere s\'ùrtima versione istàbile, si bi nd\'at.</string>
     <string name="r36_help_x7_chip_t">No partit in sa R36S mia</string>
     <string name="r36_help_x7_chip_b">X7 Game est fatu pro is clònes R36SX (chip SF3000 / GB350), no pro sa R36S cun su chip RK3326. In una R36S normale no partit.</string>
     <string name="r36_help_x7_image_t">Sebèrrere tra is duas immàgines</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (cunsolas MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI est unu menù pro is cunsolas portàtiles MIPS de Hichip: R36SX, R36HD, famìlia SF3000, GB350. Duas fasis: ripristina sa copia de seguresa originale de sa carta de sa cunsola tua e a pustis còpia TreeFrogUI in sa carta.</string>
-    <string name="r36_mips_not_r36s">No est pro sa R36S RK3326 nen pro is clones suos: impreant sa ischeda Installa.</string>
+    <string name="r36_mips_not_r36s">No est pro sa R36S RK3326 nen pro is clones suos: impreant sa ischeda Cunsolas.</string>
     <string name="r36_mips_pick">Sèbera sa cunsola tua</string>
     <string name="r36_mips_loading">Carrighende sa lista…</string>
     <string name="r36_mips_load_failed">Non si podet leghere sa lista de is cunsolas</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Cumintza dae su cumintzu</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Sa cunsola mia est suportada?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI est pro is cunsolas portàtiles MIPS de Hichip: R36SX, R36HD, famìlia SF3000, GB350.\nSa R36S cun RK3326 e is clònes suos no sunt MIPS: imprea is àteros sistemas de sa ischeda Installa.\nSi su modellu tuo no est in sa lista de sa ischeda TreeFrogUI, custa ischeda no lu suportat.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI est pro is cunsolas portàtiles MIPS de Hichip: R36SX, R36HD, famìlia SF3000, GB350.\nSa R36S cun RK3326 e is clònes suos no sunt MIPS: imprea is àteros sistemas de sa ischeda Cunsolas.\nSi su modellu tuo no est in sa lista de sa ischeda TreeFrogUI, custa ischeda no lu suportat.</string>
     <string name="r36_help_tf_list_t">Sa lista de is cunsolas no si carrigat</string>
     <string name="r36_help_tf_list_b">Controlla chi su telèfonu siat in lìnia e toca Atualiza in sa ischeda TreeFrogUI.\nSa lista benit lèghida dae su depòsitu R36S-MIPS-Assets in GitHub: si GitHub no funtzionat o est blocadu in sa rete tua, torra a proare prus a tardu o cun un\'àtera connessione.\nSi benit una messàgiu de errore, copia·lu in su sinnalamentu tuo.</string>
     <string name="r36_help_tf_boot_t">Sa cunsola no s\'avviat a pustis de su backup</string>

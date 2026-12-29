@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Установка</string>
+    <string name="r36_tab_install">Консоли</string>
     <string name="r36_tab_dtb">DTB и экран</string>
     <string name="r36_tab_about">О приложении</string>
     <string name="r36_os_arkos4clone">ArkOS для оригинальной R36S, клонов и многих консолей на RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">Приложение говорит, что карта сделана для другой консоли</string>
     <string name="r36_help_zy_console_b">Карта ZyperOS носит имя своей консоли (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). У консолей, кроме R36S, другие панели и другие загрузочные файлы.\nДля R36S запишите вместо этого образ R36S.</string>
     <string name="r36_help_zy_pre_t">Ошибки или нестабильность</string>
-    <string name="r36_help_zy_pre_b">В \"Установка\" выключите переключатель предварительных версий, чтобы взять последнюю финальную версию: предварительные версии могут быть нестабильны.</string>
+    <string name="r36_help_zy_pre_b">В \"Консоли\" выключите переключатель предварительных версий, чтобы взять последнюю финальную версию: предварительные версии могут быть нестабильны.</string>
     <string name="r36_help_zn_boot_t">Консоль не запускается</string>
     <string name="r36_help_zn_boot_b">Zenith запускается с device tree консоли R36 Ultra. Работают только device tree, сделанные для Zenith: от других систем не запускаются.\nВ \"DTB и экран\" выберите марку своей консоли, затем её модель.</string>
     <string name="r36_help_zn_black_t">Чёрный экран после выбора модели</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">Приложение не находит ни одного device tree Zenith</string>
     <string name="r36_help_zn_none_b">На карте нет ни одного файла .dtb из списка Zenith: убедитесь, что это действительно карта Zenith, иначе запишите образ заново.</string>
     <string name="r36_help_zn_beta_t">Ошибки или нестабильность</string>
-    <string name="r36_help_zn_beta_b">Zenith находится в бета-версии. В \"Установка\" выключите переключатель бета-версий, чтобы взять последнюю стабильную версию, если она есть.</string>
+    <string name="r36_help_zn_beta_b">Zenith находится в бета-версии. В \"Консоли\" выключите переключатель бета-версий, чтобы взять последнюю стабильную версию, если она есть.</string>
     <string name="r36_help_pp_image_t">Консоль не запускается или экран остаётся чёрным</string>
     <string name="r36_help_pp_image_b">У PaperPlane один образ на консоль: образ другой модели не запустится. Запишите образ для своей консоли.\nПосле записи в приложении настраивать нечего: PaperPlane сам определяет экран.</string>
     <string name="r36_help_pp_vol_t">Образ отсутствует или неверный</string>
     <string name="r36_help_pp_vol_b">Удерживайте \"Громкость вниз\" при включении консоли.</string>
     <string name="r36_help_pp_beta_t">Ошибки или нестабильность</string>
-    <string name="r36_help_pp_beta_b">PaperPlane находится в бета-версии. В \"Установка\" выключите переключатель бета-версий, чтобы взять последнюю стабильную версию, если она есть.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane находится в бета-версии. В \"Консоли\" выключите переключатель бета-версий, чтобы взять последнюю стабильную версию, если она есть.</string>
     <string name="r36_help_x7_chip_t">Не запускается на моей R36S</string>
     <string name="r36_help_x7_chip_b">X7 Game сделан для клонов R36SX (чип SF3000 / GB350), а не для R36S с чипом RK3326. На обычной R36S он не запустится.</string>
     <string name="r36_help_x7_image_t">Выбор между двумя образами</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (консоли MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI — это меню для портативных консолей MIPS от Hichip: R36SX, R36HD, семейство SF3000, GB350. Два шага: восстановить оригинальную резервную копию карты вашей консоли, затем скопировать TreeFrogUI на карту.</string>
-    <string name="r36_mips_not_r36s">Не для R36S на RK3326 и её клонов: они используют вкладку Установка.</string>
+    <string name="r36_mips_not_r36s">Не для R36S на RK3326 и её клонов: они используют вкладку Консоли.</string>
     <string name="r36_mips_pick">Выберите свою консоль</string>
     <string name="r36_mips_loading">Загрузка списка…</string>
     <string name="r36_mips_load_failed">Не удалось прочитать список консолей</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Начать заново</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Поддерживается ли моя консоль?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI предназначен для портативных консолей MIPS от Hichip: R36SX, R36HD, семейство SF3000, GB350.\nR36S на RK3326 и её клоны — не MIPS: используй другие системы во вкладке Установка.\nЕсли твоей модели нет в списке вкладки TreeFrogUI, эта вкладка её не поддерживает.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI предназначен для портативных консолей MIPS от Hichip: R36SX, R36HD, семейство SF3000, GB350.\nR36S на RK3326 и её клоны — не MIPS: используй другие системы во вкладке Консоли.\nЕсли твоей модели нет в списке вкладки TreeFrogUI, эта вкладка её не поддерживает.</string>
     <string name="r36_help_tf_list_t">Список консолей не загружается</string>
     <string name="r36_help_tf_list_b">Проверь, что телефон в сети, и нажми Обновить во вкладке TreeFrogUI.\nСписок читается из репозитория R36S-MIPS-Assets на GitHub: если GitHub недоступен или заблокирован в твоей сети, попробуй позже или через другое соединение.\nЕсли появилось сообщение об ошибке, скопируй его в своё сообщение о проблеме.</string>
     <string name="r36_help_tf_boot_t">Консоль не запускается после резервной копии</string>

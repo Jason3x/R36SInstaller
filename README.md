@@ -31,8 +31,8 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 - 🧰 **Repair the card** — removes the files a cut-short write left damaged (`cluster N is free`)
 - 🔌 **Unplug-proof** — unplugging and replugging the reader is recovered from
 - 🧹 **Self-cleaning cache** — downloaded files are deleted afterwards, leftovers older than 12 h at launch
-- 🧭 **Pick your console first** — R36S and RK3326 clones, or MIPS clones (R36SX, SF3000, GB350): the Install tab then shows only the systems made for it, with an "All systems" choice if you are not sure (Android)
-- 🐸 **TreeFrogUI tile** (Install tab) — for Hichip MIPS handhelds (R36SX, R36HD, SF3000 family, GB350), not the RK3326 R36S: restores the console's stock card backup, then downloads the latest [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and copies it to the card (Android only)
+- 🧭 **Pick your console first** — R36S and RK3326 clones, or MIPS clones (R36SX, SF3000, GB350): the Consoles tab then shows only the systems made for it, with an "All systems" choice if you are not sure (Android)
+- 🐸 **TreeFrogUI tile** (Consoles tab) — for Hichip MIPS handhelds (R36SX, R36HD, SF3000 family, GB350), not the RK3326 R36S: restores the console's stock card backup, then downloads the latest [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and copies it to the card (Android only)
 - 🌍 **41 languages** — follows your phone's language, the same list as EtchDroid
 
 ---

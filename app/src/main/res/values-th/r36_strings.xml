@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">ติดตั้ง</string>
+    <string name="r36_tab_install">คอนโซล</string>
     <string name="r36_tab_dtb">DTB และหน้าจอ</string>
     <string name="r36_tab_about">เกี่ยวกับ</string>
     <string name="r36_os_arkos4clone">ArkOS สำหรับ R36S แท้ รุ่นโคลน และเครื่องเล่นเกมพกพา RK3326 จำนวนมาก (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">แอปบอกว่าการ์ดทำมาสำหรับเครื่องอื่น</string>
     <string name="r36_help_zy_console_b">การ์ด ZyperOS มีชื่อเครื่องของตัวเอง (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT) เครื่องอื่นที่ไม่ใช่ R36S มีแผงและไฟล์บูตต่างกัน\nสำหรับ R36S ให้เขียนอิมเมจ R36S แทน</string>
     <string name="r36_help_zy_pre_t">ข้อผิดพลาดหรือความไม่เสถียร</string>
-    <string name="r36_help_zy_pre_b">ใน \"ติดตั้ง\" ปิดสวิตช์เวอร์ชันก่อนเผยแพร่เพื่อรับเวอร์ชันเสถียรล่าสุด: เวอร์ชันก่อนเผยแพร่อาจไม่เสถียร</string>
+    <string name="r36_help_zy_pre_b">ใน \"คอนโซล\" ปิดสวิตช์เวอร์ชันก่อนเผยแพร่เพื่อรับเวอร์ชันเสถียรล่าสุด: เวอร์ชันก่อนเผยแพร่อาจไม่เสถียร</string>
     <string name="r36_help_zn_boot_t">เครื่องไม่บูต</string>
     <string name="r36_help_zn_boot_b">Zenith บูตด้วย device tree ของ R36 Ultra เฉพาะ device tree ที่ทำมาสำหรับ Zenith เท่านั้นที่ใช้งานได้: ของระบบอื่นจะบูตไม่ได้\nใน \"DTB และหน้าจอ\" เลือกยี่ห้อเครื่องของคุณ แล้วเลือกรุ่น</string>
     <string name="r36_help_zn_black_t">หน้าจอดำหลังเลือกรุ่น</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">แอปไม่พบ device tree ของ Zenith</string>
     <string name="r36_help_zn_none_b">ไม่มีไฟล์ .dtb ใดจากรายการของ Zenith บนการ์ด: ตรวจสอบว่าเป็นการ์ด Zenith จริง ๆ ไม่เช่นนั้นให้เขียนอิมเมจใหม่</string>
     <string name="r36_help_zn_beta_t">ข้อผิดพลาดหรือความไม่เสถียร</string>
-    <string name="r36_help_zn_beta_b">Zenith อยู่ในช่วงเบต้า ใน \"ติดตั้ง\" ปิดสวิตช์เวอร์ชันเบต้าเพื่อรับเวอร์ชันเสถียรล่าสุด หากมี</string>
+    <string name="r36_help_zn_beta_b">Zenith อยู่ในช่วงเบต้า ใน \"คอนโซล\" ปิดสวิตช์เวอร์ชันเบต้าเพื่อรับเวอร์ชันเสถียรล่าสุด หากมี</string>
     <string name="r36_help_pp_image_t">เครื่องไม่บูตหรือหน้าจอดำค้าง</string>
     <string name="r36_help_pp_image_b">PaperPlane มีหนึ่งอิมเมจต่อเครื่อง: อิมเมจของรุ่นอื่นจะไม่บูต ให้เขียนอิมเมจที่ตรงกับเครื่องของคุณ\nหลังเขียนไม่มีอะไรต้องตั้งค่าในแอป: PaperPlane ตรวจจับจอเอง</string>
     <string name="r36_help_pp_vol_t">อิมเมจหายไปหรือไม่ถูกต้อง</string>
     <string name="r36_help_pp_vol_b">กดปุ่มลดเสียงค้างไว้ตอนเปิดเครื่อง</string>
     <string name="r36_help_pp_beta_t">ข้อผิดพลาดหรือความไม่เสถียร</string>
-    <string name="r36_help_pp_beta_b">PaperPlane อยู่ในช่วงเบต้า ใน \"ติดตั้ง\" ปิดสวิตช์เวอร์ชันเบต้าเพื่อรับเวอร์ชันเสถียรล่าสุด หากมี</string>
+    <string name="r36_help_pp_beta_b">PaperPlane อยู่ในช่วงเบต้า ใน \"คอนโซล\" ปิดสวิตช์เวอร์ชันเบต้าเพื่อรับเวอร์ชันเสถียรล่าสุด หากมี</string>
     <string name="r36_help_x7_chip_t">ไม่บูตบน R36S ของฉัน</string>
     <string name="r36_help_x7_chip_b">X7 Game ทำมาสำหรับเครื่องโคลน R36SX (ชิป SF3000 / GB350) ไม่ใช่สำหรับ R36S ที่ใช้ชิป RK3326 บน R36S ทั่วไปจะไม่บูต</string>
     <string name="r36_help_x7_image_t">เลือกระหว่างสองอิมเมจ</string>
@@ -225,7 +225,7 @@
     <string name="r36_help_an_black_b">เลือกโปรไฟล์เครื่องอื่นใน \"DTB และหน้าจอ\" โปรไฟล์ที่ทำเครื่องหมาย \"ทดลอง\" อาจทำให้หน้าจอดำ</string>
     <string name="r36_help_an_updates_t">ใช้ฮอตฟิกซ์และการอัปเดตเคอร์เนลไม่ได้</string>
     <string name="r36_help_an_updates_b">ต้องใช้ andr36oid ตั้งแต่วันที่ 22 ตุลาคม 2026 ขึ้นไป (การ์ดต้องมีไฟล์ andr36oid-build.txt) และอุปกรณ์ต้องเชื่อมต่ออินเทอร์เน็ต\nไม่เช่นนั้นให้เขียนการ์ดใหม่ด้วยอิมเมจล่าสุด</string>
-    <string name="r36_help_an_hotfix_t">ติดตั้งฮอตฟิกซ์แล้วแต่ไม่มีอะไรเปลี่ยน</string>
+    <string name="r36_help_an_hotfix_t">คอนโซลฮอตฟิกซ์แล้วแต่ไม่มีอะไรเปลี่ยน</string>
     <string name="r36_help_an_hotfix_b">ฮอตฟิกซ์ถูกคัดลอกไปยังการ์ด แต่เครื่องเป็นผู้นำไปใช้ตอนบูตครั้งถัดไป: ใส่การ์ดในเครื่องแล้วเปิดเครื่อง</string>
     <string name="r36_help_an_kernel_t">อัปเดตเคอร์เนลโดยไม่เสียทุกอย่าง</string>
     <string name="r36_help_an_kernel_b">การอัปเดตจะแทนที่เคอร์เนลบน BOOT และเก็บแอป การตั้งค่า ข้อมูลสำรอง และเกมของคุณไว้</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (คอนโซล MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI เป็นเมนูสำหรับเครื่องเกมพกพา MIPS ของ Hichip ได้แก่ R36SX, R36HD, ตระกูล SF3000 และ GB350 มี 2 ขั้นตอน: กู้คืนข้อมูลสำรองการ์ดดั้งเดิมของเครื่อง แล้วคัดลอก TreeFrogUI ลงการ์ด</string>
-    <string name="r36_mips_not_r36s">ไม่ใช่สำหรับ R36S ที่ใช้ RK3326 และเครื่องโคลน: เครื่องเหล่านั้นใช้แท็บ ติดตั้ง</string>
+    <string name="r36_mips_not_r36s">ไม่ใช่สำหรับ R36S ที่ใช้ RK3326 และเครื่องโคลน: เครื่องเหล่านั้นใช้แท็บ คอนโซล</string>
     <string name="r36_mips_pick">เลือกเครื่องของคุณ</string>
     <string name="r36_mips_loading">กำลังโหลดรายการ…</string>
     <string name="r36_mips_load_failed">อ่านรายการเครื่องไม่ได้</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">เริ่มใหม่</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">เครื่องของฉันรองรับไหม</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI ใช้กับเครื่องเกมพกพา MIPS ของ Hichip: R36SX, R36HD, ตระกูล SF3000, GB350\nR36S แบบ RK3326 และเครื่องเลียนแบบไม่ใช่ MIPS: ให้ใช้ระบบอื่นในแท็บติดตั้ง\nถ้ารุ่นของคุณไม่อยู่ในรายการของแท็บ TreeFrogUI แท็บนี้ไม่รองรับ</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI ใช้กับเครื่องเกมพกพา MIPS ของ Hichip: R36SX, R36HD, ตระกูล SF3000, GB350\nR36S แบบ RK3326 และเครื่องเลียนแบบไม่ใช่ MIPS: ให้ใช้ระบบอื่นในแท็บคอนโซล\nถ้ารุ่นของคุณไม่อยู่ในรายการของแท็บ TreeFrogUI แท็บนี้ไม่รองรับ</string>
     <string name="r36_help_tf_list_t">รายการเครื่องโหลดไม่ขึ้น</string>
     <string name="r36_help_tf_list_b">ตรวจสอบว่าโทรศัพท์ออนไลน์ แล้วแตะรีเฟรชในแท็บ TreeFrogUI\nรายการอ่านจากที่เก็บ R36S-MIPS-Assets บน GitHub: ถ้า GitHub ล่มหรือถูกบล็อกในเครือข่ายของคุณ ให้ลองใหม่ภายหลังหรือใช้การเชื่อมต่ออื่น\nถ้ามีข้อความข้อผิดพลาด ให้คัดลอกไปใส่ในรายงานของคุณ</string>
     <string name="r36_help_tf_boot_t">เครื่องไม่เปิดหลังสำรองข้อมูล</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">การคัดลอกแจ้งว่าไฟล์ใหญ่เกินไป</string>
     <string name="r36_help_tf_big_b">โทรศัพท์คัดลอกแต่ละไฟล์ผ่านหน่วยความจำและปฏิเสธไฟล์ที่ใหญ่กว่า 96 MB ไฟล์บูตของรุ่นคุณจะไม่ถูกคัดลอก\nให้ติดตั้ง TreeFrogUI จากคอมพิวเตอร์แทน ตามคู่มือการติดตั้ง (ลิงก์อยู่ในเกี่ยวกับ)\nจดไว้ว่าเป็นไฟล์ไหน</string>
     <string name="r36_help_tf_games_t">เกมไม่แสดงหรือเปิดไม่ได้</string>
-    <string name="r36_help_tf_games_b">ใส่ ROM แต่ละไฟล์ลงในโฟลเดอร์ที่ตรงกันใน roms/ (เช่น roms/GBA/)\nบางระบบต้องใช้ไฟล์ BIOS ซึ่งไม่ได้แถมมา: คุณต้องเพิ่มเอง\nถ้าเมนูขาดไปทั้งระบบ ให้เทียบชื่อโฟลเดอร์ของมันกับคู่มือการติดตั้ง TreeFrogUI</string>
+    <string name="r36_help_tf_games_b">ใส่ ROM แต่ละไฟล์ลงในโฟลเดอร์ที่ตรงกันใน roms/ (เช่น roms/GBA/)\nบางระบบต้องใช้ไฟล์ BIOS ซึ่งไม่ได้แถมมา: คุณต้องเพิ่มเอง\nถ้าเมนูขาดไปทั้งระบบ ให้เทียบชื่อโฟลเดอร์ของมันกับคู่มือการคอนโซล TreeFrogUI</string>
     <!-- Console families -->
     <string name="r36_fam_title">คุณมีเครื่องรุ่นไหน</string>
     <string name="r36_fam_rk">R36S และโคลน (RK3326)</string>

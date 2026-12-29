@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">ထည့်သွင်းရန်</string>
+    <string name="r36_tab_install">ကွန်ဆိုးလ်များ</string>
     <string name="r36_tab_dtb">DTB နှင့် ဖန်သားပြင်</string>
     <string name="r36_tab_about">အကြောင်း</string>
     <string name="r36_os_arkos4clone">မူရင်း R36S၊ ကလုန်းများနှင့် RK3326 လက်ကိုင်ကိရိယာများစွာအတွက် ArkOS (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">ကတ်သည် အခြားကွန်ဆိုးလ်အတွက်ပြုလုပ်ထားသည်ဟု အက်ပ်ကပြောသည်</string>
     <string name="r36_help_zy_console_b">ZyperOS ကတ်တွင် ၎င်း၏ကွန်ဆိုးလ်အမည်ပါသည် (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT)။ R36S မဟုတ်သောကွန်ဆိုးလ်များတွင် ပန်နယ်နှင့်စတင်ဖိုင်များကွဲပြားသည်။\nR36S အတွက် R36S ပုံရိပ်ကို အစားထိုးရေးပါ။</string>
     <string name="r36_help_zy_pre_t">အမှားများ သို့မဟုတ် မတည်ငြိမ်မှု</string>
-    <string name="r36_help_zy_pre_b">\"ထည့်သွင်းရန်\" တွင် နောက်ဆုံးအပြီးသတ်ဗားရှင်းရရန် ကြိုတင်ထုတ်ဝေမှုခလုတ်ကိုပိတ်ပါ- ကြိုတင်ထုတ်ဝေမှုများ မတည်ငြိမ်နိုင်ပါ။</string>
+    <string name="r36_help_zy_pre_b">\"ကွန်ဆိုးလ်များ\" တွင် နောက်ဆုံးအပြီးသတ်ဗားရှင်းရရန် ကြိုတင်ထုတ်ဝေမှုခလုတ်ကိုပိတ်ပါ- ကြိုတင်ထုတ်ဝေမှုများ မတည်ငြိမ်နိုင်ပါ။</string>
     <string name="r36_help_zn_boot_t">ကွန်ဆိုးလ် မစတင်ပါ</string>
     <string name="r36_help_zn_boot_b">Zenith သည် R36 Ultra ၏ device tree ဖြင့် စတင်သည်။ Zenith အတွက်ပြုလုပ်ထားသော device tree များသာ အလုပ်လုပ်သည်- အခြားစနစ်များ၏ မစတင်ပါ။\n\"DTB နှင့် ဖန်သားပြင်\" တွင် သင့်ကွန်ဆိုးလ်၏အမှတ်တံဆိပ်ကို ရွေးပြီး မော်ဒယ်ကိုရွေးပါ။</string>
     <string name="r36_help_zn_black_t">မော်ဒယ်ရွေးပြီးနောက် မျက်နှာပြင်မည်းနေသည်</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">အက်ပ်က Zenith device tree တစ်ခုမျှ မတွေ့ပါ</string>
     <string name="r36_help_zn_none_b">Zenith စာရင်းမှ .dtb ဖိုင်တစ်ခုမျှ ကတ်ပေါ်မရှိပါ- ၎င်းသည် Zenith ကတ်အစစ်ဟုတ်မဟုတ် စစ်ပါ၊ မဟုတ်ပါက ပုံရိပ်ကို ပြန်ရေးပါ။</string>
     <string name="r36_help_zn_beta_t">အမှားများ သို့မဟုတ် မတည်ငြိမ်မှု</string>
-    <string name="r36_help_zn_beta_b">Zenith သည် beta အဆင့်တွင်ရှိသည်။ \"ထည့်သွင်းရန်\" တွင် beta ဗားရှင်းခလုတ်ကိုပိတ်ပါ၊ ရှိပါက နောက်ဆုံးတည်ငြိမ်သောဗားရှင်းရမည်။</string>
+    <string name="r36_help_zn_beta_b">Zenith သည် beta အဆင့်တွင်ရှိသည်။ \"ကွန်ဆိုးလ်များ\" တွင် beta ဗားရှင်းခလုတ်ကိုပိတ်ပါ၊ ရှိပါက နောက်ဆုံးတည်ငြိမ်သောဗားရှင်းရမည်။</string>
     <string name="r36_help_pp_image_t">ကွန်ဆိုးလ် မစတင်ပါ သို့မဟုတ် မျက်နှာပြင်မည်းနေဆဲ</string>
     <string name="r36_help_pp_image_b">PaperPlane တွင် ကွန်ဆိုးလ်တစ်ခုလျှင် ပုံရိပ်တစ်ခုရှိသည်- အခြားမော်ဒယ်၏ပုံရိပ်သည် မစတင်ပါ။ သင့်ကွန်ဆိုးလ်နှင့်ကိုက်ညီသည်ကို ရေးပါ။\nရေးပြီးနောက် အက်ပ်တွင် သတ်မှတ်စရာမရှိပါ- PaperPlane သည် မျက်နှာပြင်ကို ကိုယ်တိုင်သိသည်။</string>
     <string name="r36_help_pp_vol_t">ပုံရိပ်ပျောက်နေသည် သို့မဟုတ် မှားနေသည်</string>
     <string name="r36_help_pp_vol_b">ကွန်ဆိုးလ်ဖွင့်ရာတွင် \"အသံလျှော့\" ကိုဖိထားပါ။</string>
     <string name="r36_help_pp_beta_t">အမှားများ သို့မဟုတ် မတည်ငြိမ်မှု</string>
-    <string name="r36_help_pp_beta_b">PaperPlane သည် beta အဆင့်တွင်ရှိသည်။ \"ထည့်သွင်းရန်\" တွင် beta ဗားရှင်းခလုတ်ကိုပိတ်ပါ၊ ရှိပါက နောက်ဆုံးတည်ငြိမ်သောဗားရှင်းရမည်။</string>
+    <string name="r36_help_pp_beta_b">PaperPlane သည် beta အဆင့်တွင်ရှိသည်။ \"ကွန်ဆိုးလ်များ\" တွင် beta ဗားရှင်းခလုတ်ကိုပိတ်ပါ၊ ရှိပါက နောက်ဆုံးတည်ငြိမ်သောဗားရှင်းရမည်။</string>
     <string name="r36_help_x7_chip_t">ကျွန်ုပ်၏ R36S တွင် မစတင်ပါ</string>
     <string name="r36_help_x7_chip_b">X7 Game ကို R36SX ကလုန်းများ (SF3000 / GB350 ချစ်ပ်) အတွက်ပြုလုပ်ထားပြီး RK3326 ချစ်ပ်ပါ R36S အတွက်မဟုတ်ပါ။ သာမန် R36S တွင် မစတင်ပါ။</string>
     <string name="r36_help_x7_image_t">ပုံရိပ်နှစ်ခုအကြား ရွေးချယ်ခြင်း</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS ကွန်ဆိုးလ်များ)</string>
     <string name="r36_mips_intro">TreeFrogUI သည် Hichip MIPS လက်ကိုင်ကွန်ဆိုးလ်များ (R36SX၊ R36HD၊ SF3000 မိသားစု၊ GB350) အတွက် မီနူးဖြစ်သည်။ အဆင့်နှစ်ဆင့်ရှိသည်- သင့်ကွန်ဆိုးလ်၏ မူရင်းကတ်အရန်ကူးကို ပြန်လည်ထည့်သွင်းပြီး TreeFrogUI ကို ကတ်ထဲသို့ ကူးပါ။</string>
-    <string name="r36_mips_not_r36s">RK3326 R36S နှင့် ၎င်း၏ ကလုန်းများအတွက် မဟုတ်ပါ- ၎င်းတို့သည် ထည့်သွင်းရန် တက်ဘ်ကို သုံးကြသည်။</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S နှင့် ၎င်း၏ ကလုန်းများအတွက် မဟုတ်ပါ- ၎င်းတို့သည် ကွန်ဆိုးလ်များ တက်ဘ်ကို သုံးကြသည်။</string>
     <string name="r36_mips_pick">သင့်ကွန်ဆိုးလ်ကို ရွေးပါ</string>
     <string name="r36_mips_loading">စာရင်းကို ဖွင့်နေသည်…</string>
     <string name="r36_mips_load_failed">ကွန်ဆိုးလ်စာရင်းကို ဖတ်၍မရပါ</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">အစမှ ပြန်စပါ</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">ကျွန်ုပ်၏ ကွန်ဆိုးလ်ကို ပံ့ပိုးထားပါသလား။</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI သည် Hichip MIPS လက်ကိုင်ကွန်ဆိုးလ်များအတွက် ဖြစ်သည်- R36SX၊ R36HD၊ SF3000 မျိုးရင်း၊ GB350။\nRK3326 R36S နှင့် ၎င်း၏ ကလုန်းများသည် MIPS မဟုတ်ပါ- ထည့်သွင်းရန် တက်ဘ်ရှိ အခြားစနစ်များကို သုံးပါ။\nသင့်မော်ဒယ်သည် TreeFrogUI တက်ဘ်၏ စာရင်းထဲတွင် မရှိပါက ဤတက်ဘ်က မပံ့ပိုးပါ။</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI သည် Hichip MIPS လက်ကိုင်ကွန်ဆိုးလ်များအတွက် ဖြစ်သည်- R36SX၊ R36HD၊ SF3000 မျိုးရင်း၊ GB350။\nRK3326 R36S နှင့် ၎င်း၏ ကလုန်းများသည် MIPS မဟုတ်ပါ- ကွန်ဆိုးလ်များ တက်ဘ်ရှိ အခြားစနစ်များကို သုံးပါ။\nသင့်မော်ဒယ်သည် TreeFrogUI တက်ဘ်၏ စာရင်းထဲတွင် မရှိပါက ဤတက်ဘ်က မပံ့ပိုးပါ။</string>
     <string name="r36_help_tf_list_t">ကွန်ဆိုးလ်စာရင်း မတင်နိုင်ပါ</string>
     <string name="r36_help_tf_list_b">ဖုန်းအွန်လိုင်းရှိကြောင်း စစ်ပြီး TreeFrogUI တက်ဘ်တွင် ပြန်လည်စတင်ရန် ကို နှိပ်ပါ။\nစာရင်းကို GitHub ပေါ်ရှိ R36S-MIPS-Assets သိုလှောင်ရာမှ ဖတ်ပါသည်- GitHub ပိတ်နေလျှင် သို့မဟုတ် သင့်ကွန်ရက်တွင် ပိတ်ထားလျှင် နောက်မှ သို့မဟုတ် အခြားချိတ်ဆက်မှုဖြင့် ထပ်စမ်းပါ။\nအမှားမက်ဆေ့ချ်ပြလျှင် သင့်အစီရင်ခံစာထဲ ကူးထည့်ပါ။</string>
     <string name="r36_help_tf_boot_t">အရန်ကူးပြီးနောက် ကွန်ဆိုးလ် မစတင်ပါ</string>

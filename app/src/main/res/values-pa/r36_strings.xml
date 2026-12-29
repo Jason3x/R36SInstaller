@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="r36_tab_install">ਕੰਸੋਲ</string>
     <string name="r36_tab_dtb">DTB ਅਤੇ ਸਕ੍ਰੀਨ</string>
     <string name="r36_tab_about">ਬਾਰੇ</string>
     <string name="r36_os_arkos4clone">ਅਸਲੀ R36S, ਕਲੋਨ ਅਤੇ ਕਈ RK3326 ਹੈਂਡਹੈਲਡਾਂ ਲਈ ArkOS (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">ਐਪ ਕਹਿੰਦੀ ਹੈ ਕਿ ਕਾਰਡ ਕਿਸੇ ਹੋਰ ਕੰਸੋਲ ਲਈ ਬਣਿਆ ਹੈ</string>
     <string name="r36_help_zy_console_b">ZyperOS ਕਾਰਡ ਉੱਤੇ ਉਸਦੇ ਕੰਸੋਲ ਦਾ ਨਾਂ ਹੁੰਦਾ ਹੈ (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT)। R36S ਤੋਂ ਇਲਾਵਾ ਹੋਰ ਕੰਸੋਲਾਂ ਦੇ ਪੈਨਲ ਅਤੇ ਬੂਟ ਫ਼ਾਈਲਾਂ ਵੱਖਰੀਆਂ ਹਨ।\nR36S ਲਈ ਇਸਦੀ ਥਾਂ R36S ਇਮੇਜ ਲਿਖੋ।</string>
     <string name="r36_help_zy_pre_t">ਗ਼ਲਤੀਆਂ ਜਾਂ ਅਸਥਿਰਤਾ</string>
-    <string name="r36_help_zy_pre_b">\"ਇੰਸਟਾਲ ਕਰੋ\" ਵਿੱਚ ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ ਸਭ ਤੋਂ ਨਵਾਂ ਅੰਤਿਮ ਵਰਜਨ ਮਿਲੇ: ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਵਰਜਨ ਅਸਥਿਰ ਹੋ ਸਕਦੇ ਹਨ।</string>
+    <string name="r36_help_zy_pre_b">\"ਕੰਸੋਲ\" ਵਿੱਚ ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ ਸਭ ਤੋਂ ਨਵਾਂ ਅੰਤਿਮ ਵਰਜਨ ਮਿਲੇ: ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਵਰਜਨ ਅਸਥਿਰ ਹੋ ਸਕਦੇ ਹਨ।</string>
     <string name="r36_help_zn_boot_t">ਕੰਸੋਲ ਬੂਟ ਨਹੀਂ ਹੁੰਦਾ</string>
     <string name="r36_help_zn_boot_b">Zenith R36 Ultra ਦੇ ਡਿਵਾਈਸ ਟ੍ਰੀ ਨਾਲ ਬੂਟ ਹੁੰਦਾ ਹੈ। ਸਿਰਫ਼ Zenith ਲਈ ਬਣੇ ਡਿਵਾਈਸ ਟ੍ਰੀ ਕੰਮ ਕਰਦੇ ਹਨ: ਹੋਰ ਸਿਸਟਮਾਂ ਦੇ ਬੂਟ ਨਹੀਂ ਹੁੰਦੇ।\n\"DTB ਅਤੇ ਸਕ੍ਰੀਨ\" ਵਿੱਚ ਆਪਣੇ ਕੰਸੋਲ ਦਾ ਬ੍ਰਾਂਡ, ਫਿਰ ਮਾਡਲ ਚੁਣੋ।</string>
     <string name="r36_help_zn_black_t">ਮਾਡਲ ਚੁਣਨ ਤੋਂ ਬਾਅਦ ਕਾਲੀ ਸਕ੍ਰੀਨ</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">ਐਪ ਨੂੰ ਕੋਈ ਵੀ Zenith ਡਿਵਾਈਸ ਟ੍ਰੀ ਨਹੀਂ ਮਿਲਦਾ</string>
     <string name="r36_help_zn_none_b">Zenith ਸੂਚੀ ਦੀ ਕੋਈ ਵੀ .dtb ਫ਼ਾਈਲ ਕਾਰਡ ਉੱਤੇ ਨਹੀਂ ਹੈ: ਜਾਂਚੋ ਕਿ ਇਹ ਸੱਚਮੁੱਚ Zenith ਕਾਰਡ ਹੈ, ਨਹੀਂ ਤਾਂ ਇਮੇਜ ਦੁਬਾਰਾ ਲਿਖੋ।</string>
     <string name="r36_help_zn_beta_t">ਗ਼ਲਤੀਆਂ ਜਾਂ ਅਸਥਿਰਤਾ</string>
-    <string name="r36_help_zn_beta_b">Zenith ਬੀਟਾ ਵਿੱਚ ਹੈ। \"ਇੰਸਟਾਲ ਕਰੋ\" ਵਿੱਚ ਬੀਟਾ ਵਰਜਨ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ, ਜੇ ਹੋਵੇ, ਸਭ ਤੋਂ ਨਵਾਂ ਸਥਿਰ ਵਰਜਨ ਮਿਲੇ।</string>
+    <string name="r36_help_zn_beta_b">Zenith ਬੀਟਾ ਵਿੱਚ ਹੈ। \"ਕੰਸੋਲ\" ਵਿੱਚ ਬੀਟਾ ਵਰਜਨ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ, ਜੇ ਹੋਵੇ, ਸਭ ਤੋਂ ਨਵਾਂ ਸਥਿਰ ਵਰਜਨ ਮਿਲੇ।</string>
     <string name="r36_help_pp_image_t">ਕੰਸੋਲ ਬੂਟ ਨਹੀਂ ਹੁੰਦਾ ਜਾਂ ਸਕ੍ਰੀਨ ਕਾਲੀ ਰਹਿੰਦੀ ਹੈ</string>
     <string name="r36_help_pp_image_b">PaperPlane ਵਿੱਚ ਹਰ ਕੰਸੋਲ ਲਈ ਇੱਕ ਇਮੇਜ ਹੈ: ਹੋਰ ਮਾਡਲ ਦੀ ਇਮੇਜ ਬੂਟ ਨਹੀਂ ਹੋਵੇਗੀ। ਆਪਣੇ ਕੰਸੋਲ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਲਿਖੋ।\nਲਿਖਣ ਤੋਂ ਬਾਅਦ ਐਪ ਵਿੱਚ ਸੈੱਟ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ: PaperPlane ਸਕ੍ਰੀਨ ਆਪ ਪਛਾਣਦਾ ਹੈ।</string>
     <string name="r36_help_pp_vol_t">ਇਮੇਜ ਗੁੰਮ ਹੈ ਜਾਂ ਗ਼ਲਤ ਹੈ</string>
     <string name="r36_help_pp_vol_b">ਕੰਸੋਲ ਚਾਲੂ ਕਰਦੇ ਸਮੇਂ \"ਆਵਾਜ਼ ਘਟਾਓ\" ਦਬਾ ਕੇ ਰੱਖੋ।</string>
     <string name="r36_help_pp_beta_t">ਗ਼ਲਤੀਆਂ ਜਾਂ ਅਸਥਿਰਤਾ</string>
-    <string name="r36_help_pp_beta_b">PaperPlane ਬੀਟਾ ਵਿੱਚ ਹੈ। \"ਇੰਸਟਾਲ ਕਰੋ\" ਵਿੱਚ ਬੀਟਾ ਵਰਜਨ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ, ਜੇ ਹੋਵੇ, ਸਭ ਤੋਂ ਨਵਾਂ ਸਥਿਰ ਵਰਜਨ ਮਿਲੇ।</string>
+    <string name="r36_help_pp_beta_b">PaperPlane ਬੀਟਾ ਵਿੱਚ ਹੈ। \"ਕੰਸੋਲ\" ਵਿੱਚ ਬੀਟਾ ਵਰਜਨ ਸਵਿੱਚ ਬੰਦ ਕਰੋ ਤਾਂ ਜੋ, ਜੇ ਹੋਵੇ, ਸਭ ਤੋਂ ਨਵਾਂ ਸਥਿਰ ਵਰਜਨ ਮਿਲੇ।</string>
     <string name="r36_help_x7_chip_t">ਮੇਰੇ R36S ਉੱਤੇ ਬੂਟ ਨਹੀਂ ਹੁੰਦਾ</string>
     <string name="r36_help_x7_chip_b">X7 Game R36SX ਕਲੋਨਾਂ (SF3000 / GB350 ਚਿੱਪ) ਲਈ ਬਣਿਆ ਹੈ, RK3326 ਚਿੱਪ ਵਾਲੇ R36S ਲਈ ਨਹੀਂ। ਆਮ R36S ਉੱਤੇ ਇਹ ਬੂਟ ਨਹੀਂ ਹੋਵੇਗਾ।</string>
     <string name="r36_help_x7_image_t">ਦੋ ਇਮੇਜਾਂ ਵਿੱਚੋਂ ਚੋਣ</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS ਕੰਸੋਲ)</string>
     <string name="r36_mips_intro">TreeFrogUI, Hichip ਦੇ MIPS ਹੈਂਡਹੈਲਡ (R36SX, R36HD, SF3000 ਪਰਿਵਾਰ, GB350) ਲਈ ਇੱਕ ਮੀਨੂ ਹੈ। ਦੋ ਕਦਮ: ਆਪਣੇ ਕੰਸੋਲ ਦਾ ਅਸਲੀ ਕਾਰਡ ਬੈਕਅੱਪ ਬਹਾਲ ਕਰੋ, ਫਿਰ TreeFrogUI ਨੂੰ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਕਰੋ।</string>
-    <string name="r36_mips_not_r36s">RK3326 ਵਾਲੇ R36S ਅਤੇ ਇਸਦੇ ਕਲੋਨਾਂ ਲਈ ਨਹੀਂ ਹੈ: ਉਹ ਇੰਸਟਾਲ ਕਰੋ ਟੈਬ ਵਰਤਦੇ ਹਨ।</string>
+    <string name="r36_mips_not_r36s">RK3326 ਵਾਲੇ R36S ਅਤੇ ਇਸਦੇ ਕਲੋਨਾਂ ਲਈ ਨਹੀਂ ਹੈ: ਉਹ ਕੰਸੋਲ ਟੈਬ ਵਰਤਦੇ ਹਨ।</string>
     <string name="r36_mips_pick">ਆਪਣਾ ਕੰਸੋਲ ਚੁਣੋ</string>
     <string name="r36_mips_loading">ਸੂਚੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</string>
     <string name="r36_mips_load_failed">ਕੰਸੋਲਾਂ ਦੀ ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">ਕੀ ਮੇਰਾ ਕੰਸੋਲ ਸਮਰਥਿਤ ਹੈ?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip ਦੇ MIPS ਹੈਂਡਹੈਲਡ ਲਈ ਹੈ: R36SX, R36HD, SF3000 ਪਰਿਵਾਰ, GB350।\nRK3326 ਵਾਲਾ R36S ਅਤੇ ਉਸ ਦੇ ਕਲੋਨ MIPS ਨਹੀਂ ਹਨ: ਇੰਸਟਾਲ ਕਰੋ ਟੈਬ ਦੇ ਹੋਰ ਸਿਸਟਮ ਵਰਤੋ।\nਜੇ ਤੁਹਾਡਾ ਮਾਡਲ TreeFrogUI ਟੈਬ ਦੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ ਤਾਂ ਇਹ ਟੈਬ ਉਸ ਨੂੰ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ।</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip ਦੇ MIPS ਹੈਂਡਹੈਲਡ ਲਈ ਹੈ: R36SX, R36HD, SF3000 ਪਰਿਵਾਰ, GB350।\nRK3326 ਵਾਲਾ R36S ਅਤੇ ਉਸ ਦੇ ਕਲੋਨ MIPS ਨਹੀਂ ਹਨ: ਕੰਸੋਲ ਟੈਬ ਦੇ ਹੋਰ ਸਿਸਟਮ ਵਰਤੋ।\nਜੇ ਤੁਹਾਡਾ ਮਾਡਲ TreeFrogUI ਟੈਬ ਦੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ ਤਾਂ ਇਹ ਟੈਬ ਉਸ ਨੂੰ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ।</string>
     <string name="r36_help_tf_list_t">ਕੰਸੋਲਾਂ ਦੀ ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੁੰਦੀ</string>
     <string name="r36_help_tf_list_b">ਜਾਂਚੋ ਕਿ ਫ਼ੋਨ ਆਨਲਾਈਨ ਹੈ, ਫਿਰ TreeFrogUI ਟੈਬ ਵਿੱਚ ਤਾਜ਼ਾ ਕਰੋ ਦਬਾਓ।\nਸੂਚੀ GitHub ਉੱਤੇ R36S-MIPS-Assets ਰਿਪੋਜ਼ਟਰੀ ਤੋਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ: ਜੇ GitHub ਬੰਦ ਹੈ ਜਾਂ ਤੁਹਾਡੇ ਨੈੱਟਵਰਕ ਉੱਤੇ ਬਲੌਕ ਹੈ ਤਾਂ ਬਾਅਦ ਵਿੱਚ ਜਾਂ ਕਿਸੇ ਹੋਰ ਕਨੈਕਸ਼ਨ ਨਾਲ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।\nਜੇ ਕੋਈ ਗਲਤੀ ਸੁਨੇਹਾ ਆਵੇ ਤਾਂ ਉਸ ਨੂੰ ਆਪਣੀ ਰਿਪੋਰਟ ਵਿੱਚ ਕਾਪੀ ਕਰੋ।</string>
     <string name="r36_help_tf_boot_t">ਬੈਕਅੱਪ ਤੋਂ ਬਾਅਦ ਕੰਸੋਲ ਚਾਲੂ ਨਹੀਂ ਹੁੰਦਾ</string>

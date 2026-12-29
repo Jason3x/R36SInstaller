@@ -108,7 +108,7 @@ private fun OsStep(vm: MainViewModel) {
     var tree by remember(fam) { mutableStateOf(false) }
     val treeTint = Color(0xFF3FA34D)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        StepHeader(1, stringResource(R.string.r36_choose_system))
+        StepHeader(2, stringResource(R.string.r36_choose_system))
         if (tree) HeroCard("TreeFrogUI", stringResource(R.string.r36_mips_intro), "tzubertowski/TreeFrogUI", stringResource(R.string.r36_selected), treeTint)
         else HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
         Muted(stringResource(R.string.r36_change_system))
@@ -138,7 +138,7 @@ private fun ImageStep(vm: MainViewModel) {
     val os = vm.os ?: return
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickLocal) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StepHeader(2, stringResource(R.string.r36_choose_image, os.displayName))
+        StepHeader(3, stringResource(R.string.r36_choose_image, os.displayName))
         if (os == OsTarget.ROCKNIX) Notice(stringResource(R.string.r36_rocknix_ab_hint), Palette.Warn)
         if (os.includePrereleases) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(if (os.betaLabel) R.string.r36_show_beta else R.string.r36_show_prereleases), color = Palette.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
@@ -189,7 +189,7 @@ private fun ImageStep(vm: MainViewModel) {
 private fun CardStep(vm: MainViewModel) {
     val src = vm.source ?: return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StepHeader(3, stringResource(R.string.r36_choose_card))
+        StepHeader(4, stringResource(R.string.r36_choose_card))
         Card {
             Muted(stringResource(R.string.r36_image))
             Text(src.name, color = Palette.Text, fontWeight = FontWeight.SemiBold)
@@ -227,7 +227,7 @@ private fun WorkingStep(vm: MainViewModel) {
         Phase.VERIFY -> R.string.r36_phase_verify
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        StepHeader(4, stringResource(label))
+        StepHeader(5, stringResource(label))
         WriteAnimation(Modifier.align(Alignment.CenterHorizontally))
         Muted(stringResource(R.string.r36_prepare_hint))
         Card {
@@ -269,7 +269,7 @@ private fun StatusIcon(res: Int, color: Color, title: String) {
 @Composable
 private fun DoneStep(vm: MainViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        StepHeader(5, stringResource(R.string.r36_done_title))
+        StepHeader(6, stringResource(R.string.r36_done_title))
         StatusIcon(R.drawable.ic_written_to_usb, Palette.Accent, stringResource(R.string.r36_done_title))
         if (vm.os == OsTarget.ROCKNIX) {
             // ROCKNIX picks its device tree by itself: nothing to do, the panel is only for some screens

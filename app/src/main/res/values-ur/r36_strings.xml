@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">انسٹال کریں</string>
+    <string name="r36_tab_install">کنسولز</string>
     <string name="r36_tab_dtb">DTB اور اسکرین</string>
     <string name="r36_tab_about">تعارف</string>
     <string name="r36_os_arkos4clone">اصل R36S، کلون اور کئی RK3326 ہینڈ ہیلڈز کے لیے ArkOS (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">ایپ کہتی ہے کہ کارڈ کسی اور کنسول کے لیے بنا ہے</string>
     <string name="r36_help_zy_console_b">ZyperOS کارڈ پر اس کے کنسول کا نام ہوتا ہے (R36SBOOT، PX2BOOT، BRICKBOOT، SMARTBOOT)۔ R36S کے علاوہ دوسرے کنسولز کے پینل اور بوٹ فائلیں مختلف ہوتی ہیں۔\nR36S کے لیے اس کی جگہ R36S امیج لکھیں۔</string>
     <string name="r36_help_zy_pre_t">غلطیاں یا عدم استحکام</string>
-    <string name="r36_help_zy_pre_b">\"انسٹال کریں\" میں پری ریلیز سوئچ بند کریں تاکہ تازہ ترین حتمی ورژن ملے: پری ریلیز ورژن غیر مستحکم ہو سکتے ہیں۔</string>
+    <string name="r36_help_zy_pre_b">\"کنسولز\" میں پری ریلیز سوئچ بند کریں تاکہ تازہ ترین حتمی ورژن ملے: پری ریلیز ورژن غیر مستحکم ہو سکتے ہیں۔</string>
     <string name="r36_help_zn_boot_t">کنسول بوٹ نہیں ہوتا</string>
     <string name="r36_help_zn_boot_b">Zenith R36 Ultra کے ڈیوائس ٹری سے بوٹ ہوتا ہے۔ صرف Zenith کے لیے بنے ڈیوائس ٹری کام کرتے ہیں: دوسرے سسٹمز کے بوٹ نہیں ہوتے۔\n\"DTB اور اسکرین\" میں اپنے کنسول کا برانڈ، پھر ماڈل منتخب کریں۔</string>
     <string name="r36_help_zn_black_t">ماڈل منتخب کرنے کے بعد سیاہ اسکرین</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">ایپ کو Zenith کا کوئی ڈیوائس ٹری نہیں ملتا</string>
     <string name="r36_help_zn_none_b">Zenith فہرست کی کوئی بھی ‎.dtb‎ فائل کارڈ پر نہیں ہے: تصدیق کریں کہ یہ واقعی Zenith کارڈ ہے، ورنہ امیج دوبارہ لکھیں۔</string>
     <string name="r36_help_zn_beta_t">غلطیاں یا عدم استحکام</string>
-    <string name="r36_help_zn_beta_b">Zenith بیٹا میں ہے۔ \"انسٹال کریں\" میں بیٹا ورژن کا سوئچ بند کریں تاکہ، اگر موجود ہو، تازہ ترین مستحکم ورژن ملے۔</string>
+    <string name="r36_help_zn_beta_b">Zenith بیٹا میں ہے۔ \"کنسولز\" میں بیٹا ورژن کا سوئچ بند کریں تاکہ، اگر موجود ہو، تازہ ترین مستحکم ورژن ملے۔</string>
     <string name="r36_help_pp_image_t">کنسول بوٹ نہیں ہوتا یا اسکرین سیاہ رہتی ہے</string>
     <string name="r36_help_pp_image_b">PaperPlane کا ہر کنسول کے لیے ایک امیج ہے: دوسرے ماڈل کا امیج بوٹ نہیں ہوگا۔ اپنے کنسول کے لیے موزوں امیج لکھیں۔\nلکھنے کے بعد ایپ میں کچھ ترتیب دینے کو نہیں: PaperPlane اسکرین خود پہچانتا ہے۔</string>
     <string name="r36_help_pp_vol_t">امیج غائب یا غلط ہے</string>
     <string name="r36_help_pp_vol_b">کنسول چلاتے وقت \"آواز کم\" دبائے رکھیں۔</string>
     <string name="r36_help_pp_beta_t">غلطیاں یا عدم استحکام</string>
-    <string name="r36_help_pp_beta_b">PaperPlane بیٹا میں ہے۔ \"انسٹال کریں\" میں بیٹا ورژن کا سوئچ بند کریں تاکہ، اگر موجود ہو، تازہ ترین مستحکم ورژن ملے۔</string>
+    <string name="r36_help_pp_beta_b">PaperPlane بیٹا میں ہے۔ \"کنسولز\" میں بیٹا ورژن کا سوئچ بند کریں تاکہ، اگر موجود ہو، تازہ ترین مستحکم ورژن ملے۔</string>
     <string name="r36_help_x7_chip_t">میرے R36S پر بوٹ نہیں ہوتا</string>
     <string name="r36_help_x7_chip_b">X7 Game R36SX کلونز (SF3000 / GB350 چپ) کے لیے بنا ہے، RK3326 چپ والے R36S کے لیے نہیں۔ عام R36S پر یہ بوٹ نہیں ہوگا۔</string>
     <string name="r36_help_x7_image_t">دو امیجز میں سے انتخاب</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS کنسولز)</string>
     <string name="r36_mips_intro">TreeFrogUI، Hichip کے MIPS ہینڈ ہیلڈ کنسولز کے لیے ایک مینو ہے: R36SX، R36HD، SF3000 فیملی، GB350۔ دو مراحل: اپنے کنسول کے کارڈ کا اصل بیک اپ بحال کریں، پھر TreeFrogUI کو کارڈ پر کاپی کریں۔</string>
-    <string name="r36_mips_not_r36s">یہ RK3326 والے R36S اور اس کے کلونز کے لیے نہیں ہے: وہ انسٹال کریں ٹیب استعمال کرتے ہیں۔</string>
+    <string name="r36_mips_not_r36s">یہ RK3326 والے R36S اور اس کے کلونز کے لیے نہیں ہے: وہ کنسولز ٹیب استعمال کرتے ہیں۔</string>
     <string name="r36_mips_pick">اپنا کنسول منتخب کریں</string>
     <string name="r36_mips_loading">فہرست لوڈ ہو رہی ہے…</string>
     <string name="r36_mips_load_failed">کنسولز کی فہرست نہیں پڑھی جا سکی</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">دوبارہ شروع کریں</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">کیا میرا کنسول سپورٹڈ ہے؟</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip کے MIPS ہینڈ ہیلڈ کے لیے ہے: R36SX، R36HD، SF3000 فیملی، GB350۔\nRK3326 والا R36S اور اس کے کلون MIPS نہیں ہیں: انسٹال کریں ٹیب کے دوسرے سسٹم استعمال کریں۔\nاگر آپ کا ماڈل TreeFrogUI ٹیب کی فہرست میں نہیں ہے تو یہ ٹیب اسے سپورٹ نہیں کرتا۔</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip کے MIPS ہینڈ ہیلڈ کے لیے ہے: R36SX، R36HD، SF3000 فیملی، GB350۔\nRK3326 والا R36S اور اس کے کلون MIPS نہیں ہیں: کنسولز ٹیب کے دوسرے سسٹم استعمال کریں۔\nاگر آپ کا ماڈل TreeFrogUI ٹیب کی فہرست میں نہیں ہے تو یہ ٹیب اسے سپورٹ نہیں کرتا۔</string>
     <string name="r36_help_tf_list_t">کنسولز کی فہرست لوڈ نہیں ہوتی</string>
     <string name="r36_help_tf_list_b">دیکھیں کہ فون آن لائن ہے، پھر TreeFrogUI ٹیب میں ریفریش کریں دبائیں۔\nفہرست GitHub پر R36S-MIPS-Assets ریپوزٹری سے پڑھی جاتی ہے: اگر GitHub بند ہے یا آپ کے نیٹ ورک پر بلاک ہے تو بعد میں یا کسی اور کنکشن سے دوبارہ کوشش کریں۔\nاگر کوئی خرابی کا پیغام آئے تو اسے اپنی رپورٹ میں کاپی کر دیں۔</string>
     <string name="r36_help_tf_boot_t">بیک اپ کے بعد کنسول شروع نہیں ہوتا</string>

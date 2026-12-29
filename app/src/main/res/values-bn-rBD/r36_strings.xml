@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">ইনস্টল</string>
+    <string name="r36_tab_install">কনসোল</string>
     <string name="r36_tab_dtb">DTB ও স্ক্রিন</string>
     <string name="r36_tab_about">সম্পর্কে</string>
     <string name="r36_os_arkos4clone">আসল R36S, ক্লোন এবং বহু RK3326 হ্যান্ডহেল্ডের জন্য ArkOS (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">অ্যাপ বলছে কার্ডটি অন্য কনসোলের জন্য তৈরি</string>
     <string name="r36_help_zy_console_b">ZyperOS কার্ডে তার কনসোলের নাম থাকে (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT)। R36S ছাড়া অন্য কনসোলের প্যানেল ও বুট ফাইল আলাদা।\nR36S-এর জন্য তার বদলে R36S ইমেজ লিখুন।</string>
     <string name="r36_help_zy_pre_t">ত্রুটি বা অস্থিরতা</string>
-    <string name="r36_help_zy_pre_b">\"ইনস্টল\"-এ প্রি-রিলিজ সুইচ বন্ধ করুন, যাতে সর্বশেষ চূড়ান্ত সংস্করণ পান: প্রি-রিলিজ সংস্করণ অস্থির হতে পারে।</string>
+    <string name="r36_help_zy_pre_b">\"কনসোল\"-এ প্রি-রিলিজ সুইচ বন্ধ করুন, যাতে সর্বশেষ চূড়ান্ত সংস্করণ পান: প্রি-রিলিজ সংস্করণ অস্থির হতে পারে।</string>
     <string name="r36_help_zn_boot_t">কনসোল বুট হয় না</string>
     <string name="r36_help_zn_boot_b">Zenith R36 Ultra-র ডিভাইস ট্রি দিয়ে বুট হয়। শুধু Zenith-এর জন্য তৈরি ডিভাইস ট্রি কাজ করে: অন্য সিস্টেমের গুলো বুট হয় না।\n\"DTB ও স্ক্রিন\"-এ আপনার কনসোলের ব্র্যান্ড, তারপর মডেল বেছে নিন।</string>
     <string name="r36_help_zn_black_t">মডেল বাছাইয়ের পর কালো স্ক্রিন</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">অ্যাপ কোনো Zenith ডিভাইস ট্রি খুঁজে পাচ্ছে না</string>
     <string name="r36_help_zn_none_b">Zenith তালিকার কোনো .dtb ফাইল কার্ডে নেই: নিশ্চিত করুন এটি সত্যিই Zenith কার্ড, নইলে ইমেজ আবার লিখুন।</string>
     <string name="r36_help_zn_beta_t">ত্রুটি বা অস্থিরতা</string>
-    <string name="r36_help_zn_beta_b">Zenith বিটা পর্যায়ে আছে। \"ইনস্টল\"-এ বিটা সংস্করণের সুইচ বন্ধ করুন, যাতে (থাকলে) সর্বশেষ স্থিতিশীল সংস্করণ পান।</string>
+    <string name="r36_help_zn_beta_b">Zenith বিটা পর্যায়ে আছে। \"কনসোল\"-এ বিটা সংস্করণের সুইচ বন্ধ করুন, যাতে (থাকলে) সর্বশেষ স্থিতিশীল সংস্করণ পান।</string>
     <string name="r36_help_pp_image_t">কনসোল বুট হয় না বা স্ক্রিন কালো থাকে</string>
     <string name="r36_help_pp_image_b">PaperPlane-এ প্রতি কনসোলের জন্য একটি ইমেজ আছে: অন্য মডেলের ইমেজ বুট হবে না। আপনার কনসোলের জন্য উপযুক্তটি লিখুন।\nলেখার পর অ্যাপে কিছু সেট করার নেই: PaperPlane স্ক্রিন নিজেই শনাক্ত করে।</string>
     <string name="r36_help_pp_vol_t">ইমেজ নেই বা ভুল</string>
     <string name="r36_help_pp_vol_b">কনসোল চালু করার সময় \"ভলিউম কমানো\" চেপে ধরে রাখুন।</string>
     <string name="r36_help_pp_beta_t">ত্রুটি বা অস্থিরতা</string>
-    <string name="r36_help_pp_beta_b">PaperPlane বিটা পর্যায়ে আছে। \"ইনস্টল\"-এ বিটা সংস্করণের সুইচ বন্ধ করুন, যাতে (থাকলে) সর্বশেষ স্থিতিশীল সংস্করণ পান।</string>
+    <string name="r36_help_pp_beta_b">PaperPlane বিটা পর্যায়ে আছে। \"কনসোল\"-এ বিটা সংস্করণের সুইচ বন্ধ করুন, যাতে (থাকলে) সর্বশেষ স্থিতিশীল সংস্করণ পান।</string>
     <string name="r36_help_x7_chip_t">আমার R36S-এ বুট হয় না</string>
     <string name="r36_help_x7_chip_b">X7 Game R36SX ক্লোনের (SF3000 / GB350 চিপ) জন্য তৈরি, RK3326 চিপের R36S-এর জন্য নয়। সাধারণ R36S-এ এটি বুট হবে না।</string>
     <string name="r36_help_x7_image_t">দুটি ইমেজের মধ্যে বাছাই</string>
@@ -225,7 +225,7 @@
     <string name="r36_help_an_black_b">\"DTB ও স্ক্রিন\"-এ কনসোলের অন্য প্রোফাইল বেছে নিন। \"পরীক্ষামূলক\" চিহ্নিত প্রোফাইল কালো স্ক্রিন দিতে পারে।</string>
     <string name="r36_help_an_updates_t">হটফিক্স এবং কার্নেল আপডেট উপলব্ধ নয়</string>
     <string name="r36_help_an_updates_b">এগুলোর জন্য ২২ অক্টোবর ২০২৬ বা নতুন andr36oid দরকার (কার্ডে andr36oid-build.txt ফাইল থাকতে হবে) এবং ডিভাইসে ইন্টারনেট সংযোগ লাগবে।\nনইলে সর্বশেষ ইমেজ দিয়ে কার্ড আবার লিখুন।</string>
-    <string name="r36_help_an_hotfix_t">আমি হটফিক্স ইনস্টল করেছি, কিন্তু কিছু বদলায়নি</string>
+    <string name="r36_help_an_hotfix_t">আমি হটফিক্স কনসোল করেছি, কিন্তু কিছু বদলায়নি</string>
     <string name="r36_help_an_hotfix_b">হটফিক্স কার্ডে কপি হয়, কিন্তু কনসোল পরের বুটে সেগুলো প্রয়োগ করে: কার্ড কনসোলে লাগান এবং চালু করুন।</string>
     <string name="r36_help_an_kernel_t">সবকিছু না হারিয়ে কার্নেল আপডেট করা</string>
     <string name="r36_help_an_kernel_b">আপডেট BOOT-এর কার্নেল বদলায় এবং আপনার অ্যাপ, সেটিংস, ব্যাকআপ ও গেম রেখে দেয়।</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS কনসোল)</string>
     <string name="r36_mips_intro">TreeFrogUI হলো Hichip-এর MIPS হ্যান্ডহেল্ডের (R36SX, R36HD, SF3000 পরিবার, GB350) জন্য একটি মেনু। দুটি ধাপ: আপনার কনসোলের মূল কার্ড ব্যাকআপ পুনরুদ্ধার করুন, তারপর TreeFrogUI কার্ডে কপি করুন।</string>
-    <string name="r36_mips_not_r36s">RK3326-এর R36S ও তার ক্লোনের জন্য নয়: সেগুলো ইনস্টল ট্যাব ব্যবহার করে।</string>
+    <string name="r36_mips_not_r36s">RK3326-এর R36S ও তার ক্লোনের জন্য নয়: সেগুলো কনসোল ট্যাব ব্যবহার করে।</string>
     <string name="r36_mips_pick">আপনার কনসোল বেছে নিন</string>
     <string name="r36_mips_loading">তালিকা লোড হচ্ছে…</string>
     <string name="r36_mips_load_failed">কনসোলের তালিকা পড়া যায়নি</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">আবার শুরু করুন</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">আমার কনসোল কি সমর্থিত?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip-এর MIPS হ্যান্ডহেল্ডের জন্য: R36SX, R36HD, SF3000 পরিবার, GB350।\nRK3326-ভিত্তিক R36S এবং তার ক্লোনগুলো MIPS নয়: ইনস্টল ট্যাবের অন্য সিস্টেমগুলো ব্যবহার করুন।\nআপনার মডেল TreeFrogUI ট্যাবের তালিকায় না থাকলে এই ট্যাব সেটি সমর্থন করে না।</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip-এর MIPS হ্যান্ডহেল্ডের জন্য: R36SX, R36HD, SF3000 পরিবার, GB350।\nRK3326-ভিত্তিক R36S এবং তার ক্লোনগুলো MIPS নয়: কনসোল ট্যাবের অন্য সিস্টেমগুলো ব্যবহার করুন।\nআপনার মডেল TreeFrogUI ট্যাবের তালিকায় না থাকলে এই ট্যাব সেটি সমর্থন করে না।</string>
     <string name="r36_help_tf_list_t">কনসোলের তালিকা লোড হচ্ছে না</string>
     <string name="r36_help_tf_list_b">ফোন অনলাইনে আছে কিনা দেখুন, তারপর TreeFrogUI ট্যাবে রিফ্রেশ চাপুন।\nতালিকাটি GitHub-এর R36S-MIPS-Assets রিপোজিটরি থেকে পড়া হয়: GitHub বন্ধ থাকলে বা আপনার নেটওয়ার্কে ব্লক থাকলে পরে বা অন্য সংযোগে আবার চেষ্টা করুন।\nকোনো ত্রুটির বার্তা এলে সেটি আপনার রিপোর্টে কপি করুন।</string>
     <string name="r36_help_tf_boot_t">ব্যাকআপের পর কনসোল চালু হচ্ছে না</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">কপি জানায় একটি ফাইল খুব বড়</string>
     <string name="r36_help_tf_big_b">ফোন প্রতিটি ফাইল তার মেমরির মাধ্যমে কপি করে এবং ৯৬ MB-র বেশি ফাইল প্রত্যাখ্যান করে। তখন আপনার মডেলের বুট ফাইল কপি হয় না।\nএর বদলে কম্পিউটার থেকে TreeFrogUI-এর ইনস্টল গাইড অনুসরণ করে ইনস্টল করুন (সম্পর্কে-এ লিংক আছে)।\nকোন ফাইল ছিল তা লিখে রাখুন।</string>
     <string name="r36_help_tf_games_t">গেম দেখা যায় না বা চালু হয় না</string>
-    <string name="r36_help_tf_games_b">প্রতিটি ROM roms/-এর সংশ্লিষ্ট ফোল্ডারে রাখুন (যেমন roms/GBA/)।\nকিছু সিস্টেমে BIOS ফাইল লাগে, যা সঙ্গে দেওয়া হয় না: আপনাকে নিজে যোগ করতে হবে।\nমেনুতে পুরো একটি সিস্টেম না থাকলে তার ফোল্ডারের নাম TreeFrogUI-এর ইনস্টল গাইডের সঙ্গে মিলিয়ে দেখুন।</string>
+    <string name="r36_help_tf_games_b">প্রতিটি ROM roms/-এর সংশ্লিষ্ট ফোল্ডারে রাখুন (যেমন roms/GBA/)।\nকিছু সিস্টেমে BIOS ফাইল লাগে, যা সঙ্গে দেওয়া হয় না: আপনাকে নিজে যোগ করতে হবে।\nমেনুতে পুরো একটি সিস্টেম না থাকলে তার ফোল্ডারের নাম TreeFrogUI-এর কনসোল গাইডের সঙ্গে মিলিয়ে দেখুন।</string>
     <!-- Console families -->
     <string name="r36_fam_title">আপনার কোন কনসোল আছে?</string>
     <string name="r36_fam_rk">R36S ও ক্লোন (RK3326)</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Instalace</string>
+    <string name="r36_tab_install">Konzole</string>
     <string name="r36_tab_dtb">DTB a displej</string>
     <string name="r36_tab_about">O aplikaci</string>
     <string name="r36_os_arkos4clone">ArkOS pro originální R36S, klony a mnoho konzolí RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">Aplikace říká, že karta je vyrobena pro jinou konzoli</string>
     <string name="r36_help_zy_console_b">Karta ZyperOS nese jméno své konzole (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). Jiné konzole než R36S mají jiné panely a jiné spouštěcí soubory.\nPro R36S zapište místo toho obraz R36S.</string>
     <string name="r36_help_zy_pre_t">Chyby nebo nestabilita</string>
-    <string name="r36_help_zy_pre_b">V \"Instalace\" vypněte přepínač předběžných verzí, abyste dostali poslední finální verzi: předběžné verze mohou být nestabilní.</string>
+    <string name="r36_help_zy_pre_b">V \"Konzole\" vypněte přepínač předběžných verzí, abyste dostali poslední finální verzi: předběžné verze mohou být nestabilní.</string>
     <string name="r36_help_zn_boot_t">Konzole nestartuje</string>
     <string name="r36_help_zn_boot_b">Zenith startuje s device tree konzole R36 Ultra. Fungují jen device tree vytvořené pro Zenith: ty z jiných systémů nenastartují.\nV \"DTB a displej\" vyberte značku své konzole a pak její model.</string>
     <string name="r36_help_zn_black_t">Černá obrazovka po výběru modelu</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">Aplikace nenajde žádný device tree Zenith</string>
     <string name="r36_help_zn_none_b">Na kartě není žádný soubor .dtb ze seznamu Zenith: ověřte, že jde opravdu o kartu Zenith, jinak zapište obraz znovu.</string>
     <string name="r36_help_zn_beta_t">Chyby nebo nestabilita</string>
-    <string name="r36_help_zn_beta_b">Zenith je v beta verzi. V \"Instalace\" vypněte přepínač beta verzí, abyste dostali poslední stabilní verzi, pokud existuje.</string>
+    <string name="r36_help_zn_beta_b">Zenith je v beta verzi. V \"Konzole\" vypněte přepínač beta verzí, abyste dostali poslední stabilní verzi, pokud existuje.</string>
     <string name="r36_help_pp_image_t">Konzole nestartuje nebo obrazovka zůstává černá</string>
     <string name="r36_help_pp_image_b">PaperPlane má jeden obraz na konzoli: obraz jiného modelu nenastartuje. Zapište ten pro svou konzoli.\nPo zápisu není v aplikaci co nastavovat: PaperPlane displej pozná sám.</string>
     <string name="r36_help_pp_vol_t">Obraz chybí nebo je špatný</string>
     <string name="r36_help_pp_vol_b">Při zapínání konzole podržte Hlasitost dolů.</string>
     <string name="r36_help_pp_beta_t">Chyby nebo nestabilita</string>
-    <string name="r36_help_pp_beta_b">PaperPlane je v beta verzi. V \"Instalace\" vypněte přepínač beta verzí, abyste dostali poslední stabilní verzi, pokud existuje.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane je v beta verzi. V \"Konzole\" vypněte přepínač beta verzí, abyste dostali poslední stabilní verzi, pokud existuje.</string>
     <string name="r36_help_x7_chip_t">Na mé R36S nestartuje</string>
     <string name="r36_help_x7_chip_b">X7 Game je vyroben pro klony R36SX (čip SF3000 / GB350), ne pro R36S s čipem RK3326. Na běžné R36S nenastartuje.</string>
     <string name="r36_help_x7_image_t">Výběr mezi dvěma obrazy</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (konzole MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI je menu pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350. Dva kroky: obnov původní zálohu karty své konzole a pak zkopíruj TreeFrogUI na kartu.</string>
-    <string name="r36_mips_not_r36s">Ne pro R36S s RK3326 a její klony: ty používají záložku Instalace.</string>
+    <string name="r36_mips_not_r36s">Ne pro R36S s RK3326 a její klony: ty používají záložku Konzole.</string>
     <string name="r36_mips_pick">Vyber svou konzoli</string>
     <string name="r36_mips_loading">Načítání seznamu…</string>
     <string name="r36_mips_load_failed">Seznam konzolí se nepodařilo načíst</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Začít znovu</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Je moje konzole podporována?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI je pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350.\nR36S s RK3326 a její klony nejsou MIPS: použij ostatní systémy na záložce Instalace.\nPokud tvůj model není v seznamu na záložce TreeFrogUI, tato záložka ho nepodporuje.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI je pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350.\nR36S s RK3326 a její klony nejsou MIPS: použij ostatní systémy na záložce Konzole.\nPokud tvůj model není v seznamu na záložce TreeFrogUI, tato záložka ho nepodporuje.</string>
     <string name="r36_help_tf_list_t">Seznam konzolí se nenačte</string>
     <string name="r36_help_tf_list_b">Zkontroluj, že je telefon online, a klepni na Obnovit na záložce TreeFrogUI.\nSeznam se čte z repozitáře R36S-MIPS-Assets na GitHubu: pokud GitHub nefunguje nebo je ve tvé síti blokován, zkus to později nebo přes jiné připojení.\nPokud se zobrazí chybová zpráva, zkopíruj ji do svého hlášení.</string>
     <string name="r36_help_tf_boot_t">Konzole po záloze nenaběhne</string>

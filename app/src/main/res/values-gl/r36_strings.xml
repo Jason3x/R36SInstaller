@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">Instalar</string>
+    <string name="r36_tab_install">Consolas</string>
     <string name="r36_tab_dtb">DTB e pantalla</string>
     <string name="r36_tab_about">Acerca de</string>
     <string name="r36_os_arkos4clone">ArkOS para a R36S orixinal, clons e moitas portátiles RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">A aplicación di que a tarxeta é para outra consola</string>
     <string name="r36_help_zy_console_b">Unha tarxeta ZyperOS leva o nome da súa consola (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). As consolas distintas da R36S teñen outros paneis e outros ficheiros de arranque.\nPara a R36S, escribe a imaxe da R36S no seu lugar.</string>
     <string name="r36_help_zy_pre_t">Erros ou inestabilidade</string>
-    <string name="r36_help_zy_pre_b">En «Instalar», desactiva o interruptor de versións preliminares para obter a última versión final: as versións preliminares poden ser inestables.</string>
+    <string name="r36_help_zy_pre_b">En «Consolas», desactiva o interruptor de versións preliminares para obter a última versión final: as versións preliminares poden ser inestables.</string>
     <string name="r36_help_zn_boot_t">A consola non arrinca</string>
     <string name="r36_help_zn_boot_b">Zenith arrinca coa árbore de dispositivos da R36 Ultra. Só funcionan as árbores de dispositivos feitas para Zenith: as doutros sistemas non arrincan.\nEn «DTB e pantalla», escolle a marca da túa consola e despois o modelo.</string>
     <string name="r36_help_zn_black_t">Pantalla negra despois de escoller o modelo</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">A aplicación non atopa ningunha árbore de dispositivos de Zenith</string>
     <string name="r36_help_zn_none_b">Ningún dos ficheiros .dtb da lista de Zenith está na tarxeta: comproba que sexa realmente unha tarxeta Zenith, se non volve escribir a imaxe.</string>
     <string name="r36_help_zn_beta_t">Erros ou inestabilidade</string>
-    <string name="r36_help_zn_beta_b">Zenith está en beta. En «Instalar», desactiva o interruptor de versións beta para obter a última versión estable, se a hai.</string>
+    <string name="r36_help_zn_beta_b">Zenith está en beta. En «Consolas», desactiva o interruptor de versións beta para obter a última versión estable, se a hai.</string>
     <string name="r36_help_pp_image_t">A consola non arrinca ou a pantalla segue negra</string>
     <string name="r36_help_pp_image_b">PaperPlane ten unha imaxe por consola: a imaxe doutro modelo non arrinca. Escribe a que corresponde á túa consola.\nDespois de escribir non hai nada que configurar na aplicación: PaperPlane detecta a pantalla el mesmo.</string>
     <string name="r36_help_pp_vol_t">Falta a imaxe ou é incorrecta</string>
     <string name="r36_help_pp_vol_b">Mantén premido «Volume abaixo» ao acender a consola.</string>
     <string name="r36_help_pp_beta_t">Erros ou inestabilidade</string>
-    <string name="r36_help_pp_beta_b">PaperPlane está en beta. En «Instalar», desactiva o interruptor de versións beta para obter a última versión estable, se a hai.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane está en beta. En «Consolas», desactiva o interruptor de versións beta para obter a última versión estable, se a hai.</string>
     <string name="r36_help_x7_chip_t">Non arrinca na miña R36S</string>
     <string name="r36_help_x7_chip_b">X7 Game está feito para os clons R36SX (chip SF3000 / GB350), non para a R36S co chip RK3326. Nunha R36S normal non arrinca.</string>
     <string name="r36_help_x7_image_t">Escoller entre as dúas imaxes</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (consolas MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI é un menú para consolas portátiles MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350. Dous pasos: restaura a copia de seguridade orixinal da tarxeta da consola e logo copia TreeFrogUI na tarxeta.</string>
-    <string name="r36_mips_not_r36s">Non é para a R36S RK3326 nin os seus clons: usan a lapela Instalar.</string>
+    <string name="r36_mips_not_r36s">Non é para a R36S RK3326 nin os seus clons: usan a lapela Consolas.</string>
     <string name="r36_mips_pick">Escolle a túa consola</string>
     <string name="r36_mips_loading">Cargando a lista…</string>
     <string name="r36_mips_load_failed">Non se puido ler a lista de consolas</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">Comezar de novo</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">A miña consola é compatible?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI é para consolas portátiles MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350.\nA R36S RK3326 e os seus clons non son MIPS: usa os outros sistemas da lapela Instalar.\nSe o teu modelo non está na lista da lapela TreeFrogUI, esta lapela non o admite.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI é para consolas portátiles MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350.\nA R36S RK3326 e os seus clons non son MIPS: usa os outros sistemas da lapela Consolas.\nSe o teu modelo non está na lista da lapela TreeFrogUI, esta lapela non o admite.</string>
     <string name="r36_help_tf_list_t">A lista de consolas non se carga</string>
     <string name="r36_help_tf_list_b">Comproba que o teléfono ten conexión e toca Actualizar na lapela TreeFrogUI.\nA lista lese do repositorio R36S-MIPS-Assets en GitHub: se GitHub non funciona ou está bloqueado na túa rede, tenta de novo máis tarde ou con outra conexión.\nSe aparece unha mensaxe de erro, cópiaa no teu informe.</string>
     <string name="r36_help_tf_boot_t">A consola non arranca despois da copia</string>

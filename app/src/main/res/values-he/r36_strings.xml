@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">התקנה</string>
+    <string name="r36_tab_install">קונסולות</string>
     <string name="r36_tab_dtb">DTB ומסך</string>
     <string name="r36_tab_about">אודות</string>
     <string name="r36_os_arkos4clone">ArkOS ל-R36S המקורי, לשכפולים ולמכשירי כף יד רבים עם RK3326 (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">האפליקציה אומרת שהכרטיס נוצר לקונסולה אחרת</string>
     <string name="r36_help_zy_console_b">כרטיס ZyperOS נושא את שם הקונסולה שלו (R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). לקונסולות שאינן R36S יש פאנלים וקבצי אתחול אחרים.\nעבור R36S כתבו במקום זאת את תמונת R36S.</string>
     <string name="r36_help_zy_pre_t">שגיאות או חוסר יציבות</string>
-    <string name="r36_help_zy_pre_b">תחת \"התקנה\" כבו את מתג גרסאות הטרום־פרסום כדי לקבל את הגרסה הסופית האחרונה: גרסאות טרום־פרסום עשויות להיות לא יציבות.</string>
+    <string name="r36_help_zy_pre_b">תחת \"קונסולות\" כבו את מתג גרסאות הטרום־פרסום כדי לקבל את הגרסה הסופית האחרונה: גרסאות טרום־פרסום עשויות להיות לא יציבות.</string>
     <string name="r36_help_zn_boot_t">הקונסולה לא עולה</string>
     <string name="r36_help_zn_boot_b">Zenith עולה עם עץ ההתקנים של R36 Ultra. רק עצי התקנים שנוצרו עבור Zenith עובדים: אלה של מערכות אחרות לא עולים.\nתחת \"DTB ומסך\" בחרו את המותג של הקונסולה ואז את הדגם.</string>
     <string name="r36_help_zn_black_t">מסך שחור אחרי בחירת הדגם</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">האפליקציה לא מוצאת אף עץ התקנים של Zenith</string>
     <string name="r36_help_zn_none_b">אף קובץ ‎.dtb‎ מרשימת Zenith אינו בכרטיס: ודאו שזה אכן כרטיס Zenith, אחרת כתבו את התמונה מחדש.</string>
     <string name="r36_help_zn_beta_t">שגיאות או חוסר יציבות</string>
-    <string name="r36_help_zn_beta_b">Zenith בשלב בטא. תחת \"התקנה\" כבו את מתג גרסאות הבטא כדי לקבל את הגרסה היציבה האחרונה, אם יש.</string>
+    <string name="r36_help_zn_beta_b">Zenith בשלב בטא. תחת \"קונסולות\" כבו את מתג גרסאות הבטא כדי לקבל את הגרסה היציבה האחרונה, אם יש.</string>
     <string name="r36_help_pp_image_t">הקונסולה לא עולה או שהמסך נשאר שחור</string>
     <string name="r36_help_pp_image_b">ל־PaperPlane תמונה אחת לכל קונסולה: תמונה של דגם אחר לא תעלה. כתבו את זו שמתאימה לקונסולה שלכם.\nאחרי הכתיבה אין מה להגדיר באפליקציה: PaperPlane מזהה את המסך בעצמו.</string>
     <string name="r36_help_pp_vol_t">התמונה חסרה או שגויה</string>
     <string name="r36_help_pp_vol_b">החזיקו לחוץ \"הנמכת עוצמה\" בהדלקת הקונסולה.</string>
     <string name="r36_help_pp_beta_t">שגיאות או חוסר יציבות</string>
-    <string name="r36_help_pp_beta_b">PaperPlane בשלב בטא. תחת \"התקנה\" כבו את מתג גרסאות הבטא כדי לקבל את הגרסה היציבה האחרונה, אם יש.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane בשלב בטא. תחת \"קונסולות\" כבו את מתג גרסאות הבטא כדי לקבל את הגרסה היציבה האחרונה, אם יש.</string>
     <string name="r36_help_x7_chip_t">לא עולה ב־R36S שלי</string>
     <string name="r36_help_x7_chip_b">X7 Game נוצר לשכפולי R36SX (שבב SF3000 / GB350), לא ל־R36S עם שבב RK3326. ב־R36S רגיל הוא לא יעלה.</string>
     <string name="r36_help_x7_image_t">בחירה בין שתי התמונות</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (קונסולות MIPS)</string>
     <string name="r36_mips_intro">TreeFrogUI הוא תפריט לקונסולות כף יד MIPS של Hichip: ‏R36SX, ‏R36HD, משפחת SF3000, ‏GB350. שני שלבים: שחזור גיבוי הכרטיס המקורי של הקונסולה, ואז העתקת TreeFrogUI לכרטיס.</string>
-    <string name="r36_mips_not_r36s">לא מיועד ל-R36S עם RK3326 ולשכפולים שלו: הם משתמשים בלשונית התקנה.</string>
+    <string name="r36_mips_not_r36s">לא מיועד ל-R36S עם RK3326 ולשכפולים שלו: הם משתמשים בלשונית קונסולות.</string>
     <string name="r36_mips_pick">בחר את הקונסולה שלך</string>
     <string name="r36_mips_loading">טוען את הרשימה…</string>
     <string name="r36_mips_load_failed">לא ניתן לקרוא את רשימת הקונסולות</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">התחל מחדש</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">האם הקונסולה שלי נתמכת?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI מיועד לקונסולות כף יד MIPS של Hichip: R36SX, R36HD, משפחת SF3000, GB350.\nR36S עם RK3326 והשכפולים שלו אינם MIPS: השתמש במערכות האחרות בלשונית התקנה.\nאם הדגם שלך אינו ברשימה בלשונית TreeFrogUI, הלשונית הזו אינה תומכת בו.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI מיועד לקונסולות כף יד MIPS של Hichip: R36SX, R36HD, משפחת SF3000, GB350.\nR36S עם RK3326 והשכפולים שלו אינם MIPS: השתמש במערכות האחרות בלשונית קונסולות.\nאם הדגם שלך אינו ברשימה בלשונית TreeFrogUI, הלשונית הזו אינה תומכת בו.</string>
     <string name="r36_help_tf_list_t">רשימת הקונסולות לא נטענת</string>
     <string name="r36_help_tf_list_b">ודא שהטלפון מחובר לאינטרנט והקש על רענון בלשונית TreeFrogUI.\nהרשימה נקראת ממאגר R36S-MIPS-Assets ב-GitHub: אם GitHub מושבת או חסום ברשת שלך, נסה שוב מאוחר יותר או בחיבור אחר.\nאם מוצגת הודעת שגיאה, העתק אותה לדיווח שלך.</string>
     <string name="r36_help_tf_boot_t">הקונסולה לא נדלקת אחרי הגיבוי</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">ההעתקה מדווחת שקובץ גדול מדי</string>
     <string name="r36_help_tf_big_b">הטלפון מעתיק כל קובץ דרך הזיכרון שלו ודוחה קבצים מעל 96 MB. אז קובצי האתחול של הדגם שלך אינם מועתקים.\nהתקן במקום זאת את TreeFrogUI ממחשב, לפי מדריך ההתקנה שלו (קישורים ב-אודות).\nרשום איזה קובץ זה היה.</string>
     <string name="r36_help_tf_games_t">משחקים לא מופיעים או לא מופעלים</string>
-    <string name="r36_help_tf_games_b">שים כל ROM בתיקייה המתאימה ב-roms/ (למשל roms/GBA/).\nחלק מהמערכות צריכות קובצי BIOS, שאינם כלולים: אתה מוסיף אותם בעצמך.\nאם מערכת שלמה חסרה בתפריט, השווה את שם התיקייה שלה למדריך ההתקנה של TreeFrogUI.</string>
+    <string name="r36_help_tf_games_b">שים כל ROM בתיקייה המתאימה ב-roms/ (למשל roms/GBA/).\nחלק מהמערכות צריכות קובצי BIOS, שאינם כלולים: אתה מוסיף אותם בעצמך.\nאם מערכת שלמה חסרה בתפריט, השווה את שם התיקייה שלה למדריך הקונסולות של TreeFrogUI.</string>
     <!-- Console families -->
     <string name="r36_fam_title">איזו קונסולה יש לך?</string>
     <string name="r36_fam_rk">R36S ושכפולים (RK3326)</string>

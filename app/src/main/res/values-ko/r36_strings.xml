@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">설치</string>
+    <string name="r36_tab_install">콘솔</string>
     <string name="r36_tab_dtb">DTB 및 화면</string>
     <string name="r36_tab_about">정보</string>
     <string name="r36_os_arkos4clone">정품 R36S, 클론 및 다양한 RK3326 휴대용 기기용 ArkOS (lcdyk)</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">앱이 카드가 다른 콘솔용으로 만들어졌다고 함</string>
     <string name="r36_help_zy_console_b">ZyperOS 카드에는 콘솔 이름이 붙어 있습니다(R36SBOOT, PX2BOOT, BRICKBOOT, SMARTBOOT). R36S 외의 콘솔은 패널과 부팅 파일이 다릅니다.\nR36S라면 대신 R36S 이미지를 쓰세요.</string>
     <string name="r36_help_zy_pre_t">버그 또는 불안정</string>
-    <string name="r36_help_zy_pre_b">\"설치\"에서 사전 릴리스 스위치를 끄고 최신 정식 버전을 사용하세요. 사전 릴리스는 불안정할 수 있습니다.</string>
+    <string name="r36_help_zy_pre_b">\"콘솔\"에서 사전 릴리스 스위치를 끄고 최신 정식 버전을 사용하세요. 사전 릴리스는 불안정할 수 있습니다.</string>
     <string name="r36_help_zn_boot_t">콘솔이 켜지지 않음</string>
     <string name="r36_help_zn_boot_b">Zenith는 R36 Ultra의 디바이스 트리로 부팅합니다. Zenith용으로 만든 디바이스 트리만 작동하며, 다른 시스템의 것은 부팅되지 않습니다.\n\"DTB 및 화면\"에서 콘솔의 브랜드를 고른 다음 모델을 고르세요.</string>
     <string name="r36_help_zn_black_t">모델을 고른 후 검은 화면</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">앱이 Zenith 디바이스 트리를 찾지 못함</string>
     <string name="r36_help_zn_none_b">Zenith 목록의 .dtb 파일이 카드에 하나도 없습니다. 정말 Zenith 카드인지 확인하고, 아니라면 이미지를 다시 쓰세요.</string>
     <string name="r36_help_zn_beta_t">버그 또는 불안정</string>
-    <string name="r36_help_zn_beta_b">Zenith는 베타입니다. \"설치\"에서 베타 버전 스위치를 끄면 안정 버전이 있을 경우 최신 안정 버전을 받습니다.</string>
+    <string name="r36_help_zn_beta_b">Zenith는 베타입니다. \"콘솔\"에서 베타 버전 스위치를 끄면 안정 버전이 있을 경우 최신 안정 버전을 받습니다.</string>
     <string name="r36_help_pp_image_t">콘솔이 켜지지 않거나 화면이 계속 검음</string>
     <string name="r36_help_pp_image_b">PaperPlane은 콘솔마다 이미지가 하나씩 있습니다. 다른 모델의 이미지로는 부팅되지 않습니다. 내 콘솔용을 쓰세요.\n쓰기 후 앱에서 설정할 것은 없습니다. PaperPlane이 화면을 스스로 감지합니다.</string>
     <string name="r36_help_pp_vol_t">이미지가 없거나 잘못됨</string>
     <string name="r36_help_pp_vol_b">콘솔을 켤 때 볼륨 아래 버튼을 누르고 있으세요.</string>
     <string name="r36_help_pp_beta_t">버그 또는 불안정</string>
-    <string name="r36_help_pp_beta_b">PaperPlane은 베타입니다. \"설치\"에서 베타 버전 스위치를 끄면 안정 버전이 있을 경우 최신 안정 버전을 받습니다.</string>
+    <string name="r36_help_pp_beta_b">PaperPlane은 베타입니다. \"콘솔\"에서 베타 버전 스위치를 끄면 안정 버전이 있을 경우 최신 안정 버전을 받습니다.</string>
     <string name="r36_help_x7_chip_t">내 R36S에서 부팅되지 않음</string>
     <string name="r36_help_x7_chip_b">X7 Game은 R36SX 클론(SF3000 / GB350 칩)용이며 RK3326 칩의 R36S용이 아닙니다. 일반 R36S에서는 부팅되지 않습니다.</string>
     <string name="r36_help_x7_image_t">두 이미지 중 고르기</string>
@@ -225,7 +225,7 @@
     <string name="r36_help_an_black_b">\"DTB 및 화면\"에서 다른 콘솔 프로파일을 고르세요. \"실험적\"으로 표시된 프로파일은 검은 화면이 나올 수 있습니다.</string>
     <string name="r36_help_an_updates_t">핫픽스와 커널 업데이트를 쓸 수 없음</string>
     <string name="r36_help_an_updates_b">2026년 10월 22일 이후의 andr36oid(카드에 andr36oid-build.txt 파일이 있어야 함)와 기기의 인터넷 연결이 필요합니다.\n그렇지 않으면 최신 이미지로 카드를 다시 쓰세요.</string>
-    <string name="r36_help_an_hotfix_t">핫픽스를 설치했는데 아무것도 바뀌지 않음</string>
+    <string name="r36_help_an_hotfix_t">핫픽스를 콘솔했는데 아무것도 바뀌지 않음</string>
     <string name="r36_help_an_hotfix_b">핫픽스는 카드에 복사되지만, 적용은 콘솔이 다음 부팅 때 합니다. 카드를 콘솔에 넣고 켜세요.</string>
     <string name="r36_help_an_kernel_t">모든 것을 잃지 않고 커널 업데이트하기</string>
     <string name="r36_help_an_kernel_b">업데이트는 BOOT의 커널을 교체하며 앱, 설정, 백업, 게임은 그대로 유지합니다.</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI (MIPS 콘솔)</string>
     <string name="r36_mips_intro">TreeFrogUI는 Hichip MIPS 휴대용 콘솔(R36SX, R36HD, SF3000 계열, GB350)용 메뉴입니다. 두 단계로 진행합니다. 콘솔의 정품 카드 백업을 복원한 다음 TreeFrogUI를 카드에 복사합니다.</string>
-    <string name="r36_mips_not_r36s">RK3326 R36S와 그 클론용이 아닙니다. 해당 기기는 \'설치\' 탭을 사용합니다.</string>
+    <string name="r36_mips_not_r36s">RK3326 R36S와 그 클론용이 아닙니다. 해당 기기는 \'콘솔\' 탭을 사용합니다.</string>
     <string name="r36_mips_pick">콘솔 선택</string>
     <string name="r36_mips_loading">목록 불러오는 중…</string>
     <string name="r36_mips_load_failed">콘솔 목록을 읽을 수 없습니다</string>
@@ -251,14 +251,14 @@
     <string name="r36_mips_phase_download">TreeFrogUI 다운로드 중</string>
     <string name="r36_mips_phase_checksum">다운로드 확인 중</string>
     <string name="r36_mips_phase_copy">카드에 파일 복사 중</string>
-    <string name="r36_mips_done_title">TreeFrogUI가 카드에 설치되었습니다</string>
+    <string name="r36_mips_done_title">TreeFrogUI가 카드에 콘솔되었습니다</string>
     <string name="r36_mips_done_text">카드를 안전하게 제거해 콘솔에 넣고 전원을 켜세요. ROM은 roms/의 해당 폴더에 넣으세요. 일부 시스템은 BIOS 파일이 필요하며, 직접 준비해야 합니다.</string>
     <string name="r36_mips_license">TreeFrogUI는 CC BY-NC-SA 4.0(비상업) 라이선스입니다. 앱은 TreeFrogUI 자체 릴리스에서 다운로드하며, 정품 백업은 커뮤니티에서 제공한 것입니다(\'정보\' 참고).</string>
     <string name="r36_mips_credits">TreeFrogUI 탭: TreeFrogUI와 정품 백업</string>
     <string name="r36_mips_again">처음부터 다시</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">내 기기가 지원되나요?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI는 Hichip MIPS 휴대용 게임기용입니다: R36SX, R36HD, SF3000 계열, GB350.\nRK3326 R36S와 그 복제품은 MIPS가 아닙니다. 설치 탭의 다른 시스템을 사용하세요.\n내 모델이 TreeFrogUI 탭의 목록에 없으면 이 탭에서는 지원하지 않습니다.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI는 Hichip MIPS 휴대용 게임기용입니다: R36SX, R36HD, SF3000 계열, GB350.\nRK3326 R36S와 그 복제품은 MIPS가 아닙니다. 콘솔 탭의 다른 시스템을 사용하세요.\n내 모델이 TreeFrogUI 탭의 목록에 없으면 이 탭에서는 지원하지 않습니다.</string>
     <string name="r36_help_tf_list_t">기기 목록이 불러와지지 않음</string>
     <string name="r36_help_tf_list_b">휴대폰이 온라인인지 확인한 뒤 TreeFrogUI 탭에서 새로고침을(를) 누르세요.\n목록은 GitHub의 R36S-MIPS-Assets 저장소에서 읽어옵니다. GitHub가 중단되었거나 네트워크에서 차단되었다면 나중에 또는 다른 연결로 다시 시도하세요.\n오류 메시지가 표시되면 신고 내용에 복사하세요.</string>
     <string name="r36_help_tf_boot_t">백업 후 기기가 켜지지 않음</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">파일이 너무 크다고 복사가 알림</string>
     <string name="r36_help_tf_big_b">휴대폰은 각 파일을 메모리를 거쳐 복사하며 96MB를 넘는 파일은 거부합니다. 이 경우 내 모델의 부팅 파일이 복사되지 않습니다.\n대신 컴퓨터에서 설치 가이드를 따라 TreeFrogUI를 설치하세요(링크는 정보에 있음).\n어떤 파일이었는지 적어 두세요.</string>
     <string name="r36_help_tf_games_t">게임이 보이지 않거나 실행되지 않음</string>
-    <string name="r36_help_tf_games_b">각 ROM을 roms/ 안의 해당 폴더(예: roms/GBA/)에 넣으세요.\n일부 시스템은 BIOS 파일이 필요하며 포함되어 있지 않습니다. 직접 추가해야 합니다.\n메뉴에서 시스템 전체가 빠졌다면 폴더 이름을 TreeFrogUI 설치 가이드와 비교해 보세요.</string>
+    <string name="r36_help_tf_games_b">각 ROM을 roms/ 안의 해당 폴더(예: roms/GBA/)에 넣으세요.\n일부 시스템은 BIOS 파일이 필요하며 포함되어 있지 않습니다. 직접 추가해야 합니다.\n메뉴에서 시스템 전체가 빠졌다면 폴더 이름을 TreeFrogUI 콘솔 가이드와 비교해 보세요.</string>
     <!-- Console families -->
     <string name="r36_fam_title">어떤 기기를 가지고 있나요?</string>
     <string name="r36_fam_rk">R36S 및 복제품 (RK3326)</string>

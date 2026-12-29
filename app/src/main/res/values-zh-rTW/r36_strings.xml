@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="r36_tab_install">安裝</string>
+    <string name="r36_tab_install">主機</string>
     <string name="r36_tab_dtb">DTB 與螢幕</string>
     <string name="r36_tab_about">關於</string>
     <string name="r36_os_arkos4clone">適用於正版 R36S、克隆機和眾多 RK3326 掌機的 ArkOS（lcdyk）</string>
@@ -192,7 +192,7 @@
     <string name="r36_help_zy_console_t">應用程式提示這張卡是為另一台掌機製作的</string>
     <string name="r36_help_zy_console_b">ZyperOS 的卡帶有其掌機的名稱（R36SBOOT、PX2BOOT、BRICKBOOT、SMARTBOOT）。R36S 以外的掌機有不同的面板和開機檔案。\n對於 R36S，請改為寫入 R36S 映像檔。</string>
     <string name="r36_help_zy_pre_t">錯誤或不穩定</string>
-    <string name="r36_help_zy_pre_b">在「安裝」下關閉預先發布版本開關，以取得最新的正式版：預先發布版本可能不穩定。</string>
+    <string name="r36_help_zy_pre_b">在「主機」下關閉預先發布版本開關，以取得最新的正式版：預先發布版本可能不穩定。</string>
     <string name="r36_help_zn_boot_t">掌機無法啟動</string>
     <string name="r36_help_zn_boot_b">Zenith 使用 R36 Ultra 的裝置樹啟動。只有為 Zenith 製作的裝置樹才能運作：其他系統的無法啟動。\n在「DTB 與螢幕」下選擇你掌機的品牌，然後選擇型號。</string>
     <string name="r36_help_zn_black_t">選擇型號後黑畫面</string>
@@ -200,13 +200,13 @@
     <string name="r36_help_zn_none_t">應用程式找不到任何 Zenith 裝置樹</string>
     <string name="r36_help_zn_none_b">記憶卡上沒有 Zenith 清單中的任何 .dtb 檔案：請確認這確實是 Zenith 的卡，否則請重新寫入映像檔。</string>
     <string name="r36_help_zn_beta_t">錯誤或不穩定</string>
-    <string name="r36_help_zn_beta_b">Zenith 處於測試階段。在「安裝」下關閉測試版開關，以取得最新穩定版（如果有的話）。</string>
+    <string name="r36_help_zn_beta_b">Zenith 處於測試階段。在「主機」下關閉測試版開關，以取得最新穩定版（如果有的話）。</string>
     <string name="r36_help_pp_image_t">掌機無法啟動，或螢幕一直黑著</string>
     <string name="r36_help_pp_image_b">PaperPlane 每台掌機一個映像檔：其他型號的映像檔無法啟動。請寫入適合你掌機的那個。\n寫入後應用程式裡沒有需要設定的內容：PaperPlane 會自動偵測螢幕。</string>
     <string name="r36_help_pp_vol_t">映像檔遺失或不對</string>
     <string name="r36_help_pp_vol_b">開機時按住「音量減」。</string>
     <string name="r36_help_pp_beta_t">錯誤或不穩定</string>
-    <string name="r36_help_pp_beta_b">PaperPlane 處於測試階段。在「安裝」下關閉測試版開關，以取得最新穩定版（如果有的話）。</string>
+    <string name="r36_help_pp_beta_b">PaperPlane 處於測試階段。在「主機」下關閉測試版開關，以取得最新穩定版（如果有的話）。</string>
     <string name="r36_help_x7_chip_t">在我的 R36S 上無法啟動</string>
     <string name="r36_help_x7_chip_b">X7 Game 是為 R36SX 複製機（SF3000 / GB350 晶片）製作的，不適用於 RK3326 晶片的 R36S。在一般 R36S 上它無法啟動。</string>
     <string name="r36_help_x7_image_t">在兩個映像檔之間選擇</string>
@@ -225,7 +225,7 @@
     <string name="r36_help_an_black_b">在「DTB 與螢幕」下選擇另一個掌機設定檔。標示為「實驗性」的設定檔可能導致黑畫面。</string>
     <string name="r36_help_an_updates_t">無法使用熱修復和核心更新</string>
     <string name="r36_help_an_updates_b">它們需要 2026 年 10 月 22 日或更新的 andr36oid（記憶卡上要有 andr36oid-build.txt 檔案）以及裝置的網路連線。\n否則請用最新映像檔重新寫入記憶卡。</string>
-    <string name="r36_help_an_hotfix_t">我安裝了熱修復，但沒有任何變化</string>
+    <string name="r36_help_an_hotfix_t">我主機了熱修復，但沒有任何變化</string>
     <string name="r36_help_an_hotfix_b">熱修復會被複製到記憶卡，但要等掌機下次啟動時才會套用：把卡放進掌機並開機。</string>
     <string name="r36_help_an_kernel_t">在不遺失一切的情況下更新核心</string>
     <string name="r36_help_an_kernel_b">更新會取代 BOOT 上的核心，並保留你的應用程式、設定、備份和遊戲。</string>
@@ -234,7 +234,7 @@
     <!-- TreeFrogUI tab (MIPS consoles) -->
     <string name="r36_mips_title">TreeFrogUI（MIPS 掌機）</string>
     <string name="r36_mips_intro">TreeFrogUI 是適用於 Hichip MIPS 掌機（R36SX、R36HD、SF3000 系列、GB350）的選單。分兩步：先還原掌機的原廠記憶卡備份，再把 TreeFrogUI 複製到卡上。</string>
-    <string name="r36_mips_not_r36s">不適用於 RK3326 的 R36S 及其複製機：它們請使用「安裝」分頁。</string>
+    <string name="r36_mips_not_r36s">不適用於 RK3326 的 R36S 及其複製機：它們請使用「主機」分頁。</string>
     <string name="r36_mips_pick">選擇你的掌機</string>
     <string name="r36_mips_loading">正在載入清單…</string>
     <string name="r36_mips_load_failed">無法讀取掌機清單</string>
@@ -258,7 +258,7 @@
     <string name="r36_mips_again">重新開始</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">我的掌機受支援嗎？</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI 適用於 Hichip MIPS 掌機：R36SX、R36HD、SF3000 系列、GB350。\n採用 RK3326 的 R36S 及其仿製機不是 MIPS：請使用安裝分頁中的其他系統。\n如果你的型號不在 TreeFrogUI 分頁的清單中，則該分頁不支援它。</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI 適用於 Hichip MIPS 掌機：R36SX、R36HD、SF3000 系列、GB350。\n採用 RK3326 的 R36S 及其仿製機不是 MIPS：請使用主機分頁中的其他系統。\n如果你的型號不在 TreeFrogUI 分頁的清單中，則該分頁不支援它。</string>
     <string name="r36_help_tf_list_t">掌機清單載入不出來</string>
     <string name="r36_help_tf_list_b">確認手機已連線，然後在 TreeFrogUI 分頁點選重新整理。\n清單讀取自 GitHub 上的 R36S-MIPS-Assets 儲存庫：如果 GitHub 無法存取或在你的網路中被封鎖，請稍後或換一個網路再試。\n如果顯示錯誤訊息，請把它複製到你的回報中。</string>
     <string name="r36_help_tf_boot_t">備份後掌機無法啟動</string>
@@ -272,7 +272,7 @@
     <string name="r36_help_tf_big_t">複製提示有檔案太大</string>
     <string name="r36_help_tf_big_b">手機透過記憶體複製每個檔案，會拒絕超過 96 MB 的檔案。這時你的型號的啟動檔案不會被複製。\n請改用電腦，依安裝指南安裝 TreeFrogUI（連結在關於中）。\n記下是哪個檔案。</string>
     <string name="r36_help_tf_games_t">遊戲不顯示或無法啟動</string>
-    <string name="r36_help_tf_games_b">把每個 ROM 放入 roms/ 中對應的資料夾（例如 roms/GBA/）。\n有些系統需要 BIOS 檔案，但並未附帶：需要你自己加入。\n如果選單中缺少整個系統，請把它的資料夾名稱與 TreeFrogUI 安裝指南對照檢查。</string>
+    <string name="r36_help_tf_games_b">把每個 ROM 放入 roms/ 中對應的資料夾（例如 roms/GBA/）。\n有些系統需要 BIOS 檔案，但並未附帶：需要你自己加入。\n如果選單中缺少整個系統，請把它的資料夾名稱與 TreeFrogUI 主機指南對照檢查。</string>
     <!-- Console families -->
     <string name="r36_fam_title">你用的是哪款掌機？</string>
     <string name="r36_fam_rk">R36S 及仿製機（RK3326）</string>
