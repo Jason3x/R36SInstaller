@@ -101,7 +101,7 @@
     <string name="r36_repair_none">Nothing damaged found.</string>
     <string name="r36_pick_dtbo">Pick a .dtbo file</string>
 
-    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
+    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
     <string name="r36_about_credits">The systems and their authors</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress and AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (public domain).</string>
     <string name="r36_reconnect_title">Card disconnected</string>

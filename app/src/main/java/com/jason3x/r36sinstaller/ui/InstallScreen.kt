@@ -65,6 +65,7 @@ fun osDescription(os: OsTarget) = when (os) {
 
 @Composable
 fun InstallScreen(vm: MainViewModel) {
+    if (vm.mipsOpen) { MipsScreen(vm); return }
     when (vm.step) {
         InstallStep.OS -> OsStep(vm)
         InstallStep.IMAGE -> ImageStep(vm)
@@ -88,22 +89,30 @@ private fun StepHeader(n: Int, title: String) {
 @Composable
 private fun OsStep(vm: MainViewModel) {
     var sel by remember { mutableStateOf(OsTarget.DARKOSEN) }
+    var tree by remember { mutableStateOf(false) }
+    val treeTint = Color(0xFF3FA34D)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         StepHeader(1, stringResource(R.string.r36_choose_system))
-        HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
+        if (tree) HeroCard("TreeFrogUI", stringResource(R.string.r36_mips_intro), "tzubertowski/TreeFrogUI", stringResource(R.string.r36_selected), treeTint)
+        else HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
         Muted(stringResource(R.string.r36_change_system))
         val beta = stringResource(R.string.r36_beta)
         OsTarget.entries.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { os ->
                     Box(Modifier.weight(1f)) {
-                        IconTile(os.displayName, Color(os.accent), if (os.includePrereleases && os.betaLabel) beta else null, os == sel) { sel = os }
+                        IconTile(os.displayName, Color(os.accent), if (os.includePrereleases && os.betaLabel) beta else null, !tree && os == sel) { sel = os; tree = false }
                     }
                 }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        MainButton(stringResource(R.string.r36_continue_with, sel.displayName)) { vm.pickOs(sel) }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(Modifier.weight(1f)) { IconTile("TreeFrogUI", treeTint, null, tree) { tree = true } }
+            Spacer(Modifier.weight(1f))
+        }
+        if (tree) Notice(stringResource(R.string.r36_mips_not_r36s), Palette.Warn)
+        MainButton(stringResource(R.string.r36_continue_with, if (tree) "TreeFrogUI" else sel.displayName)) { if (tree) vm.mipsOpen = true else vm.pickOs(sel) }
     }
 }
 

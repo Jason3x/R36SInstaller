@@ -130,7 +130,7 @@ fun App(vm: MainViewModel) {
         Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · X7 Game · muOS · AndR36oid")
         Spacer(Modifier.height(14.dp))
         PillTabs(
-            listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_mips), stringResource(R.string.r36_tab_help), stringResource(R.string.r36_tab_about)),
+            listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_help), stringResource(R.string.r36_tab_about)),
             vm.tab.ordinal,
             { if (!vm.busy) vm.tab = Tab.entries[it] },
             Modifier.fillMaxWidth(),
@@ -140,7 +140,6 @@ fun App(vm: MainViewModel) {
             when (vm.tab) {
                 Tab.INSTALL -> InstallScreen(vm)
                 Tab.DTB -> DtbScreen(vm)
-                Tab.MIPS -> MipsScreen(vm)
                 Tab.HELP -> HelpScreen(vm, showTreeFrog = true)
                 Tab.ABOUT -> AboutScreen()
             }

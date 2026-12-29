@@ -50,7 +50,7 @@ import java.io.File
 import com.jason3x.r36sinstaller.mips.Mips
 import com.jason3x.r36sinstaller.mips.MipsDevice
 
-enum class Tab { INSTALL, DTB, MIPS, HELP, ABOUT }
+enum class Tab { INSTALL, DTB, HELP, ABOUT }
 enum class MipsStep { PICK, RESTORE, COPY, DONE }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
@@ -191,7 +191,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (!FlashSession.takeResult(ctx)) return
         if (mipsRestoring) {
             mipsRestoring = false
-            tab = Tab.MIPS
+            tab = Tab.INSTALL; mipsOpen = true
             if (!success) { mipsError = ctx.getString(R.string.r36_write_not_finished); return }
             mipsError = null; mipsStep = MipsStep.COPY
             FlashSession.clearReady(ctx)
@@ -687,6 +687,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------------------------------------------------------- MIPS (TreeFrogUI)
 
+    /** The TreeFrogUI screen (opened from its tile in the Install tab) is showing. */
+    var mipsOpen by mutableStateOf(false)
     var mipsStep by mutableStateOf(MipsStep.PICK)
     var mipsDevices by mutableStateOf<List<MipsDevice>?>(null)
     var mipsLoading by mutableStateOf(false)
@@ -722,6 +724,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun mipsBack() {
         if (mipsBusy || FlashSession.busy) return
         mipsError = null
+        if (mipsStep == MipsStep.PICK) { mipsOpen = false; return }
         mipsStep = when (mipsStep) { MipsStep.RESTORE -> MipsStep.PICK; MipsStep.COPY -> MipsStep.RESTORE; MipsStep.DONE -> MipsStep.PICK; else -> MipsStep.PICK }
     }
 

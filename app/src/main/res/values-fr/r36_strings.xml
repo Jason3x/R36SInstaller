@@ -89,7 +89,7 @@
     <string name="r36_confirm_repair">Supprimer les fichiers et dossiers abîmés laissés par une écriture interrompue ? Leur contenu est déjà perdu.</string>
     <string name="r36_repair_none">Rien d\'abîmé trouvé.</string>
     <string name="r36_pick_dtbo">Choisir un fichier .dtbo</string>
-    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
+    <string name="r36_about_text">Écrit ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI ou AndR36oid sur une microSD via un lecteur de carte USB, puis règle le DTB ou l\'écran de la console. Sans root.</string>
     <string name="r36_about_credits">Les systèmes et leurs auteurs</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress et AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (domaine public).</string>
     <string name="r36_reconnect_title">Carte déconnectée</string>

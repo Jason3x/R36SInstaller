@@ -93,7 +93,7 @@ terms); the published `foss` build has none of them.
 
 Tests only: JUnit, org.json (JSON License). They are not in the APK.
 
-## TreeFrogUI tab (MIPS consoles)
+## TreeFrogUI tile (MIPS consoles)
 
 - **TreeFrogUI** is © tzubertowski and its contributors, under CC BY-NC-SA 4.0 (non-commercial). The app does not
   carry it: it downloads the latest release of <https://github.com/tzubertowski/treefrog-ui> when the user asks,

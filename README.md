@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/-Supported%20systems-555555?style=flat" alt="Supported systems"><br>
   <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=flat" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=flat" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=flat" alt="dArkOSen"><br>
   <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=flat" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=flat" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=flat" alt="Zenith"><br>
-  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid">
+  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid"> <img src="https://img.shields.io/badge/-TreeFrogUI-blue?style=flat" alt="TreeFrogUI">
 </p>
 
 ![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
@@ -31,7 +31,7 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 - 🧰 **Repair the card** — removes the files a cut-short write left damaged (`cluster N is free`)
 - 🔌 **Unplug-proof** — unplugging and replugging the reader is recovered from
 - 🧹 **Self-cleaning cache** — downloaded files are deleted afterwards, leftovers older than 12 h at launch
-- 🐸 **TreeFrogUI tab** — for Hichip MIPS handhelds (R36SX, R36HD, SF3000 family, GB350), not the RK3326 R36S: restores the console's stock card backup, then downloads the latest [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and copies it to the card (Android only)
+- 🐸 **TreeFrogUI tile** (Install tab) — for Hichip MIPS handhelds (R36SX, R36HD, SF3000 family, GB350), not the RK3326 R36S: restores the console's stock card backup, then downloads the latest [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and copies it to the card (Android only)
 - 🌍 **41 languages** — follows your phone's language, the same list as EtchDroid
 
 ---
@@ -186,7 +186,7 @@ Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) for PaperPlane
 - [laurorual](https://github.com/laurorual/MustardOS-R36S-port) for the unofficial muOS port for the R36S, and the [MustardOS](https://muos.dev) team for muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) for X7 Game, built on [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) and SiarheiVolkau's [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip)
-- [tzubertowski](https://github.com/tzubertowski) for [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and the [R36HD and SF3000HD stock backups](https://github.com/tzubertowski/H.OS_stock_backup), [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) for the SF3000, SF3100, SF3500 and GB350 stock backups, and [SjslTech](https://m.youtube.com/@SjslTech) for the R36SX stock backups (TreeFrogUI tab; TreeFrogUI is CC BY-NC-SA 4.0, non-commercial)
+- [tzubertowski](https://github.com/tzubertowski) for [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and the [R36HD and SF3000HD stock backups](https://github.com/tzubertowski/H.OS_stock_backup), [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) for the SF3000, SF3100, SF3500 and GB350 stock backups, and [SjslTech](https://m.youtube.com/@SjslTech) for the R36SX stock backups (TreeFrogUI tile; TreeFrogUI is CC BY-NC-SA 4.0, non-commercial)
 - The [ROCKNIX](https://github.com/ROCKNIX/distribution) team and the [andr36oid](https://github.com/andr36oid) team (AndR36oid and andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) and [waldheinz](https://github.com/waldheinz) (fat32-lib)
 - The retro handheld community for the testing and the bug reports that shaped each fix

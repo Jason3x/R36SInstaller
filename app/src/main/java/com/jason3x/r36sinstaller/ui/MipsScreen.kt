@@ -31,7 +31,7 @@ import com.jason3x.r36sinstaller.flash.FlashSession
 import com.jason3x.r36sinstaller.mips.MipsDevice
 import eu.depau.etchdroid.R
 
-/** The MIPS tab: restore a MIPS console's stock backup, then put TreeFrogUI on the card. */
+/** The TreeFrogUI screen, opened from its tile in the Install tab: restore a MIPS console's stock backup, then put TreeFrogUI on the card. */
 @Composable
 fun MipsScreen(vm: MainViewModel) {
     LaunchedEffect(Unit) { if (vm.mipsDevices == null && !vm.mipsLoading) vm.loadMips() }
@@ -66,6 +66,7 @@ private fun PickStep(vm: MainViewModel) {
     vm.mipsError?.let { Notice(it, Palette.Danger) }
     vm.mipsDevices?.forEach { d -> DeviceCard(d) { vm.pickMips(d) } }
     if (!vm.mipsLoading) SecondButton(stringResource(R.string.r36_refresh), Modifier.fillMaxWidth()) { vm.loadMips() }
+    SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.mipsBack() }
     Muted(stringResource(R.string.r36_mips_license))
 }
 
