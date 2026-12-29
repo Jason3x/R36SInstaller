@@ -689,6 +689,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The TreeFrogUI screen (opened from its tile in the Install tab) is showing. */
     var mipsOpen by mutableStateOf(false)
+    /** The console picked on the first Install screen; null = ask. */
+    var family by mutableStateOf<com.jason3x.r36sinstaller.data.ConsoleFamily?>(null)
     var mipsStep by mutableStateOf(MipsStep.PICK)
     var mipsDevices by mutableStateOf<List<MipsDevice>?>(null)
     var mipsLoading by mutableStateOf(false)

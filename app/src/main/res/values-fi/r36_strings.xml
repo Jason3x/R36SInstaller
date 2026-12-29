@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">Puhelin kopioi jokaisen tiedoston muistinsa kautta ja hylkää yli 96 Mt:n tiedostot. Mallisi käynnistystiedostoja ei silloin kopioida.\nAsenna TreeFrogUI sen sijaan tietokoneelta sen asennusoppaan mukaan (linkit kohdassa Tietoja).\nKirjoita muistiin, mikä tiedosto oli kyseessä.</string>
     <string name="r36_help_tf_games_t">Pelit eivät näy tai eivät käynnisty</string>
     <string name="r36_help_tf_games_b">Laita jokainen ROM roms/-kansion vastaavaan kansioon (esimerkiksi roms/GBA/).\nJotkin järjestelmät tarvitsevat BIOS-tiedostoja, joita ei ole mukana: lisäät ne itse.\nJos koko järjestelmä puuttuu valikosta, vertaa sen kansion nimeä TreeFrogUI:n asennusoppaaseen.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">Mikä konsoli sinulla on?</string>
+    <string name="r36_fam_orig">R36S (alkuperäinen)</string>
+    <string name="r36_fam_clone">R36S-klooni (RK3326)</string>
+    <string name="r36_fam_mips">MIPS-siru, ei RK3326</string>
+    <string name="r36_fam_all">Kaikki järjestelmät</string>
 </resources>

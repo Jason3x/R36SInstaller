@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">スマートフォンは各ファイルをメモリ経由でコピーするため、96 MB を超えるファイルは拒否されます。その場合、お使いの機種の起動ファイルはコピーされません。\n代わりにパソコンから、インストールガイドに従って TreeFrogUI をインストールしてください（リンクはこのアプリについてにあります）。\nどのファイルだったかを控えておいてください。</string>
     <string name="r36_help_tf_games_t">ゲームが表示されない、または起動しない</string>
     <string name="r36_help_tf_games_b">各 ROM を roms/ 内の対応するフォルダー（例：roms/GBA/）に入れてください。\n一部のシステムには BIOS ファイルが必要ですが、同梱されていません。ご自身で追加してください。\nメニューからシステムが丸ごと消えている場合は、そのフォルダー名を TreeFrogUI のインストールガイドと照らし合わせてください。</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">お持ちの機種は？</string>
+    <string name="r36_fam_orig">R36S（オリジナル）</string>
+    <string name="r36_fam_clone">R36S クローン（RK3326）</string>
+    <string name="r36_fam_mips">MIPS チップ（RK3326 ではない）</string>
+    <string name="r36_fam_all">すべてのシステム</string>
 </resources>

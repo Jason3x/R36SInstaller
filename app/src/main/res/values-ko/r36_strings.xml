@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">휴대폰은 각 파일을 메모리를 거쳐 복사하며 96MB를 넘는 파일은 거부합니다. 이 경우 내 모델의 부팅 파일이 복사되지 않습니다.\n대신 컴퓨터에서 설치 가이드를 따라 TreeFrogUI를 설치하세요(링크는 정보에 있음).\n어떤 파일이었는지 적어 두세요.</string>
     <string name="r36_help_tf_games_t">게임이 보이지 않거나 실행되지 않음</string>
     <string name="r36_help_tf_games_b">각 ROM을 roms/ 안의 해당 폴더(예: roms/GBA/)에 넣으세요.\n일부 시스템은 BIOS 파일이 필요하며 포함되어 있지 않습니다. 직접 추가해야 합니다.\n메뉴에서 시스템 전체가 빠졌다면 폴더 이름을 TreeFrogUI 설치 가이드와 비교해 보세요.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">어떤 기기를 가지고 있나요?</string>
+    <string name="r36_fam_orig">R36S (정품)</string>
+    <string name="r36_fam_clone">R36S 복제품 (RK3326)</string>
+    <string name="r36_fam_mips">MIPS 칩, RK3326 아님</string>
+    <string name="r36_fam_all">모든 시스템</string>
 </resources>

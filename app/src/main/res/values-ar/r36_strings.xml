@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">ينسخ الهاتف كل ملف عبر ذاكرته ويرفض الملفات التي تزيد على 96 ميغابايت. عندها لا تُنسخ ملفات الإقلاع الخاصة بطرازك.\nثبّت TreeFrogUI من حاسوب بدلًا من ذلك واتبع دليل التثبيت الخاص به (الروابط في حول).\nدوّن اسم الملف.</string>
     <string name="r36_help_tf_games_t">الألعاب لا تظهر أو لا تعمل</string>
     <string name="r36_help_tf_games_b">ضع كل ROM في المجلد المناسب داخل roms/ (مثلًا roms/GBA/).\nبعض الأنظمة تحتاج ملفات BIOS وهي غير مرفقة: عليك إضافتها بنفسك.\nإذا كان نظام كامل مفقودًا من القائمة فقارن اسم مجلده بدليل تثبيت TreeFrogUI.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">أي جهاز لديك؟</string>
+    <string name="r36_fam_orig">R36S (الأصلي)</string>
+    <string name="r36_fam_clone">نسخة مقلدة من R36S (RK3326)</string>
+    <string name="r36_fam_mips">معالج MIPS وليس RK3326</string>
+    <string name="r36_fam_all">كل الأنظمة</string>
 </resources>

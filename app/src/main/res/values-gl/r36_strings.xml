@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">O teléfono copia cada ficheiro a través da súa memoria e rexeita os de máis de 96 MB. Entón non se copian os ficheiros de arranque do teu modelo.\nInstala TreeFrogUI desde un ordenador, seguindo a súa guía de instalación (ligazóns en Acerca de).\nAnota de que ficheiro se trata.</string>
     <string name="r36_help_tf_games_t">Os xogos non aparecen ou non se inician</string>
     <string name="r36_help_tf_games_b">Pon cada ROM no cartafol correspondente de roms/ (por exemplo roms/GBA/).\nAlgúns sistemas precisan ficheiros BIOS, que non se inclúen: engádeos ti.\nSe falta un sistema enteiro no menú, compara o nome do seu cartafol coa guía de instalación de TreeFrogUI.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">Que consola tes?</string>
+    <string name="r36_fam_orig">R36S (orixinal)</string>
+    <string name="r36_fam_clone">Clon de R36S (RK3326)</string>
+    <string name="r36_fam_mips">Chip MIPS, non RK3326</string>
+    <string name="r36_fam_all">Todos os sistemas</string>
 </resources>

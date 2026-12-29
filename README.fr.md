@@ -31,6 +31,7 @@ Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Wi
 - 🧰 **Réparer la carte** — supprime les fichiers laissés abîmés par une écriture interrompue (`cluster N is free`)
 - 🔌 **Résiste au débranchement** — débrancher puis rebrancher le lecteur est rattrapé
 - 🧹 **Cache autonettoyant** — les fichiers téléchargés sont supprimés ensuite, les restes de plus de 12 h au lancement
+- 🧭 **Choisissez d'abord votre console** — R36S d'origine, clone RK3326 ou clone MIPS (R36SX, SF3000, GB350) : l'onglet Installer n'affiche alors que les systèmes prévus pour elle, avec « Tous les systèmes » si vous hésitez (Android)
 - 🐸 **Tuile TreeFrogUI** (onglet Installer) — pour les consoles MIPS Hichip (R36SX, R36HD, famille SF3000, GB350), pas la R36S RK3326 : restaure la sauvegarde d'usine de la console, puis télécharge la dernière version de [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et la copie sur la carte (Android seulement)
 - 🌍 **41 langues** — suit la langue du téléphone, la même liste qu'EtchDroid
 

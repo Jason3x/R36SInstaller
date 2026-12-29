@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">Telefon kopíruje každý soubor přes svou paměť a odmítá soubory nad 96 MB. Spouštěcí soubory tvého modelu se pak nezkopírují.\nNainstaluj TreeFrogUI raději z počítače podle jeho instalační příručky (odkazy v O aplikaci).\nPoznamenej si, o který soubor šlo.</string>
     <string name="r36_help_tf_games_t">Hry se nezobrazují nebo se nespustí</string>
     <string name="r36_help_tf_games_b">Dej každou ROM do odpovídající složky v roms/ (například roms/GBA/).\nNěkteré systémy potřebují soubory BIOS, které nejsou součástí: přidáš je sám.\nPokud v nabídce chybí celý systém, porovnej název jeho složky s instalační příručkou TreeFrogUI.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">Jakou konzoli máš?</string>
+    <string name="r36_fam_orig">R36S (originál)</string>
+    <string name="r36_fam_clone">Klon R36S (RK3326)</string>
+    <string name="r36_fam_mips">Čip MIPS, ne RK3326</string>
+    <string name="r36_fam_all">Všechny systémy</string>
 </resources>

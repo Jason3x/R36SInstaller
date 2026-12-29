@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">Telefon hər faylı yaddaşı vasitəsilə kopyalayır və 96 MB-dan böyük faylları rədd edir. Onda modelinin yükləmə faylları kopyalanmır.\nBunun əvəzinə TreeFrogUI-ni kompüterdən, quraşdırma bələdçisinə uyğun quraşdır (keçidlər Haqqında bölməsindədir).\nHansı fayl olduğunu qeyd et.</string>
     <string name="r36_help_tf_games_t">Oyunlar görünmür və ya açılmır</string>
     <string name="r36_help_tf_games_b">Hər ROM-u roms/ içindəki uyğun qovluğa qoy (məsələn, roms/GBA/).\nBəzi sistemlər BIOS faylları tələb edir, onlar daxil deyil: özün əlavə edirsən.\nMenyuda bütöv bir sistem yoxdursa, qovluq adını TreeFrogUI quraşdırma bələdçisi ilə müqayisə et.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">Hansı konsolun var?</string>
+    <string name="r36_fam_orig">R36S (orijinal)</string>
+    <string name="r36_fam_clone">R36S klonu (RK3326)</string>
+    <string name="r36_fam_mips">MIPS çipi, RK3326 deyil</string>
+    <string name="r36_fam_all">Bütün sistemlər</string>
 </resources>

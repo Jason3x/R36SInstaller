@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">Die foon kopieer elke lêer deur sy geheue en weier lêers groter as 96 MB. Die opstartlêers van jou model word dan nie gekopieer nie.\nInstalleer TreeFrogUI eerder vanaf \'n rekenaar, volgens sy installasiegids (skakels in Oor).\nNoteer watter lêer dit was.</string>
     <string name="r36_help_tf_games_t">Speletjies verskyn nie of begin nie</string>
     <string name="r36_help_tf_games_b">Sit elke ROM in die ooreenstemmende gids in roms/ (byvoorbeeld roms/GBA/).\nSommige stelsels het BIOS-lêers nodig, wat nie ingesluit is nie: jy voeg dit self by.\nAs \'n hele stelsel in die kieslys ontbreek, vergelyk sy gidsnaam met die TreeFrogUI-installasiegids.</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">Watter konsole het jy?</string>
+    <string name="r36_fam_orig">R36S (oorspronklik)</string>
+    <string name="r36_fam_clone">R36S-kloon (RK3326)</string>
+    <string name="r36_fam_mips">MIPS-skyfie, nie RK3326 nie</string>
+    <string name="r36_fam_all">Alle stelsels</string>
 </resources>

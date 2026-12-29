@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">فون ہر فائل اپنی میموری کے ذریعے کاپی کرتا ہے اور 96 MB سے بڑی فائل مسترد کرتا ہے۔ تب آپ کے ماڈل کی بوٹ فائلیں کاپی نہیں ہوتیں۔\nاس کے بجائے TreeFrogUI کو کمپیوٹر سے، اس کی انسٹال گائیڈ کے مطابق انسٹال کریں (لنک تعارف میں ہیں)۔\nنوٹ کریں کہ کون سی فائل تھی۔</string>
     <string name="r36_help_tf_games_t">گیمز نظر نہیں آتیں یا شروع نہیں ہوتیں</string>
     <string name="r36_help_tf_games_b">ہر ROM کو roms/ کے متعلقہ فولڈر میں رکھیں (مثلاً roms/GBA/)۔\nکچھ سسٹمز کو BIOS فائلیں چاہئیں جو ساتھ نہیں آتیں: آپ انہیں خود شامل کرتے ہیں۔\nاگر مینو میں پورا سسٹم غائب ہے تو اس کے فولڈر کا نام TreeFrogUI کی انسٹال گائیڈ سے ملا کر دیکھیں۔</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">آپ کے پاس کون سا کنسول ہے؟</string>
+    <string name="r36_fam_orig">R36S (اصل)</string>
+    <string name="r36_fam_clone">R36S کلون (RK3326)</string>
+    <string name="r36_fam_mips">MIPS چپ، RK3326 نہیں</string>
+    <string name="r36_fam_all">تمام سسٹمز</string>
 </resources>

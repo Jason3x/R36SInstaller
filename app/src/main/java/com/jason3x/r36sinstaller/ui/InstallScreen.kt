@@ -48,6 +48,7 @@ import com.jason3x.r36sinstaller.InstallStep
 import com.jason3x.r36sinstaller.MainViewModel
 import com.jason3x.r36sinstaller.Phase
 import com.jason3x.r36sinstaller.Source
+import com.jason3x.r36sinstaller.data.ConsoleFamily
 import com.jason3x.r36sinstaller.data.OsTarget
 
 fun osDescription(os: OsTarget) = when (os) {
@@ -87,9 +88,25 @@ private fun StepHeader(n: Int, title: String) {
 }
 
 @Composable
+private fun FamilyStep(vm: MainViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        StepHeader(1, stringResource(R.string.r36_fam_title))
+        Card(onClick = { vm.family = ConsoleFamily.ORIGINAL }) { Text(stringResource(R.string.r36_fam_orig), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
+        Card(onClick = { vm.family = ConsoleFamily.CLONE }) { Text(stringResource(R.string.r36_fam_clone), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
+        Card(onClick = { vm.family = ConsoleFamily.MIPS }) {
+            Text("R36SX · SF3000 · GB350", color = Palette.Text, fontWeight = FontWeight.SemiBold)
+            Muted(stringResource(R.string.r36_fam_mips))
+        }
+        Card(onClick = { vm.family = ConsoleFamily.ALL }) { Text(stringResource(R.string.r36_fam_all), color = Palette.Text, fontWeight = FontWeight.SemiBold) }
+    }
+}
+
+@Composable
 private fun OsStep(vm: MainViewModel) {
-    var sel by remember { mutableStateOf(OsTarget.DARKOSEN) }
-    var tree by remember { mutableStateOf(false) }
+    val fam = vm.family
+    if (fam == null) { FamilyStep(vm); return }
+    var sel by remember(fam) { mutableStateOf(fam.systems.firstOrNull { it == OsTarget.DARKOSEN } ?: fam.systems.first()) }
+    var tree by remember(fam) { mutableStateOf(false) }
     val treeTint = Color(0xFF3FA34D)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         StepHeader(1, stringResource(R.string.r36_choose_system))
@@ -97,7 +114,7 @@ private fun OsStep(vm: MainViewModel) {
         else HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
         Muted(stringResource(R.string.r36_change_system))
         val beta = stringResource(R.string.r36_beta)
-        OsTarget.entries.chunked(2).forEach { row ->
+        fam.systems.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { os ->
                     Box(Modifier.weight(1f)) {
@@ -107,12 +124,13 @@ private fun OsStep(vm: MainViewModel) {
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (fam.treeFrog) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.weight(1f)) { IconTile("TreeFrogUI", treeTint, null, tree) { tree = true } }
             Spacer(Modifier.weight(1f))
         }
-        if (tree) Notice(stringResource(R.string.r36_mips_not_r36s), Palette.Warn)
+        if (tree && fam == ConsoleFamily.ALL) Notice(stringResource(R.string.r36_mips_not_r36s), Palette.Warn)
         MainButton(stringResource(R.string.r36_continue_with, if (tree) "TreeFrogUI" else sel.displayName)) { if (tree) vm.mipsOpen = true else vm.pickOs(sel) }
+        SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.family = null }
     }
 }
 

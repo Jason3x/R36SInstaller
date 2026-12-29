@@ -273,4 +273,10 @@
     <string name="r36_help_tf_big_b">ਫ਼ੋਨ ਹਰ ਫ਼ਾਈਲ ਆਪਣੀ ਮੈਮਰੀ ਰਾਹੀਂ ਕਾਪੀ ਕਰਦਾ ਹੈ ਅਤੇ 96 MB ਤੋਂ ਵੱਡੀਆਂ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਲੈਂਦਾ। ਫਿਰ ਤੁਹਾਡੇ ਮਾਡਲ ਦੀਆਂ ਬੂਟ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਨਹੀਂ ਹੁੰਦੀਆਂ।\nਇਸ ਦੀ ਥਾਂ TreeFrogUI ਨੂੰ ਕੰਪਿਊਟਰ ਤੋਂ, ਉਸ ਦੀ ਇੰਸਟਾਲ ਗਾਈਡ ਅਨੁਸਾਰ ਇੰਸਟਾਲ ਕਰੋ (ਲਿੰਕ ਬਾਰੇ ਵਿੱਚ ਹਨ)।\nਨੋਟ ਕਰੋ ਕਿ ਕਿਹੜੀ ਫ਼ਾਈਲ ਸੀ।</string>
     <string name="r36_help_tf_games_t">ਗੇਮਾਂ ਨਹੀਂ ਦਿਸਦੀਆਂ ਜਾਂ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦੀਆਂ</string>
     <string name="r36_help_tf_games_b">ਹਰ ROM ਨੂੰ roms/ ਦੇ ਸੰਬੰਧਿਤ ਫ਼ੋਲਡਰ ਵਿੱਚ ਰੱਖੋ (ਜਿਵੇਂ roms/GBA/)।\nਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ BIOS ਫ਼ਾਈਲਾਂ ਚਾਹੀਦੀਆਂ ਹਨ, ਜੋ ਨਾਲ ਨਹੀਂ ਆਉਂਦੀਆਂ: ਤੁਸੀਂ ਆਪ ਜੋੜਦੇ ਹੋ।\nਜੇ ਮੀਨੂ ਵਿੱਚ ਪੂਰਾ ਸਿਸਟਮ ਗਾਇਬ ਹੈ ਤਾਂ ਉਸ ਦੇ ਫ਼ੋਲਡਰ ਦੇ ਨਾਂ ਦੀ TreeFrogUI ਦੀ ਇੰਸਟਾਲ ਗਾਈਡ ਨਾਲ ਤੁਲਨਾ ਕਰੋ।</string>
+    <!-- Console families -->
+    <string name="r36_fam_title">ਤੁਹਾਡੇ ਕੋਲ ਕਿਹੜਾ ਕੰਸੋਲ ਹੈ?</string>
+    <string name="r36_fam_orig">R36S (ਅਸਲੀ)</string>
+    <string name="r36_fam_clone">R36S ਕਲੋਨ (RK3326)</string>
+    <string name="r36_fam_mips">MIPS ਚਿੱਪ, RK3326 ਨਹੀਂ</string>
+    <string name="r36_fam_all">ਸਾਰੇ ਸਿਸਟਮ</string>
 </resources>
