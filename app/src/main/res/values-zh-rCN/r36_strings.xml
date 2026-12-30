@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI 已在卡上</string>
     <string name="r36_mips_done_text">安全弹出存储卡，放入掌机后开机。把你的 ROM 放进 roms/ 中对应的文件夹。部分系统需要 BIOS 文件，需自行准备。</string>
     <string name="r36_mips_license">TreeFrogUI 采用 CC BY-NC-SA 4.0 许可（非商业）。应用从其自身的发布页下载；原厂备份来自社区（见“关于”）。</string>
-    <string name="r36_mips_credits">TreeFrogUI 标签页：TreeFrogUI 与原厂备份</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">重新开始</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">我的掌机受支持吗？</string>

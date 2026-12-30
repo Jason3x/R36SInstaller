@@ -302,7 +302,7 @@
     <string name="r36_mips_done_title">TreeFrogUI est sur la carte</string>
     <string name="r36_mips_done_text">Éjecte la carte proprement, mets-la dans la console et allume. Ajoute tes ROMs dans les dossiers correspondants de roms/. Certains systèmes demandent des fichiers BIOS, à fournir toi-même.</string>
     <string name="r36_mips_license">TreeFrogUI est sous licence CC BY-NC-SA 4.0 (non commerciale). L\'appli le télécharge depuis ses propres releases ; les sauvegardes d\'usine viennent de la communauté (voir À propos).</string>
-    <string name="r36_mips_credits">Onglet TreeFrogUI : TreeFrogUI et les sauvegardes d\'usine</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Recommencer</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Ma console est-elle prise en charge ?</string>

@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI कार्ड पर है</string>
     <string name="r36_mips_done_text">कार्ड को सुरक्षित रूप से निकालें, कंसोल में लगाएँ और चालू करें। अपने ROM को roms/ के संबंधित फ़ोल्डरों में रखें। कुछ सिस्टम को BIOS फ़ाइलें चाहिए, जो आपको खुद जुटानी होंगी।</string>
     <string name="r36_mips_license">TreeFrogUI का लाइसेंस CC BY-NC-SA 4.0 (गैर-व्यावसायिक) है। ऐप इसे इसके अपने रिलीज़ से डाउनलोड करता है; मूल बैकअप समुदाय से आते हैं (परिचय देखें)।</string>
-    <string name="r36_mips_credits">TreeFrogUI टैब: TreeFrogUI और मूल बैकअप</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">फिर से शुरू करें</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">क्या मेरा कंसोल समर्थित है?</string>

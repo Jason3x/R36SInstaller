@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI está na tarxeta</string>
     <string name="r36_mips_done_text">Expulsa a tarxeta con seguridade, métea na consola e acende. Engade as túas ROM nos cartafoles correspondentes de roms/. Algúns sistemas precisan ficheiros BIOS, que debes conseguir ti.</string>
     <string name="r36_mips_license">TreeFrogUI ten licenza CC BY-NC-SA 4.0 (non comercial). A app descárgao das súas propias versións; as copias orixinais veñen da comunidade (ver Acerca de).</string>
-    <string name="r36_mips_credits">Lapela TreeFrogUI: TreeFrogUI e as copias orixinais</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Comezar de novo</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">A miña consola é compatible?</string>

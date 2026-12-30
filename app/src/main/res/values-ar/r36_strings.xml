@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI على البطاقة</string>
     <string name="r36_mips_done_text">أخرج البطاقة بأمان وضعها في الجهاز ثم شغّله. أضف ألعابك (ROM) في المجلدات المناسبة داخل roms/. بعض الأنظمة تحتاج ملفات BIOS عليك توفيرها بنفسك.</string>
     <string name="r36_mips_license">TreeFrogUI مرخّص بـ CC BY-NC-SA 4.0 (غير تجاري). ينزّله التطبيق من إصداراته الخاصة؛ والنسخ الاحتياطية الأصلية مصدرها المجتمع (انظر حول).</string>
-    <string name="r36_mips_credits">تبويب TreeFrogUI: TreeFrogUI والنسخ الاحتياطية الأصلية</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">البدء من جديد</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">هل جهازي مدعوم؟</string>

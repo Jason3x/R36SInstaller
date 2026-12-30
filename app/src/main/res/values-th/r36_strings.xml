@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI อยู่ในการ์ดแล้ว</string>
     <string name="r36_mips_done_text">ถอดการ์ดอย่างปลอดภัย ใส่ในเครื่องแล้วเปิดเครื่อง เพิ่มรอมของคุณในโฟลเดอร์ที่ตรงกันใน roms/ บางระบบต้องใช้ไฟล์ BIOS ซึ่งคุณต้องหาเอง</string>
     <string name="r36_mips_license">TreeFrogUI ใช้สัญญาอนุญาต CC BY-NC-SA 4.0 (ไม่ใช่เชิงพาณิชย์) แอปดาวน์โหลดจากรุ่นที่เผยแพร่ของโครงการเอง ส่วนข้อมูลสำรองดั้งเดิมมาจากชุมชน (ดู เกี่ยวกับ)</string>
-    <string name="r36_mips_credits">แท็บ TreeFrogUI: TreeFrogUI และข้อมูลสำรองดั้งเดิม</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">เริ่มใหม่</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">เครื่องของฉันรองรับไหม</string>

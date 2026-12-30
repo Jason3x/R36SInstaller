@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI staat op de kaart</string>
     <string name="r36_mips_done_text">Werp de kaart veilig uit, plaats hem in de console en zet aan. Zet je ROM\'s in de bijbehorende mappen van roms/. Sommige systemen hebben BIOS-bestanden nodig, die je zelf moet regelen.</string>
     <string name="r36_mips_license">TreeFrogUI valt onder CC BY-NC-SA 4.0 (niet-commercieel). De app downloadt het van zijn eigen releases; de originele back-ups komen van de community (zie Over).</string>
-    <string name="r36_mips_credits">Tabblad TreeFrogUI: TreeFrogUI en de originele back-ups</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Opnieuw beginnen</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Wordt mijn console ondersteund?</string>

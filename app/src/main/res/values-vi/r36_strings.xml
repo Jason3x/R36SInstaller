@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI đã có trong thẻ</string>
     <string name="r36_mips_done_text">Tháo thẻ an toàn, cho vào máy rồi bật nguồn. Thêm ROM vào các thư mục tương ứng trong roms/. Một số hệ thống cần tệp BIOS mà bạn phải tự chuẩn bị.</string>
     <string name="r36_mips_license">TreeFrogUI dùng giấy phép CC BY-NC-SA 4.0 (phi thương mại). Ứng dụng tải nó từ các bản phát hành riêng của nó; các bản sao lưu gốc do cộng đồng cung cấp (xem Giới thiệu).</string>
-    <string name="r36_mips_credits">Thẻ TreeFrogUI: TreeFrogUI và các bản sao lưu gốc</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Bắt đầu lại</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Máy chơi game của tôi có được hỗ trợ không?</string>

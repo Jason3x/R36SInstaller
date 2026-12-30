@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI가 카드에 콘솔되었습니다</string>
     <string name="r36_mips_done_text">카드를 안전하게 제거해 콘솔에 넣고 전원을 켜세요. ROM은 roms/의 해당 폴더에 넣으세요. 일부 시스템은 BIOS 파일이 필요하며, 직접 준비해야 합니다.</string>
     <string name="r36_mips_license">TreeFrogUI는 CC BY-NC-SA 4.0(비상업) 라이선스입니다. 앱은 TreeFrogUI 자체 릴리스에서 다운로드하며, 정품 백업은 커뮤니티에서 제공한 것입니다(\'정보\' 참고).</string>
-    <string name="r36_mips_credits">TreeFrogUI 탭: TreeFrogUI와 정품 백업</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">처음부터 다시</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">내 기기가 지원되나요?</string>

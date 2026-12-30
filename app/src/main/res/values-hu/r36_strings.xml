@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">A TreeFrogUI a kártyán van</string>
     <string name="r36_mips_done_text">Vedd ki biztonságosan a kártyát, tedd a konzolba, és kapcsold be. Tedd a ROM-jaidat a roms/ megfelelő mappáiba. Egyes rendszerekhez BIOS-fájlok kellenek, ezeket magadnak kell beszerezned.</string>
     <string name="r36_mips_license">A TreeFrogUI CC BY-NC-SA 4.0 licenc alatt áll (nem kereskedelmi). Az app a saját kiadásaiból tölti le; az eredeti mentések a közösségtől származnak (lásd: Névjegy).</string>
-    <string name="r36_mips_credits">TreeFrogUI fül: a TreeFrogUI és az eredeti mentések</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Újrakezdés</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Támogatott a konzolom?</string>

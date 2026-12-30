@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI на карте</string>
     <string name="r36_mips_done_text">Безопасно извлеките карту, вставьте её в консоль и включите. Добавьте свои ROM в соответствующие папки roms/. Некоторым системам нужны файлы BIOS, которые вы добываете сами.</string>
     <string name="r36_mips_license">TreeFrogUI распространяется по лицензии CC BY-NC-SA 4.0 (некоммерческой). Приложение скачивает его из его собственных релизов; оригинальные копии предоставлены сообществом (см. О приложении).</string>
-    <string name="r36_mips_credits">Вкладка TreeFrogUI: TreeFrogUI и оригинальные копии</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">Начать заново</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Поддерживается ли моя консоль?</string>

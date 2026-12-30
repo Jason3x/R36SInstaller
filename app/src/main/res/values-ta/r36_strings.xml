@@ -257,7 +257,7 @@
     <string name="r36_mips_done_title">TreeFrogUI கார்டில் உள்ளது</string>
     <string name="r36_mips_done_text">கார்டைப் பாதுகாப்பாக வெளியே எடுத்து, கன்சோலில் போட்டு இயக்கவும். உங்கள் ROM-களை roms/-இல் பொருந்தும் கோப்புறைகளில் சேர்க்கவும். சில அமைப்புகளுக்கு BIOS கோப்புகள் தேவை; அவற்றை நீங்களே ஏற்பாடு செய்ய வேண்டும்.</string>
     <string name="r36_mips_license">TreeFrogUI-க்கு CC BY-NC-SA 4.0 (வணிகமற்ற) உரிமம் உள்ளது. பயன்பாடு அதைத் தன் சொந்த வெளியீடுகளில் இருந்து பதிவிறக்கும்; அசல் காப்புப்பிரதிகள் சமூகத்திடமிருந்து வந்தவை (பற்றி பார்க்கவும்).</string>
-    <string name="r36_mips_credits">TreeFrogUI தாவல்: TreeFrogUI மற்றும் அசல் காப்புப்பிரதிகள்</string>
+    <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
     <string name="r36_mips_again">மீண்டும் தொடங்கவும்</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">என் கன்சோல் ஆதரிக்கப்படுகிறதா?</string>
