@@ -12,7 +12,7 @@
 ![Writer](https://img.shields.io/badge/Android%20writer-EtchDroid-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
 
-Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
+Put **ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI, Project Arcadia, muOS or AndR36oid** on a microSD card straight from your phone, then set your console's DTB or screen panel on the card: the steps of each system's own tool, with no computer and no root.
 All you need is a USB card reader. The same app also exists for **Windows and macOS**.
 
 [🇫🇷 Version française](README.fr.md)
@@ -21,7 +21,7 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 
 ## ✨ Features
 
-- 🎮 **Ten systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS and AndR36oid, with the card images for the R36S family
+- 🎮 **Twelve systems** — ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI, Project Arcadia, muOS and AndR36oid, with the card images for the R36S family
 - ⬇️ **Latest release, checked** — downloaded from the system's GitHub repository (resumable), SHA-256 verified when the release publishes one
 - 💾 **Write over USB (OTG)** — no root, written and read back to catch a faulty card or reader (the check can be switched off)
 - 📦 **Image never unpacked on the phone** — `.img`, `.img.xz`, `.img.gz`, `.zip`, `.7z` and split archives (`.7z.001`, …) are decompressed on the fly, so only the download needs room (4.3 GB for ArkOS4Clone instead of 17 GB)
@@ -173,7 +173,7 @@ R36S Installer is free software released under the **[GPL-3.0](LICENSE)**.
 
 Everything the app is built from is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
-**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, muOS and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
+**The systems are not in the app.** ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI, Project Arcadia, muOS and AndR36oid images are downloaded from their authors' releases, and their own licenses and terms apply to them.
 
 > The names ZyperOS and Zyper, and the Zyper mascot and logos, belong to Tarik Caramanico ([NOTICE](https://github.com/tarikbc/ZyperOS/blob/main/NOTICE)). This app names ZyperOS only to say what it installs, and ships none of its artwork. The app's icon is its own.
 
