@@ -55,7 +55,7 @@ import com.jason3x.r36sinstaller.mips.MipsDevice
 enum class Tab { INSTALL, DTB, HELP, ABOUT }
 enum class MipsStep { PICK, RESTORE, COPY, DONE }
 enum class ArcadiaStep { MODE, BOARD, RUN, DONE }
-enum class ArcadiaMode { IN_PLACE, NEW_CARD }
+enum class ArcadiaMode { IN_PLACE, NEW_CARD, UPDATE, RESTORE, LOGS, GAMES, COVERS, CHECK }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
 
@@ -898,6 +898,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     var arcadiaHaveBoard by mutableStateOf(false)
     var arcadiaOverwriteData by mutableStateOf(false)
     var arcadiaErase by mutableStateOf(false)
+    /** The lines a finished tool reports (card check, logs found, games copied, covers found). */
+    var arcadiaResult by mutableStateOf<List<String>>(emptyList())
+    var arcadiaDeleteData by mutableStateOf(false)
+    var arcadiaGameSystem by mutableStateOf(Arcadia.GAME_SYSTEMS.first())
+    /** The logs read off the card, waiting for the person to pick where to save them. */
+    var arcadiaLogs by mutableStateOf<ByteArray?>(null)
 
     fun arcadiaBack() {
         if (arcadiaBusy) return
@@ -910,7 +916,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun arcadiaChoose(m: ArcadiaMode) {
-        arcadiaMode = m; arcadiaError = null; arcadiaErase = false
+        arcadiaMode = m; arcadiaError = null; arcadiaErase = false; arcadiaResult = emptyList(); arcadiaLogs = null
         if (m == ArcadiaMode.NEW_CARD) { arcadiaBoard = null; arcadiaHaveBoard = false; arcadiaRescue = false; arcadiaStep = ArcadiaStep.BOARD }
         else arcadiaStep = ArcadiaStep.RUN
         refreshReaders()
@@ -1033,6 +1039,173 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+
+    // ---- tools for a card that has Project Arcadia on it (as in the Windows manager)
+
+    /** Opens the card, runs [block] on it (read/write), closes it. USB drops are retried [retries] times. */
+    private suspend fun <T> arcadiaOnCard(r: UsbReader, retries: Int = 3, block: (BootFs, RawDisk) -> T): T = withContext(Dispatchers.IO) {
+        var attempt = 0
+        while (true) {
+            var dk: RawDisk? = null
+            try {
+                dk = UsbCard.open(ctx, r)
+                val f = BootFs.open(dk)
+                fs = f; disk = dk
+                val out = block(f, dk)
+                f.flush()
+                return@withContext out
+            } catch (e: Exception) {
+                if (!isUsbFailure(e) || ++attempt > retries) throw e
+                Log.w("R36SInstaller", "USB failure, reconnecting", e)
+                runCatching { fs?.close() }; runCatching { dk?.close() }; fs = null; disk = null
+                delay(1500L * attempt)
+            }
+        }
+        @Suppress("UNREACHABLE_CODE") error("unreachable")
+    }
+
+    private fun arcadiaTool(retries: Int = 3, prepare: suspend () -> Unit = {}, block: (BootFs, RawDisk) -> List<String>) {
+        val r = reader ?: run { arcadiaError = ctx.getString(R.string.r36_no_reader); return }
+        if (arcadiaBusy) return
+        closeCard()
+        arcadiaBusy = true; arcadiaError = null; arcadiaPhase = 1; arcadiaDone = 0; arcadiaTotal = -1; arcadiaCurrent = ""
+        viewModelScope.launch {
+            val dir = File(ctx.cacheDir, "arcadia")
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                prepare()
+                arcadiaPhase = 3; arcadiaDone = 0; arcadiaTotal = -1
+                arcadiaResult = arcadiaOnCard(r, retries, block)
+                closeCard()
+                arcadiaStep = ArcadiaStep.DONE
+            } catch (e: Exception) {
+                arcadiaError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally {
+                closeCard(); arcadiaBusy = false
+                withContext(Dispatchers.IO) { runCatching { dir.deleteRecursively() } }
+            }
+        }
+    }
+
+    /** Update: only nzroot.img and VERSION are replaced; the games, saves and the backup stay. */
+    fun arcadiaUpdate() {
+        val dir = File(ctx.cacheDir, "arcadia")
+        var job: Arcadia.Job? = null
+        arcadiaTool(prepare = {
+            arcadiaPhase = 0
+            val pack = withContext(Dispatchers.IO) { Arcadia.readPack(arcadiaFetch(Arcadia.PACK, dir)) }
+            job = Arcadia.Job(pack, arcadiaFetch(Arcadia.NZROOT_GZ, dir), null, null, false, false)
+        }) { f, _ ->
+            arcadiaPhase = 3
+            Arcadia.update(f, job!!, { n, t -> arcadiaDone = n; arcadiaTotal = t }, { arcadiaCurrent = it })
+            listOf(ctx.getString(R.string.r36_arc_update_done))
+        }
+    }
+
+    /** Uninstall: the console's own boot files come back from nzeus/backup. */
+    fun arcadiaRestoreStock() {
+        val del = arcadiaDeleteData
+        arcadiaTool(retries = 1) { f, _ ->
+            Arcadia.restoreStock(f, del)
+            listOf(ctx.getString(if (del) R.string.r36_arc_restore_done_deleted else R.string.r36_arc_restore_done))
+        }
+    }
+
+    /** Logs: read off the card (nothing on it changes), then saved wherever the person picks. */
+    fun arcadiaReadLogs() {
+        arcadiaTool(retries = 1) { f, _ ->
+            val logs = Arcadia.collectLogs(f)
+            if (logs.isEmpty()) throw IllegalStateException(ctx.getString(R.string.r36_arc_logs_none))
+            val sb = StringBuilder()
+            for ((n, d) in logs) sb.append("===== ").append(n).append(" =====\n").append(String(d, Charsets.UTF_8)).append("\n")
+            arcadiaLogs = sb.toString().toByteArray()
+            logs.map { it.first }
+        }
+    }
+
+    fun arcadiaSaveLogs(uri: android.net.Uri) {
+        val data = arcadiaLogs ?: return
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { ctx.contentResolver.openOutputStream(uri)!!.use { it.write(data) } }
+                arcadiaResult = arcadiaResult + ctx.getString(R.string.r36_arc_logs_saved)
+            } catch (e: Exception) { arcadiaError = e.message ?: e.toString() }
+        }
+    }
+
+    /** Games: the picked files are copied to nzeus/games/roms/<system>. */
+    fun arcadiaAddGames(uris: List<android.net.Uri>) {
+        if (uris.isEmpty()) return
+        val system = arcadiaGameSystem
+        arcadiaTool(retries = 1) { f, _ ->
+            if (!Arcadia.isArcadia(f)) throw IllegalStateException(ctx.getString(R.string.r36_arc_not_installed))
+            var copied = 0; var skipped = 0
+            val cr = ctx.contentResolver
+            val items = uris.map { u ->
+                var name = u.lastPathSegment?.substringAfterLast('/') ?: "game"
+                var size = -1L
+                cr.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE), null, null, null)?.use { c ->
+                    if (c.moveToFirst()) { c.getString(0)?.let { name = it }; size = c.getLong(1) }
+                }
+                Triple(u, name, size)
+            }
+            val need = items.sumOf { maxOf(it.third, 0L) }
+            f.freeBytes?.let { if (it < need + (20L shl 20)) throw IllegalStateException(ctx.getString(R.string.r36_arc_games_space, need shr 20, it shr 20)) }
+            arcadiaTotal = need; arcadiaDone = 0
+            for ((u, name, size) in items) {
+                arcadiaCurrent = name
+                val sz = if (size >= 0) size else cr.openAssetFileDescriptor(u, "r")?.use { it.length } ?: -1L
+                if (sz < 0) throw IllegalStateException(ctx.getString(R.string.r36_arc_games_size, name))
+                val counted = object : java.io.FilterInputStream(cr.openInputStream(u)!!) {
+                    override fun read(b: ByteArray, off: Int, len: Int) = super.read(b, off, len).also { if (it > 0) arcadiaDone += it }
+                }
+                counted.use { if (Arcadia.addGame(f, system, name, sz, it)) copied++ else { skipped++; arcadiaDone += sz } }
+            }
+            listOf(ctx.getString(R.string.r36_arc_games_done, copied, skipped, system))
+        }
+    }
+
+    /** Covers: 200x200 box art from Libretro Thumbnails for the games that have none. */
+    fun arcadiaCovers() {
+        arcadiaTool(retries = 1) { f, _ ->
+            if (!Arcadia.isArcadia(f)) throw IllegalStateException(ctx.getString(R.string.r36_arc_not_installed))
+            var ok = 0; var have = 0; var missing = 0
+            for ((system, repo) in Arcadia.COVER_REPOS) {
+                val roms = if (!f.isDir("nzeus/games/roms/$system")) emptyList() else f.listFiles("nzeus/games/roms/$system").filter { it.substringAfterLast('.', "").lowercase() in Arcadia.ROM_EXTS }
+                for (rom in roms) {
+                    val stem = rom.substringBeforeLast('.')
+                    val out = "nzeus/games/covers/$system/$stem.png"
+                    arcadiaCurrent = "$system/$stem"
+                    if (f.isFile(out)) { have++; continue }
+                    var done = false
+                    for (cand in Arcadia.coverCandidates(stem)) {
+                        val png = runCatching { fetchCover(Arcadia.coverUrl(repo, cand)) }.getOrNull() ?: continue
+                        f.write(out, png); ok++; done = true; break
+                    }
+                    if (!done) missing++
+                }
+            }
+            listOf(ctx.getString(R.string.r36_arc_covers_done, ok, have, missing))
+        }
+    }
+
+    private fun fetchCover(url: String): ByteArray? {
+        val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        c.connectTimeout = 10000; c.readTimeout = 10000
+        try {
+            if (c.responseCode != 200) return null
+            val bytes = c.inputStream.use { it.readBytes() }
+            if (bytes.size <= 1024) return null
+            val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+            val side = minOf(bmp.width, bmp.height)
+            val square = android.graphics.Bitmap.createBitmap(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side)
+            val scaled = android.graphics.Bitmap.createScaledBitmap(square, 200, 200, true)
+            return java.io.ByteArrayOutputStream().also { scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        } finally { c.disconnect() }
+    }
+
+    /** Card check: what is on it, and a write test. A failed write is the sign of a locked or failing card. */
+    fun arcadiaCheck() = arcadiaTool(retries = 1) { f, d -> Arcadia.checkCard(f, d) }
 
     fun closeCard() {
         runCatching { fs?.close() }

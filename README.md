@@ -33,7 +33,7 @@ All you need is a USB card reader. The same app also exists for **Windows and ma
 - 🧹 **Self-cleaning cache** — downloaded files are deleted afterwards, leftovers older than 12 h at launch
 - 🧭 **Pick your console first** — R36S and RK3326 clones, or MIPS clones (R36SX, SF3000, GB350): the Consoles tab then shows only the systems made for it, with an "All systems" choice if you are not sure (Android)
 - 🐸 **TreeFrogUI tile** (Consoles tab) — for Hichip MIPS handhelds (R36SX, R36HD, SF3000 family, GB350), not the RK3326 R36S: restores the console's stock card backup, then downloads the latest [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) and copies it to the card (Android only)
-- 🕹️ **Project Arcadia tile** (Consoles tab) — only for the R36S V2.7 clone with the HiChip E3100 chip (not RK3326, not Allwinner A33): installs [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (Debian system, GPLv3) on the console's own card or on a new card, downloading its files from the author's GitHub releases (Android only)
+- 🕹️ **Project Arcadia tile** (Consoles tab) — only for the R36S V2.7 clone with the HiChip E3100 chip (not RK3326, not Allwinner A33): installs [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (Debian system, GPLv3) on the console's own card or on a new card, downloading its files from the author's GitHub releases, then update it, add your games, download covers, collect logs, check the card or go back to the console's own system (Android only)
 - 🌍 **41 languages** — follows your phone's language, the same list as EtchDroid
 
 ---

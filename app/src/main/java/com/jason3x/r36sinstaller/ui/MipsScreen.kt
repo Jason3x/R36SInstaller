@@ -1,5 +1,6 @@
 package com.jason3x.r36sinstaller.ui
 
+import com.jason3x.r36sinstaller.mips.Arcadia
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -188,6 +189,18 @@ fun ArcadiaScreen(vm: MainViewModel) {
                     Text(stringResource(R.string.r36_arc_new), color = Palette.Text, fontWeight = FontWeight.SemiBold)
                     Muted(stringResource(R.string.r36_arc_new_hint))
                 }
+                Muted(stringResource(R.string.r36_arc_tools_title))
+                for ((m, t, h) in listOf(
+                    Triple(ArcadiaMode.UPDATE, R.string.r36_arc_update, R.string.r36_arc_update_hint),
+                    Triple(ArcadiaMode.GAMES, R.string.r36_arc_games, R.string.r36_arc_games_hint),
+                    Triple(ArcadiaMode.COVERS, R.string.r36_arc_covers, R.string.r36_arc_covers_hint),
+                    Triple(ArcadiaMode.CHECK, R.string.r36_arc_check, R.string.r36_arc_check_hint),
+                    Triple(ArcadiaMode.LOGS, R.string.r36_arc_logs, R.string.r36_arc_logs_hint),
+                    Triple(ArcadiaMode.RESTORE, R.string.r36_arc_restore, R.string.r36_arc_restore_hint),
+                )) Card(onClick = { vm.arcadiaChoose(m) }) {
+                    Text(stringResource(t), color = Palette.Text, fontWeight = FontWeight.SemiBold)
+                    Muted(stringResource(h))
+                }
                 SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
                 Muted(stringResource(R.string.r36_arc_credit))
             }
@@ -205,6 +218,7 @@ fun ArcadiaScreen(vm: MainViewModel) {
                 SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
             }
             ArcadiaStep.RUN -> {
+                if (vm.arcadiaMode !in listOf(ArcadiaMode.NEW_CARD, ArcadiaMode.IN_PLACE)) { ArcadiaToolRun(vm); return@Column }
                 val newCard = vm.arcadiaMode == ArcadiaMode.NEW_CARD
                 Step(if (newCard) 2 else 1, stringResource(if (newCard) R.string.r36_arc_run_new else R.string.r36_arc_run_inplace))
                 Muted(stringResource(R.string.r36_arc_run_hint))
@@ -245,9 +259,77 @@ fun ArcadiaScreen(vm: MainViewModel) {
             }
             ArcadiaStep.DONE -> {
                 Step(3, stringResource(R.string.r36_mips_done_title))
-                Notice(stringResource(R.string.r36_arc_done), Palette.AccentLight)
+                if (vm.arcadiaMode == ArcadiaMode.NEW_CARD || vm.arcadiaMode == ArcadiaMode.IN_PLACE) Notice(stringResource(R.string.r36_arc_done), Palette.AccentLight)
+                else vm.arcadiaResult.forEach { Notice(it, Palette.AccentLight) }
+                vm.arcadiaError?.let { Notice(it, Palette.Danger) }
+                if (vm.arcadiaMode == ArcadiaMode.LOGS && vm.arcadiaLogs != null) {
+                    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri -> uri?.let(vm::arcadiaSaveLogs) }
+                    MainButton(stringResource(R.string.r36_arc_logs_save)) { save.launch("arcadia-logs.txt") }
+                }
                 SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
             }
         }
     }
+}
+
+/** The screen of one tool: pick the card, say what is needed, run. */
+@Composable
+private fun ArcadiaToolRun(vm: MainViewModel) {
+    val mode = vm.arcadiaMode
+    val title = when (mode) {
+        ArcadiaMode.UPDATE -> R.string.r36_arc_update
+        ArcadiaMode.RESTORE -> R.string.r36_arc_restore
+        ArcadiaMode.LOGS -> R.string.r36_arc_logs
+        ArcadiaMode.GAMES -> R.string.r36_arc_games
+        ArcadiaMode.COVERS -> R.string.r36_arc_covers
+        else -> R.string.r36_arc_check
+    }
+    Step(1, stringResource(title))
+    vm.arcadiaError?.let { Notice(it, Palette.Danger) }
+    if (vm.arcadiaBusy) {
+        val label = when (vm.arcadiaPhase) { 0 -> R.string.r36_arc_ph_download; 1 -> R.string.r36_mips_phase_checksum; else -> R.string.r36_arc_ph_copy }
+        Progress(stringResource(label), vm.arcadiaDone, vm.arcadiaTotal, vm.arcadiaCurrent)
+        Muted(stringResource(R.string.r36_arc_keep_open))
+        return
+    }
+    Muted(stringResource(when (mode) {
+        ArcadiaMode.UPDATE -> R.string.r36_arc_update_hint
+        ArcadiaMode.RESTORE -> R.string.r36_arc_restore_hint
+        ArcadiaMode.LOGS -> R.string.r36_arc_logs_hint
+        ArcadiaMode.GAMES -> R.string.r36_arc_games_hint
+        ArcadiaMode.COVERS -> R.string.r36_arc_covers_hint
+        else -> R.string.r36_arc_check_hint
+    }))
+    if (vm.readers.isEmpty()) Notice(stringResource(R.string.r36_plug_reader), Palette.Warn)
+    vm.readers.forEach { r -> Card(onClick = { vm.selectReader(r) }, selected = vm.reader == r) { Text(r.name, color = Palette.Text) } }
+    val ok = vm.reader != null
+    when (mode) {
+        ArcadiaMode.UPDATE -> MainButton(stringResource(R.string.r36_arc_update), enabled = ok) { vm.arcadiaUpdate() }
+        ArcadiaMode.RESTORE -> {
+            Card(onClick = { vm.arcadiaDeleteData = !vm.arcadiaDeleteData }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(vm.arcadiaDeleteData, { vm.arcadiaDeleteData = it }, colors = CheckboxDefaults.colors(checkedColor = Palette.Accent))
+                    Text(stringResource(R.string.r36_arc_restore_delete), color = Palette.Text)
+                }
+            }
+            MainButton(stringResource(R.string.r36_arc_restore), enabled = ok) { vm.arcadiaRestoreStock() }
+        }
+        ArcadiaMode.LOGS -> MainButton(stringResource(R.string.r36_arc_logs), enabled = ok) { vm.arcadiaReadLogs() }
+        ArcadiaMode.GAMES -> {
+            val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { vm.arcadiaAddGames(it) }
+            Muted(stringResource(R.string.r36_arc_games_system))
+            Arcadia.GAME_SYSTEMS.chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { sys ->
+                        Card(onClick = { vm.arcadiaGameSystem = sys }, selected = vm.arcadiaGameSystem == sys, modifier = Modifier.weight(1f)) { Text(sys, color = Palette.Text) }
+                    }
+                }
+            }
+            MainButton(stringResource(R.string.r36_arc_games_pick), enabled = ok) { pick.launch(arrayOf("*/*")) }
+        }
+        ArcadiaMode.COVERS -> MainButton(stringResource(R.string.r36_arc_covers), enabled = ok) { vm.arcadiaCovers() }
+        else -> MainButton(stringResource(R.string.r36_arc_check), enabled = ok) { vm.arcadiaCheck() }
+    }
+    SecondButton(stringResource(R.string.r36_refresh), Modifier.fillMaxWidth()) { vm.refreshReaders() }
+    SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
 }

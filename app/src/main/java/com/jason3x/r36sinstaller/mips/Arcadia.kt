@@ -238,20 +238,163 @@ object Arcadia {
         }
     }
 
-    /** Keeps the console's own boot files once in nzeus\backup (never Arcadia's own copies), with a SHA256SUMS list. */
+    private fun appendLog(fs: BootFs, text: String) {
+        val old = if (fs.isFile("nzeus/install-log.txt")) fs.readText("nzeus/install-log.txt") else ""
+        val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date())
+        fs.write("nzeus/install-log.txt", (old + stamp + " " + text + "\n").toByteArray())
+    }
+
+    /**
+     * Keeps the console's own boot files once in nzeus\backup (never Arcadia's own files as "stock": nobody could give
+     * the maker's back), with a SHA256SUMS list. The start-up picture is kept too, while the card still has the console's.
+     */
     private fun saveStockFiles(fs: BootFs, pack: Pack) {
-        if (fs.isDir("nzeus/backup") && fs.listFiles("nzeus/backup").isNotEmpty()) return
-        val ours = mapOf("advapi32.dll" to sha256(pack.advapi), "ApplicationFrame.dll" to sha256(pack.applicationFrame), "xgame-logo.bmp" to sha256(pack.logo))
-        val sums = StringBuilder()
-        for ((name, mine) in ours) {
-            val src = "cubegm/$name"
-            if (!fs.isFile(src)) continue
-            val data = fs.read(src)
-            val sum = sha256(data)
-            if (sum == mine) continue
-            fs.write("nzeus/backup/$name", data)
-            sums.append(sum).append("  ").append(name).append('\n')
+        if (fs.isFile("nzeus/new-card")) return // a new card never had the console's system
+        val names = listOf("advapi32.dll", "ApplicationFrame.dll")
+        val have = names.filter { fs.isFile("nzeus/backup/$it") }
+        if (have.isEmpty()) {
+            val left = listOf("VERSION", "nzroot.img", "nzdata.img", "install-log.txt").any { fs.isFile("nzeus/$it") }
+            if (left || sha256(fs.read("cubegm/advapi32.dll")) == sha256(pack.advapi))
+                throw IOException("This card already has Project Arcadia on it, but the saved stock files (nzeus\\backup) are missing, so they can't be saved again. Nothing was changed.")
+            for (n in names) {
+                if (!fs.isFile("cubegm/$n")) throw IOException("cubegm\\$n is not on this card: it is not the console's own card")
+                fs.write("nzeus/backup/$n", fs.read("cubegm/$n"))
+            }
+            appendLog(fs, "saved the stock advapi32.dll and ApplicationFrame.dll to nzeus\\backup")
+        } else if (have.size != 2) throw IOException("Only part of the saved stock files is on this card (nzeus\\backup). Nothing was changed.")
+        if (!fs.isFile("nzeus/backup/SHA256SUMS"))
+            fs.write("nzeus/backup/SHA256SUMS", names.joinToString("") { sha256(fs.read("nzeus/backup/$it")) + "  " + it + "\n" }.toByteArray())
+        if (!fs.isFile("nzeus/backup/xgame-logo.bmp") && fs.isFile("cubegm/xgame-logo.bmp")) {
+            val logo = fs.read("cubegm/xgame-logo.bmp")
+            if (sha256(logo) != sha256(pack.logo)) {
+                fs.write("nzeus/backup/xgame-logo.bmp", logo)
+                fs.write("nzeus/backup/SHA256SUMS", (fs.readText("nzeus/backup/SHA256SUMS") + sha256(logo) + "  xgame-logo.bmp\n").toByteArray())
+                appendLog(fs, "saved the stock start-up picture (xgame-logo.bmp) to nzeus\\backup")
+            }
         }
-        if (sums.isNotEmpty()) fs.write("nzeus/backup/SHA256SUMS", sums.toString().toByteArray())
+    }
+
+    // ------------------------------------------------------------------ tools for a card that has Arcadia
+
+    val GAME_SYSTEMS = listOf("psx", "nes", "gb", "gbc", "gba", "snes", "megadrive", "mastersystem", "gamegear", "sg1000")
+
+    fun isArcadia(fs: BootFs) = fs.isFile("nzeus/VERSION") || fs.isFile("nzeus/nzroot.img")
+
+    /** Updates only nzeus\nzroot.img and VERSION: the games, saves, settings and the backup stay. */
+    fun update(fs: BootFs, job: Job, progress: (Long, Long) -> Unit = { _, _ -> }, log: (String) -> Unit = {}) {
+        if (!isArcadia(fs)) throw IOException("This card has no Project Arcadia on it (nzeus\\VERSION is missing): install it first")
+        val need = job.nzrootSize + (100L shl 20)
+        fs.freeBytes?.let { free ->
+            val reuse = if (fs.isFile("nzeus/nzroot.img")) job.nzrootSize else 0L
+            if (free + reuse < need) throw IOException("Not enough free space: ${need shr 20} MB are needed, ${(free + reuse) shr 20} MB are free. Free some space and try again.")
+        }
+        fs.delete("nzeus/VERSION") // goes back last: a cut-short update is not taken for a finished one
+        log("nzroot.img")
+        GZIPInputStream(job.nzrootGz.inputStream().buffered(1 shl 20), 1 shl 16).use {
+            streamFile(fs, "nzeus/nzroot.img", job.nzrootSize, it, job.nzrootSha, 0, job.nzrootSize + 1, progress)
+        }
+        fs.write("nzeus/VERSION", job.pack.version)
+        appendLog(fs, "updated Project Arcadia (nzroot.img and VERSION only)")
+        progress(job.nzrootSize + 1, job.nzrootSize + 1)
+    }
+
+    /** Why this card can't go back to the console's own system, or null when it can. */
+    fun noStockReason(fs: BootFs): String? = when {
+        fs.isFile("nzeus/rescue-card") -> "This card was made without the console's original card, so the console's own system was never on it. There is no stock system to go back to: this card is Project Arcadia only. Nothing was changed."
+        fs.isFile("nzeus/new-card") -> "This card was set up as a new card, so the console's own system was never on it. Use your original card for that. Nothing was changed."
+        else -> null
+    }
+
+    /** Puts the console's own boot files back from nzeus\backup, and takes Arcadia's system off (its data stays unless [deleteData]). */
+    fun restoreStock(fs: BootFs, deleteData: Boolean) {
+        noStockReason(fs)?.let { throw IOException(it) }
+        if (!fs.isFile("nzeus/backup/SHA256SUMS")) throw IOException("No Project Arcadia backup on this card (nzeus\\backup), so there is nothing to put back.")
+        for (line in fs.readText("nzeus/backup/SHA256SUMS").lines().filter { it.isNotBlank() }) {
+            val parts = line.trim().split(Regex("\\s+"), 2)
+            val n = parts.getOrNull(1) ?: continue
+            if (!fs.isFile("nzeus/backup/$n") || sha256(fs.read("nzeus/backup/$n")) != parts[0].lowercase())
+                throw IOException("the saved $n is damaged. Nothing was changed.")
+        }
+        val names = mutableListOf("ApplicationFrame.dll", "advapi32.dll")
+        if (fs.isFile("nzeus/backup/xgame-logo.bmp")) names += "xgame-logo.bmp"
+        for (n in names) if (!fs.isFile("nzeus/backup/$n")) throw IOException("the saved $n is missing. Nothing was changed.")
+        for (n in names) fs.write("cubegm/$n", fs.read("nzeus/backup/$n"))
+        for (f in listOf("nzeus/VERSION", "nzeus/nzroot.img")) if (fs.isFile(f)) fs.delete(f)
+        if (deleteData && fs.isFile("nzeus/nzdata.img")) fs.delete("nzeus/nzdata.img")
+        appendLog(fs, "uninstalled Project Arcadia: stock boot files back" + if (deleteData) ", data deleted" else ", data kept in nzeus\\nzdata.img")
+    }
+
+    /** The log files Arcadia leaves on the card, for a bug report. */
+    fun collectLogs(fs: BootFs): List<Pair<String, ByteArray>> =
+        listOf("boot-log.txt", "boot-log-previous.txt", "install-log.txt", "VERSION").filter { fs.isFile("nzeus/$it") }.map { it to fs.read("nzeus/$it") }
+
+    /** Copies one game to nzeus\games\roms\<system>. False when a file of that name and size is already there. */
+    fun addGame(fs: BootFs, system: String, name: String, size: Long, input: InputStream): Boolean {
+        require(system in GAME_SYSTEMS) { "unknown system $system" }
+        val clean = name.replace(Regex("[\\\\/:*?\"<>|]"), "_")
+        val path = "nzeus/games/roms/$system/$clean"
+        if (fs.isFile(path) && fs.fileSize(path) == size) return false
+        if (size == 0L) fs.write(path, ByteArray(0)) else fs.writeStream(path, size, input)
+        return true
+    }
+
+    /** Libretro Thumbnails repositories by game system, and the ROM extensions looked at. */
+    val COVER_REPOS = mapOf("gba" to "Nintendo_-_Game_Boy_Advance", "gbc" to "Nintendo_-_Game_Boy_Color", "gb" to "Nintendo_-_Game_Boy",
+        "nes" to "Nintendo_-_Nintendo_Entertainment_System", "snes" to "Nintendo_-_Super_Nintendo_Entertainment_System",
+        "megadrive" to "Sega_-_Mega_Drive_-_Genesis", "psx" to "Sony_-_PlayStation")
+    val ROM_EXTS = setOf("gba", "gbc", "gb", "nes", "sfc", "smc", "md", "bin", "gen", "chd", "pbp", "cue", "iso", "zip")
+
+    fun coverUrl(repo: String, name: String) =
+        "https://raw.githubusercontent.com/libretro-thumbnails/$repo/master/Named_Boxarts/" + java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20") + ".png"
+
+    /** The names a game's box art may have in Libretro Thumbnails, best first (the author's rules). */
+    fun coverCandidates(stem: String): List<String> {
+        val ic = RegexOption.IGNORE_CASE
+        val out = LinkedHashSet<String>()
+        val safe = stem.replace(Regex("[&*/:\"<>?\\\\|]"), "_")
+        out += safe
+        val noNum = safe.replace(Regex("^\\d+\\s*-\\s*"), "").replace(Regex("^\\[[^\\]]+\\][_\\s-]*"), "").trim()
+        val noNumSp = noNum.replace('_', ' ').replace(Regex("\\s+"), " ").trim()
+        if (noNum != safe) out += noNum
+        if (noNumSp.isNotEmpty() && noNumSp != noNum) {
+            val ti = noNumSp.lowercase().split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+            out += noNumSp; out += "$ti (USA)"; out += "$ti (USA, Europe)"; out += "$ti (Europe)"; out += "$ti (Japan)"
+        }
+        val clean = noNum.replace(Regex("\\s*\\([^)]*\\)\\s*"), " ").replace(Regex("\\s+"), " ").trim()
+        if (clean.isNotEmpty() && clean != noNum) { out += "$clean (USA)"; out += "$clean (USA, Europe)"; out += "$clean (USA, Australia)" }
+        val squash = clean.replace("Fire Red", "FireRed", true).replace("Leaf Green", "LeafGreen", true)
+        if (squash != clean) { out += "$squash (USA)"; out += "$squash (USA, Europe)"; out += "$squash Version (USA)"; out += "$squash Version (USA, Europe)" }
+        if (Regex("Fire\\s*Red", ic).containsMatchIn(clean)) { out += "Pokemon - FireRed Version (USA)"; out += "Pokemon - FireRed Version (USA, Europe)" }
+        if (Regex("Pokemon - Yellow", ic).containsMatchIn(clean)) {
+            out += "Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)"
+            out += "Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (GBC,SGB Enhanced)"
+        }
+        return out.toList()
+    }
+
+    /** A short report on a card: what is on it, and whether it can be written (a locked card or reader refuses). */
+    fun checkCard(fs: BootFs, raw: RawDisk): List<String> {
+        val out = ArrayList<String>()
+        out += "Card: ${raw.sizeBytes / 1_000_000} MB, ${raw.blockSize}-byte blocks"
+        val plain = Sector0.auto(raw)
+        val scrambled = plain !== raw
+        val sec = ByteBuffer.allocate(maxOf(512, raw.blockSize)).also { plain.readAligned(0, it) }
+        val flag = sec.get(444).toInt() and 0xff == 0x86 && sec.get(445).toInt() and 0xff == 0x28
+        out += "Sector 0: " + (if (scrambled) "scrambled like a console's own card" else "plain") + (if (flag) ", console flag present" else ", console flag missing")
+        com.jason3x.r36sinstaller.usb.PartitionTable.read(plain).forEach { out += "Partition ${it.index}: type ${it.type}, starts at ${it.startBytes shr 20} MB, ${it.lengthBytes shr 20} MB" }
+        out += "Folder cubegm: " + if (fs.isDir("cubegm")) "found" else "missing (not a console card)"
+        out += "Project Arcadia: " + if (isArcadia(fs)) "installed" + (if (fs.isFile("nzeus/VERSION")) " (version " + fs.readText("nzeus/VERSION").trim() + ")" else "") else "not installed"
+        out += "Console's own boot files saved (nzeus\\backup): " + if (fs.isFile("nzeus/backup/SHA256SUMS")) "yes" else "no"
+        fs.freeBytes?.let { out += "Free space: ${it shr 20} MB" }
+        val probe = ByteArray(4096) { (it * 7).toByte() }
+        try {
+            fs.write("nzeus/.write-test", probe)
+            val ok = fs.read("nzeus/.write-test").contentEquals(probe)
+            fs.delete("nzeus/.write-test")
+            out += if (ok) "Writing: works" else "Writing: what was written reads back differently. The card or the reader may be failing."
+        } catch (e: Exception) {
+            out += "Writing: FAILED (${e.message}). Check the lock slider of the SD adapter, try another reader, or the card may be at the end of its life."
+        }
+        return out
     }
 }

@@ -402,8 +402,10 @@ public final class FatLfnDirectory
         assert (this.longNameIndex.containsKey(lowerName));
         this.longNameIndex.remove(lowerName);
         
-        assert (this.shortNameIndex.containsKey(sn));
+        // (R36S Installer change: an all-capitals name such as "VERSION" is indexed under a short name
+        // that differs from the one read back, so the entry is also removed by identity)
         this.shortNameIndex.remove(sn);
+        this.shortNameIndex.values().remove(entry);
         this.usedNames.remove(sn.asSimpleString().toLowerCase(Locale.ROOT));
         
         // (when the long name is just the short name, e.g. "overlays", it was removed on the line above)

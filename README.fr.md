@@ -33,7 +33,7 @@ Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Wi
 - 🧹 **Cache autonettoyant** — les fichiers téléchargés sont supprimés ensuite, les restes de plus de 12 h au lancement
 - 🧭 **Choisissez d'abord votre console** — R36S et clones RK3326, ou clones MIPS (R36SX, SF3000, GB350) : l'onglet Consoles n'affiche alors que les systèmes prévus pour elle, avec « Tous les systèmes » si vous hésitez (Android)
 - 🐸 **Tuile TreeFrogUI** (onglet Consoles) — pour les consoles MIPS Hichip (R36SX, R36HD, famille SF3000, GB350), pas la R36S RK3326 : restaure la sauvegarde d'usine de la console, puis télécharge la dernière version de [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et la copie sur la carte (Android seulement)
-- 🕹️ **Tuile Project Arcadia** (onglet Consoles) — uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (ni RK3326, ni Allwinner A33) : installe [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (système Debian, GPLv3) sur la carte d'origine de la console ou sur une carte neuve, en téléchargeant ses fichiers depuis les releases GitHub de l'auteur (Android seulement)
+- 🕹️ **Tuile Project Arcadia** (onglet Consoles) — uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (ni RK3326, ni Allwinner A33) : installe [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (système Debian, GPLv3) sur la carte d'origine de la console ou sur une carte neuve, en téléchargeant ses fichiers depuis les releases GitHub de l'auteur, puis la mettre à jour, ajouter vos jeux, télécharger les jaquettes, récupérer les journaux, vérifier la carte ou revenir au système d'origine (Android seulement)
 - 🌍 **41 langues** — suit la langue du téléphone, la même liste qu'EtchDroid
 
 ---
