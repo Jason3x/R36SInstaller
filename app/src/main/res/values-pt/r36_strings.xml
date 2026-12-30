@@ -296,7 +296,7 @@
     <string name="r36_fam_rk">R36S e clones (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, não RK3326</string>
     <string name="r36_fam_all">Todos os sistemas</string>
-    <string name="r36_arc_intro">Um sistema Debian com menu de jogos para o clone R36S V2.7 (chip HiChip E3100, 128 MB). Por Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">SO de 640x480 ao estilo Switch para o clone R36S V2.7 (HiChip E3100, MIPS de 128 MB). Inclui jogos nativos em C, J2ME, gestor de tarefas, leitor de música ao estilo iPod, navegador offline, USB XInput/MTP/2.º ecrã, atualizações seguras que mantêm os dados e uma aplicação complementar para Windows. De Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Apenas para o clone R36S V2.7 com chip HiChip E3100 (placa HC16E3100V20: confira a marcação). Não use em consoles RK3326 nem Allwinner A33.</string>
     <string name="r36_arc_inplace">No cartão original da consola</string>
     <string name="r36_arc_inplace_hint">Os jogos ficam no cartão. Os ficheiros de arranque da consola são guardados em nzeus/backup. Precisa de cerca de 5 GB livres.</string>
@@ -307,7 +307,7 @@
     <string name="r36_arc_board_hint">Coloque no leitor o cartão SD ORIGINAL da consola (o que veio com ela). Só se lê cubegm/Bubbles.scr; o cartão não é alterado.</string>
     <string name="r36_arc_board_read">Ler o cartão original</string>
     <string name="r36_arc_board_rescue">Não tenho o cartão original</string>
-    <string name="r36_arc_rescue_warn">Sem o cartão original usa-se o ficheiro de placa do próprio Arcadia: o sistema original da consola não poderá voltar ao cartão novo.</string>
+    <string name="r36_arc_rescue_warn">Sem o cartão original usa-se o ficheiro de placa do próprio Arcadia: o sistema original da consola não poderá voltar ao cartão novo. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Instalar no cartão novo</string>
     <string name="r36_arc_run_inplace">Instalar no cartão da consola</string>
     <string name="r36_arc_run_hint">Coloque no leitor o cartão onde vai escrever. Transferem-se cerca de 4,8 GB e a cópia demora muito: mantenha a app aberta e o cartão ligado.</string>

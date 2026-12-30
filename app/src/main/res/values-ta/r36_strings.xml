@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S மற்றும் குளோன்கள் (RK3326)</string>
     <string name="r36_fam_mips">MIPS சிப், RK3326 அல்ல</string>
     <string name="r36_fam_all">அனைத்து அமைப்புகளும்</string>
-    <string name="r36_arc_intro">R36S V2.7 குளோனுக்கான (HiChip E3100 சிப், 128 MB) விளையாட்டு மெனுவுடன் கூடிய Debian அமைப்பு. உருவாக்கியவர்: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">R36S V2.7 குளோனுக்கான (HiChip E3100, 128 MB MIPS) Switch பாணி 640x480 OS. நேட்டிவ் C விளையாட்டுகள், J2ME, டாஸ்க் மேனேஜர், iPod பாணி இசை இயக்கி, ஆஃப்லைன் உலாவி, USB XInput/MTP/2வது திரை, தரவைப் பாதுகாக்கும் பாதுகாப்பான புதுப்பிப்புகள் மற்றும் Windows துணை செயலி ஆகியவை உள்ளன. உருவாக்கியவர்: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">HiChip E3100 சிப் கொண்ட R36S V2.7 குளோனுக்கு மட்டும் (பலகை HC16E3100V20: குறியீட்டைச் சரிபாருங்கள்). RK3326 அல்லது Allwinner A33 கருவிகளில் பயன்படுத்தாதீர்கள்.</string>
     <string name="r36_arc_inplace">கருவியின் சொந்த அட்டையில்</string>
     <string name="r36_arc_inplace_hint">விளையாட்டுகள் அட்டையிலேயே இருக்கும். கருவியின் துவக்கக் கோப்புகள் nzeus/backup இல் சேமிக்கப்படும். சுமார் 5 GB காலி இடம் தேவை.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">கருவியின் அசல் SD அட்டையை (உடன் வந்தது) ரீடரில் செருகுங்கள். cubegm/Bubbles.scr மட்டும் படிக்கப்படும்; அட்டை மாறாது.</string>
     <string name="r36_arc_board_read">அசல் அட்டையைப் படி</string>
     <string name="r36_arc_board_rescue">என்னிடம் அசல் அட்டை இல்லை</string>
-    <string name="r36_arc_rescue_warn">அசல் அட்டை இல்லாவிட்டால் Arcadia வின் சொந்த பலகைக் கோப்பு பயன்படுத்தப்படும்: கருவியின் சொந்த அமைப்பு புதிய அட்டைக்குத் திரும்ப முடியாது.</string>
+    <string name="r36_arc_rescue_warn">அசல் அட்டை இல்லாவிட்டால் Arcadia வின் சொந்த பலகைக் கோப்பு பயன்படுத்தப்படும்: கருவியின் சொந்த அமைப்பு புதிய அட்டைக்குத் திரும்ப முடியாது. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">புதிய அட்டையில் நிறுவு</string>
     <string name="r36_arc_run_inplace">கருவியின் அட்டையில் நிறுவு</string>
     <string name="r36_arc_run_hint">எழுத வேண்டிய அட்டையை ரீடரில் செருகுங்கள். சுமார் 4.8 GB பதிவிறக்கப்படும், நகலெடுக்க நீண்ட நேரம் ஆகும்: செயலியைத் திறந்தே வைத்து, அட்டையை இணைத்தே வையுங்கள்.</string>

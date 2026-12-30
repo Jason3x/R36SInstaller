@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S e clones (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, no RK3326</string>
     <string name="r36_fam_all">Totu is sistemas</string>
-    <string name="r36_arc_intro">Unu sistema Debian cun menù de giogos pro su clone R36S V2.7 (chip HiChip E3100, 128 MB). De Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">SO de 640x480 a manera de Switch pro su clone R36S V2.7 (HiChip E3100, MIPS de 128 MB). Ddi est incluidu giogos nativos in C, J2ME, gestore de traballos, riproduidore de museca a manera de iPod, navigadore foras de connessione, USB XInput/MTP/2ª ischermu, atualizatziones seguras chi mantenint is datos e un\'aplicatzione cumpanzia pro Windows. De Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Isceti pro su clone R36S V2.7 cun su chip HiChip E3100 (ischeda HC16E3100V20: controlla su marcadu). Non l\'impreguis in cunsolas RK3326 o Allwinner A33.</string>
     <string name="r36_arc_inplace">In sa carta originale de sa cunsola</string>
     <string name="r36_arc_inplace_hint">Is giogos abarrant in sa carta. Is archìvios de avviu de sa cunsola benint sarvados in nzeus/backup. Serbint unos 5 GB lìberos.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Pone in su letore sa carta SD ORIGINALE de sa cunsola (cussa chi fiat cun issa). Benit lèghidu isceti cubegm/Bubbles.scr; sa carta no cambiat.</string>
     <string name="r36_arc_board_read">Leghe sa carta originale</string>
     <string name="r36_arc_board_rescue">Non tenzo sa carta originale</string>
-    <string name="r36_arc_rescue_warn">Sena sa carta originale s\'impreat s\'archìviu de s\'ischeda de Arcadia: su sistema de sa cunsola no podet torrare in sa carta noa.</string>
+    <string name="r36_arc_rescue_warn">Sena sa carta originale s\'impreat s\'archìviu de s\'ischeda de Arcadia: su sistema de sa cunsola no podet torrare in sa carta noa. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Installa in sa carta noa</string>
     <string name="r36_arc_run_inplace">Installa in sa carta de sa cunsola</string>
     <string name="r36_arc_run_hint">Pone in su letore sa carta in ue s\'at a iscrìere. Si iscarrigant unos 4,8 GB e sa còpia durat meda: lassa s\'app abèrta e sa carta connètida.</string>

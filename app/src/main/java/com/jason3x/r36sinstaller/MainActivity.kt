@@ -127,7 +127,7 @@ fun App(vm: MainViewModel) {
     ) {
         Spacer(Modifier.height(12.dp))
         Text("R36S Installer", color = Palette.Text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-        Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · X7 Game · muOS · AndR36oid")
+        Muted("ArkOS4Clone · dArkOS4Clone · dArkOSen · ROCKNIX · ZyperOS · Zenith · PaperPlane · X7 Game · TreeFrogUI · Project Arcadia · muOS · AndR36oid")
         Spacer(Modifier.height(14.dp))
         PillTabs(
             listOf(stringResource(R.string.r36_tab_install), stringResource(R.string.r36_tab_dtb), stringResource(R.string.r36_tab_help), stringResource(R.string.r36_tab_about)),

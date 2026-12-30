@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S ja klooni (RK3326)</string>
     <string name="r36_fam_mips">MIPS-siru, ei RK3326</string>
     <string name="r36_fam_all">Kaikki järjestelmät</string>
-    <string name="r36_arc_intro">Debian-järjestelmä pelivalikolla R36S V2.7 -kloonille (HiChip E3100 -siru, 128 MB). Tekijä: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Switch-tyylinen 640x480-käyttöjärjestelmä R36S V2.7 -klooniin (HiChip E3100, 128 Mt MIPS). Sisältää natiivit C-pelit, J2MEn, tehtävienhallinnan, iPod-tyylisen musiikkisoittimen, offline-selaimen, USB XInput/MTP/2. näytön, turvalliset päivitykset, jotka säilyttävät tiedot, ja Windows-oheissovelluksen. Tekijä: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Vain R36S V2.7 -kloonille, jossa on HiChip E3100 -siru (kortti HC16E3100V20: tarkista merkintä). Älä käytä RK3326- tai Allwinner A33 -konsoleilla.</string>
     <string name="r36_arc_inplace">Konsolin omalle kortille</string>
     <string name="r36_arc_inplace_hint">Pelit pysyvät kortilla. Konsolin käynnistystiedostot tallennetaan kansioon nzeus/backup. Tarvitaan noin 5 Gt vapaata tilaa.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Aseta konsolin ALKUPERÄINEN SD-kortti (se, joka tuli mukana) lukijaan. Vain cubegm/Bubbles.scr luetaan; korttia ei muuteta.</string>
     <string name="r36_arc_board_read">Lue alkuperäinen kortti</string>
     <string name="r36_arc_board_rescue">Minulla ei ole alkuperäistä korttia</string>
-    <string name="r36_arc_rescue_warn">Ilman alkuperäistä korttia käytetään Arcadian omaa korttitiedostoa: konsolin oma järjestelmä ei voi palata uudelle kortille.</string>
+    <string name="r36_arc_rescue_warn">Ilman alkuperäistä korttia käytetään Arcadian omaa korttitiedostoa: konsolin oma järjestelmä ei voi palata uudelle kortille. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Asenna uudelle kortille</string>
     <string name="r36_arc_run_inplace">Asenna konsolin kortille</string>
     <string name="r36_arc_run_hint">Aseta kirjoitettava kortti lukijaan. Noin 4,8 Gt ladataan ja kopiointi kestää kauan: pidä sovellus auki ja kortti kiinni.</string>

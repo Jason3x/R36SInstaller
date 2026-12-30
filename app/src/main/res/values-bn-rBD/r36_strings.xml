@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S ও ক্লোন (RK3326)</string>
     <string name="r36_fam_mips">MIPS চিপ, RK3326 নয়</string>
     <string name="r36_fam_all">সব সিস্টেম</string>
-    <string name="r36_arc_intro">R36S V2.7 ক্লোনের (HiChip E3100 চিপ, 128 MB) জন্য গেম মেনুসহ একটি Debian সিস্টেম। নির্মাতা: Mehul Jain (GPLv3)।</string>
+    <string name="r36_arc_intro">R36S V2.7 ক্লোনের জন্য Switch-ধাঁচের 640x480 OS (HiChip E3100, 128 MB MIPS)। এতে আছে নেটিভ C গেম, J2ME, টাস্ক ম্যানেজার, iPod-ধাঁচের মিউজিক প্লেয়ার, অফলাইন ব্রাউজার, USB XInput/MTP/২য় স্ক্রিন, ডেটা রেখে নিরাপদ আপডেট এবং একটি Windows সহযোগী অ্যাপ। তৈরি করেছেন Mehul Jain (GPLv3)।</string>
     <string name="r36_arc_only">শুধু HiChip E3100 চিপযুক্ত R36S V2.7 ক্লোনের জন্য (বোর্ড HC16E3100V20: চিহ্ন দেখে নিন)। RK3326 বা Allwinner A33 কনসোলে ব্যবহার করবেন না।</string>
     <string name="r36_arc_inplace">কনসোলের নিজস্ব কার্ডে</string>
     <string name="r36_arc_inplace_hint">গেম কার্ডেই থাকে। কনসোলের বুট ফাইল nzeus/backup-এ সংরক্ষিত হয়। প্রায় ৫ GB ফাঁকা জায়গা লাগে।</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">কনসোলের আসল SD কার্ড (যেটা সঙ্গে এসেছিল) রিডারে লাগান। শুধু cubegm/Bubbles.scr পড়া হয়; কার্ড বদলায় না।</string>
     <string name="r36_arc_board_read">আসল কার্ড পড়ুন</string>
     <string name="r36_arc_board_rescue">আমার কাছে আসল কার্ড নেই</string>
-    <string name="r36_arc_rescue_warn">আসল কার্ড ছাড়া Arcadia-র নিজস্ব বোর্ড ফাইল ব্যবহার হয়: কনসোলের নিজস্ব সিস্টেম নতুন কার্ডে ফিরে আসতে পারবে না।</string>
+    <string name="r36_arc_rescue_warn">আসল কার্ড ছাড়া Arcadia-র নিজস্ব বোর্ড ফাইল ব্যবহার হয়: কনসোলের নিজস্ব সিস্টেম নতুন কার্ডে ফিরে আসতে পারবে না। (rescue-board.scr)</string>
     <string name="r36_arc_run_new">নতুন কার্ডে ইনস্টল করুন</string>
     <string name="r36_arc_run_inplace">কনসোলের কার্ডে ইনস্টল করুন</string>
     <string name="r36_arc_run_hint">যে কার্ডে লেখা হবে সেটি রিডারে লাগান। প্রায় ৪.৮ GB ডাউনলোড হয় এবং কপি করতে অনেক সময় লাগে: অ্যাপ খোলা রাখুন ও কার্ড লাগানো রাখুন।</string>

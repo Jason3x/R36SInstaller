@@ -338,7 +338,7 @@
     <string name="r36_fam_rk">R36S and clones (RK3326)</string>
     <string name="r36_fam_mips">MIPS chip, not RK3326</string>
     <string name="r36_fam_all">All systems</string>
-    <string name="r36_arc_intro">A Debian system with a games menu for the R36S V2.7 clone (HiChip E3100 chip, 128 MB). By Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Switch-style 640x480 OS for the R36S V2.7 clone (HiChip E3100, 128 MB MIPS). Features native C games, J2ME, Task Manager, iPod-style music player, offline browser, USB XInput/MTP/2nd screen, safe updates that keep data, and a Windows companion app. By Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Only for the R36S V2.7 clone with the HiChip E3100 chip (board HC16E3100V20: check the marking). Do not use it on RK3326 or Allwinner A33 consoles.</string>
     <string name="r36_arc_inplace">On the console\'s own card</string>
     <string name="r36_arc_inplace_hint">The games stay on the card. The console\'s own boot files are saved in nzeus/backup. It needs about 5 GB free.</string>
@@ -349,7 +349,7 @@
     <string name="r36_arc_board_hint">Put the console\'s ORIGINAL SD card (the one it came with) in the reader. Only cubegm/Bubbles.scr is read from it; the card is not changed.</string>
     <string name="r36_arc_board_read">Read the original card</string>
     <string name="r36_arc_board_rescue">I don\'t have the original card</string>
-    <string name="r36_arc_rescue_warn">Without the original card Arcadia\'s own board file is used: the console\'s own system can\'t come back on the new card.</string>
+    <string name="r36_arc_rescue_warn">Without the original card Arcadia\'s own board file is used: the console\'s own system can\'t come back on the new card. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Install on the new card</string>
     <string name="r36_arc_run_inplace">Install on the console\'s card</string>
     <string name="r36_arc_run_hint">Put the card to write in the reader. About 4.8 GB are downloaded and the copy takes a long time: keep the app open and the card plugged in.</string>

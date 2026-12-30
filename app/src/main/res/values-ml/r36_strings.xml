@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S, ക്ലോണുകൾ (RK3326)</string>
     <string name="r36_fam_mips">MIPS ചിപ്പ്, RK3326 അല്ല</string>
     <string name="r36_fam_all">എല്ലാ സിസ്റ്റങ്ങളും</string>
-    <string name="r36_arc_intro">R36S V2.7 ക്ലോണിനായുള്ള (HiChip E3100 ചിപ്പ്, 128 MB) ഗെയിം മെനു ഉള്ള Debian സിസ്റ്റം. നിർമ്മാതാവ്: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">R36S V2.7 ക്ലോണിനുള്ള (HiChip E3100, 128 MB MIPS) Switch ശൈലിയിലുള്ള 640x480 OS. നേറ്റീവ് C ഗെയിമുകൾ, J2ME, ടാസ്ക് മാനേജർ, iPod ശൈലിയിലുള്ള മ്യൂസിക് പ്ലെയർ, ഓഫ്‌ലൈൻ ബ്രൗസർ, USB XInput/MTP/രണ്ടാം സ്ക്രീൻ, ഡാറ്റ നിലനിർത്തുന്ന സുരക്ഷിത അപ്ഡേറ്റുകൾ, ഒരു Windows സഹായ ആപ്പ് എന്നിവ ഉൾപ്പെടുന്നു. നിർമ്മാണം: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">HiChip E3100 ചിപ്പുള്ള R36S V2.7 ക്ലോണിന് മാത്രം (ബോർഡ് HC16E3100V20: അടയാളം പരിശോധിക്കുക). RK3326 അല്ലെങ്കിൽ Allwinner A33 കൺസോളുകളിൽ ഉപയോഗിക്കരുത്.</string>
     <string name="r36_arc_inplace">കൺസോളിന്റെ സ്വന്തം കാർഡിൽ</string>
     <string name="r36_arc_inplace_hint">ഗെയിമുകൾ കാർഡിൽ തന്നെ തുടരും. കൺസോളിന്റെ ബൂട്ട് ഫയലുകൾ nzeus/backup-ൽ സൂക്ഷിക്കും. ഏകദേശം 5 GB ഒഴിഞ്ഞ സ്ഥലം വേണം.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">കൺസോളിന്റെ യഥാർത്ഥ SD കാർഡ് (കൂടെ വന്നത്) റീഡറിൽ ഇടുക. cubegm/Bubbles.scr മാത്രം വായിക്കും; കാർഡ് മാറില്ല.</string>
     <string name="r36_arc_board_read">യഥാർത്ഥ കാർഡ് വായിക്കുക</string>
     <string name="r36_arc_board_rescue">എന്റെ കയ്യിൽ യഥാർത്ഥ കാർഡ് ഇല്ല</string>
-    <string name="r36_arc_rescue_warn">യഥാർത്ഥ കാർഡ് ഇല്ലെങ്കിൽ Arcadia-യുടെ സ്വന്തം ബോർഡ് ഫയൽ ഉപയോഗിക്കും: കൺസോളിന്റെ സ്വന്തം സിസ്റ്റം പുതിയ കാർഡിലേക്ക് തിരിച്ചുവരില്ല.</string>
+    <string name="r36_arc_rescue_warn">യഥാർത്ഥ കാർഡ് ഇല്ലെങ്കിൽ Arcadia-യുടെ സ്വന്തം ബോർഡ് ഫയൽ ഉപയോഗിക്കും: കൺസോളിന്റെ സ്വന്തം സിസ്റ്റം പുതിയ കാർഡിലേക്ക് തിരിച്ചുവരില്ല. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">പുതിയ കാർഡിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</string>
     <string name="r36_arc_run_inplace">കൺസോളിന്റെ കാർഡിൽ ഇൻസ്റ്റാൾ ചെയ്യുക</string>
     <string name="r36_arc_run_hint">എഴുതേണ്ട കാർഡ് റീഡറിൽ ഇടുക. ഏകദേശം 4.8 GB ഡൗൺലോഡ് ചെയ്യും, പകർത്താൻ ഏറെ സമയമെടുക്കും: ആപ്പ് തുറന്നും കാർഡ് ഘടിപ്പിച്ചും വയ്ക്കുക.</string>

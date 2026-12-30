@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S a klony (RK3326)</string>
     <string name="r36_fam_mips">Čip MIPS, ne RK3326</string>
     <string name="r36_fam_all">Všechny systémy</string>
-    <string name="r36_arc_intro">Systém Debian s nabídkou her pro klon R36S V2.7 (čip HiChip E3100, 128 MB). Autor: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Systém 640x480 ve stylu Switch pro klon R36S V2.7 (HiChip E3100, 128 MB MIPS). Nabízí nativní hry v C, J2ME, správce úloh, hudební přehrávač ve stylu iPodu, offline prohlížeč, USB XInput/MTP/2. obrazovku, bezpečné aktualizace se zachováním dat a doprovodnou aplikaci pro Windows. Autor: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Pouze pro klon R36S V2.7 s čipem HiChip E3100 (deska HC16E3100V20: zkontrolujte označení). Nepoužívejte na konzolích RK3326 ani Allwinner A33.</string>
     <string name="r36_arc_inplace">Na původní kartě konzole</string>
     <string name="r36_arc_inplace_hint">Hry zůstanou na kartě. Spouštěcí soubory konzole se uloží do nzeus/backup. Potřebuje asi 5 GB volného místa.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Vložte do čtečky PŮVODNÍ SD kartu konzole (tu, která byla v balení). Čte se jen cubegm/Bubbles.scr; karta se nemění.</string>
     <string name="r36_arc_board_read">Přečíst původní kartu</string>
     <string name="r36_arc_board_rescue">Původní kartu nemám</string>
-    <string name="r36_arc_rescue_warn">Bez původní karty se použije vlastní soubor desky Arcadie: původní systém konzole se na novou kartu nevrátí.</string>
+    <string name="r36_arc_rescue_warn">Bez původní karty se použije vlastní soubor desky Arcadie: původní systém konzole se na novou kartu nevrátí. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Nainstalovat na novou kartu</string>
     <string name="r36_arc_run_inplace">Nainstalovat na kartu konzole</string>
     <string name="r36_arc_run_hint">Vložte do čtečky kartu, na kterou se bude zapisovat. Stahuje se asi 4,8 GB a kopírování trvá dlouho: nechte aplikaci otevřenou a kartu připojenou.</string>

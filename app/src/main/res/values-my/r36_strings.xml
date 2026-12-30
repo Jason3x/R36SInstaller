@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S နှင့် ကလုန်းများ (RK3326)</string>
     <string name="r36_fam_mips">MIPS ချစ်ပ်၊ RK3326 မဟုတ်</string>
     <string name="r36_fam_all">စနစ်အားလုံး</string>
-    <string name="r36_arc_intro">R36S V2.7 ကလုန်း (HiChip E3100 ချစ်ပ်၊ 128 MB) အတွက် ဂိမ်းမီနူးပါသော Debian စနစ်။ ပြုလုပ်သူ- Mehul Jain (GPLv3)။</string>
+    <string name="r36_arc_intro">R36S V2.7 ကလုန်း (HiChip E3100၊ 128 MB MIPS) အတွက် Switch ပုံစံ 640x480 OS။ native C ဂိမ်းများ၊ J2ME၊ Task Manager၊ iPod ပုံစံ ဂီတဖွင့်စက်၊ အော့ဖ်လိုင်း ဘရောက်ဇာ၊ USB XInput/MTP/ဒုတိယ မျက်နှာပြင်၊ ဒေတာကို ထိန်းသိမ်းပေးသော လုံခြုံသည့် အပ်ဒိတ်များနှင့် Windows အဖော်အက်ပ် ပါဝင်သည်။ ရေးသူ Mehul Jain (GPLv3)။</string>
     <string name="r36_arc_only">HiChip E3100 ချစ်ပ်ပါသော R36S V2.7 ကလုန်းအတွက်သာ (ဘုတ် HC16E3100V20- အမှတ်အသားကို စစ်ပါ)။ RK3326 သို့မဟုတ် Allwinner A33 ကိရိယာများတွင် မသုံးပါနှင့်။</string>
     <string name="r36_arc_inplace">ကိရိယာ၏ မူရင်းကတ်ပေါ်တွင်</string>
     <string name="r36_arc_inplace_hint">ဂိမ်းများ ကတ်ပေါ်တွင် ဆက်ရှိနေမည်။ ကိရိယာ၏ boot ဖိုင်များကို nzeus/backup ထဲတွင် သိမ်းထားမည်။ လွတ်နေသော နေရာ ၅ GB ခန့် လိုသည်။</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">ကိရိယာ၏ မူရင်း SD ကတ် (အတူပါလာသည့်ကတ်) ကို ကတ်ဖတ်စက်ထဲ ထည့်ပါ။ cubegm/Bubbles.scr ကိုသာ ဖတ်မည်၊ ကတ် မပြောင်းလဲပါ။</string>
     <string name="r36_arc_board_read">မူရင်းကတ်ကို ဖတ်ရန်</string>
     <string name="r36_arc_board_rescue">မူရင်းကတ် မရှိပါ</string>
-    <string name="r36_arc_rescue_warn">မူရင်းကတ် မရှိလျှင် Arcadia ၏ ကိုယ်ပိုင်ဘုတ်ဖိုင်ကို သုံးမည်- ကိရိယာ၏ မူရင်းစနစ်ကို ကတ်အသစ်ပေါ် ပြန်မရနိုင်ပါ။</string>
+    <string name="r36_arc_rescue_warn">မူရင်းကတ် မရှိလျှင် Arcadia ၏ ကိုယ်ပိုင်ဘုတ်ဖိုင်ကို သုံးမည်- ကိရိယာ၏ မူရင်းစနစ်ကို ကတ်အသစ်ပေါ် ပြန်မရနိုင်ပါ။ (rescue-board.scr)</string>
     <string name="r36_arc_run_new">ကတ်အသစ်ပေါ်တွင် ထည့်သွင်းရန်</string>
     <string name="r36_arc_run_inplace">ကိရိယာ၏ကတ်ပေါ်တွင် ထည့်သွင်းရန်</string>
     <string name="r36_arc_run_hint">ရေးမည့်ကတ်ကို ကတ်ဖတ်စက်ထဲ ထည့်ပါ။ ၄.၈ GB ခန့် ဒေါင်းလုဒ်လုပ်ပြီး ကူးယူရာတွင် အချိန်ကြာမည်- အက်ပ်ကို ဖွင့်ထားပြီး ကတ်ကို ချိတ်ထားပါ။</string>

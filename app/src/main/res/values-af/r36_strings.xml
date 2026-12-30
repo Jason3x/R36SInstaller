@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S en klone (RK3326)</string>
     <string name="r36_fam_mips">MIPS-skyfie, nie RK3326 nie</string>
     <string name="r36_fam_all">Alle stelsels</string>
-    <string name="r36_arc_intro">\'n Debian-stelsel met speletjie-kieslys vir die R36S V2.7-kloon (HiChip E3100-skyfie, 128 MB). Deur Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Switch-styl 640x480-bedryfstelsel vir die R36S V2.7-kloon (HiChip E3100, 128 MB MIPS). Het native C-speletjies, J2ME, Taakbestuurder, iPod-styl musiekspeler, aflyn-blaaier, USB XInput/MTP/2de skerm, veilige opdaterings wat data behou, en \'n Windows-metgeselprogram. Deur Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Net vir die R36S V2.7-kloon met die HiChip E3100-skyfie (bord HC16E3100V20: kyk na die merk). Moenie dit op RK3326- of Allwinner A33-konsoles gebruik nie.</string>
     <string name="r36_arc_inplace">Op die konsole se eie kaart</string>
     <string name="r36_arc_inplace_hint">Die speletjies bly op die kaart. Die konsole se opstartlêers word in nzeus/backup gestoor. Dit het ongeveer 5 GB vrye spasie nodig.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Sit die konsole se OORSPRONKLIKE SD-kaart (die een wat saam met dit gekom het) in die leser. Net cubegm/Bubbles.scr word gelees; die kaart verander nie.</string>
     <string name="r36_arc_board_read">Lees die oorspronklike kaart</string>
     <string name="r36_arc_board_rescue">Ek het nie die oorspronklike kaart nie</string>
-    <string name="r36_arc_rescue_warn">Sonder die oorspronklike kaart word Arcadia se eie bordlêer gebruik: die konsole se eie stelsel kan nie op die nuwe kaart terugkom nie.</string>
+    <string name="r36_arc_rescue_warn">Sonder die oorspronklike kaart word Arcadia se eie bordlêer gebruik: die konsole se eie stelsel kan nie op die nuwe kaart terugkom nie. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Installeer op die nuwe kaart</string>
     <string name="r36_arc_run_inplace">Installeer op die konsole se kaart</string>
     <string name="r36_arc_run_hint">Sit die kaart waarop geskryf gaan word in die leser. Omtrent 4,8 GB word afgelaai en die kopiëring neem lank: hou die toep oop en die kaart gekoppel.</string>

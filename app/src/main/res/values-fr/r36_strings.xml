@@ -326,7 +326,7 @@
     <string name="r36_fam_rk">R36S et clones (RK3326)</string>
     <string name="r36_fam_mips">Puce MIPS, pas RK3326</string>
     <string name="r36_fam_all">Tous les systèmes</string>
-    <string name="r36_arc_intro">Un système Debian avec menu de jeux pour le clone R36S V2.7 (puce HiChip E3100, 128 Mo). Par Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Système 640x480 façon Switch pour le clone R36S V2.7 (HiChip E3100, MIPS 128 Mo). Jeux natifs en C, J2ME, gestionnaire de tâches, lecteur de musique façon iPod, navigateur hors ligne, USB XInput/MTP/2ᵉ écran, mises à jour sûres qui gardent les données et application Windows associée. Par Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (carte HC16E3100V20 : vérifie le marquage). À ne pas utiliser sur les consoles RK3326 ou Allwinner A33.</string>
     <string name="r36_arc_inplace">Sur la carte d\'origine de la console</string>
     <string name="r36_arc_inplace_hint">Les jeux restent sur la carte. Les fichiers de démarrage d\'origine sont sauvegardés dans nzeus/backup. Il faut environ 5 Go libres.</string>
@@ -337,7 +337,7 @@
     <string name="r36_arc_board_hint">Mets la carte SD d\'ORIGINE de la console (celle livrée avec) dans le lecteur. Seul cubegm/Bubbles.scr est lu ; la carte n\'est pas modifiée.</string>
     <string name="r36_arc_board_read">Lire la carte d\'origine</string>
     <string name="r36_arc_board_rescue">Je n\'ai pas la carte d\'origine</string>
-    <string name="r36_arc_rescue_warn">Sans la carte d\'origine, le fichier carte d\'Arcadia est utilisé : le système d\'origine de la console ne pourra pas revenir sur la nouvelle carte.</string>
+    <string name="r36_arc_rescue_warn">Sans la carte d\'origine, le fichier carte d\'Arcadia est utilisé : le système d\'origine de la console ne pourra pas revenir sur la nouvelle carte. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Installer sur la carte neuve</string>
     <string name="r36_arc_run_inplace">Installer sur la carte de la console</string>
     <string name="r36_arc_run_hint">Mets la carte à écrire dans le lecteur. Environ 4,8 Go sont téléchargés et la copie est longue : garde l\'app ouverte et la carte branchée.</string>

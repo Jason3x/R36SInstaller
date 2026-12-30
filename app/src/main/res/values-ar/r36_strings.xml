@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S ونسخه المقلدة (RK3326)</string>
     <string name="r36_fam_mips">معالج MIPS وليس RK3326</string>
     <string name="r36_fam_all">كل الأنظمة</string>
-    <string name="r36_arc_intro">نظام Debian مع قائمة ألعاب لنسخة R36S V2.7 المقلّدة (شريحة HiChip E3100، ‏128 ميغابايت). من تطوير Mehul Jain ‏(GPLv3).</string>
+    <string name="r36_arc_intro">نظام تشغيل بدقة 640x480 بأسلوب Switch لنسخة R36S V2.7 المقلّدة (HiChip E3100، معالج MIPS وذاكرة 128 ميغابايت). يضم ألعاب C أصلية وJ2ME ومدير مهام ومشغّل موسيقى بأسلوب iPod ومتصفحًا يعمل دون اتصال وUSB XInput/MTP/شاشة ثانية وتحديثات آمنة تحتفظ بالبيانات وتطبيقًا مرافقًا لـ Windows. من تطوير Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">مخصص فقط لنسخة R36S V2.7 المقلّدة ذات شريحة HiChip E3100 (اللوحة HC16E3100V20: تحقق من العلامة). لا تستخدمه على أجهزة RK3326 أو Allwinner A33.</string>
     <string name="r36_arc_inplace">على بطاقة الجهاز الأصلية</string>
     <string name="r36_arc_inplace_hint">تبقى الألعاب على البطاقة. تُحفظ ملفات إقلاع الجهاز في nzeus/backup. يحتاج إلى نحو 5 غيغابايت فارغة.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">ضع بطاقة SD الأصلية للجهاز (التي جاءت معه) في القارئ. يُقرأ cubegm/Bubbles.scr فقط ولا تتغير البطاقة.</string>
     <string name="r36_arc_board_read">قراءة البطاقة الأصلية</string>
     <string name="r36_arc_board_rescue">لا أملك البطاقة الأصلية</string>
-    <string name="r36_arc_rescue_warn">بدون البطاقة الأصلية يُستخدم ملف اللوحة الخاص بـ Arcadia: لن يعود نظام الجهاز الأصلي إلى البطاقة الجديدة.</string>
+    <string name="r36_arc_rescue_warn">بدون البطاقة الأصلية يُستخدم ملف اللوحة الخاص بـ Arcadia: لن يعود نظام الجهاز الأصلي إلى البطاقة الجديدة. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">التثبيت على البطاقة الجديدة</string>
     <string name="r36_arc_run_inplace">التثبيت على بطاقة الجهاز</string>
     <string name="r36_arc_run_hint">ضع البطاقة المراد الكتابة عليها في القارئ. يُنزَّل نحو 4.8 غيغابايت ويستغرق النسخ وقتًا طويلًا: أبقِ التطبيق مفتوحًا والبطاقة موصولة.</string>

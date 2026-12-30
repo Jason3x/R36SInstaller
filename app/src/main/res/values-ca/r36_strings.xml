@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S i clons (RK3326)</string>
     <string name="r36_fam_mips">Xip MIPS, no RK3326</string>
     <string name="r36_fam_all">Tots els sistemes</string>
-    <string name="r36_arc_intro">Un sistema Debian amb menú de jocs per al clon R36S V2.7 (xip HiChip E3100, 128 MB). De Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">SO de 640x480 a l\'estil Switch per al clon R36S V2.7 (HiChip E3100, MIPS de 128 MB). Inclou jocs natius en C, J2ME, gestor de tasques, reproductor de música a l\'estil iPod, navegador sense connexió, USB XInput/MTP/2a pantalla, actualitzacions segures que conserven les dades i una aplicació complementària per a Windows. De Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Només per al clon R36S V2.7 amb xip HiChip E3100 (placa HC16E3100V20: comprova el marcatge). No l\'utilitzis en consoles RK3326 ni Allwinner A33.</string>
     <string name="r36_arc_inplace">A la targeta original de la consola</string>
     <string name="r36_arc_inplace_hint">Els jocs es queden a la targeta. Els fitxers d\'arrencada de la consola es desen a nzeus/backup. Necessita uns 5 GB lliures.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Posa al lector la targeta SD ORIGINAL de la consola (la que va venir amb ella). Només es llegeix cubegm/Bubbles.scr; la targeta no canvia.</string>
     <string name="r36_arc_board_read">Llegeix la targeta original</string>
     <string name="r36_arc_board_rescue">No tinc la targeta original</string>
-    <string name="r36_arc_rescue_warn">Sense la targeta original s\'usa el fitxer de placa propi d\'Arcadia: el sistema original de la consola no podrà tornar a la targeta nova.</string>
+    <string name="r36_arc_rescue_warn">Sense la targeta original s\'usa el fitxer de placa propi d\'Arcadia: el sistema original de la consola no podrà tornar a la targeta nova. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Instal·la a la targeta nova</string>
     <string name="r36_arc_run_inplace">Instal·la a la targeta de la consola</string>
     <string name="r36_arc_run_hint">Posa al lector la targeta on s\'escriurà. Es descarreguen uns 4,8 GB i la còpia triga molt: deixa l\'app oberta i la targeta connectada.</string>

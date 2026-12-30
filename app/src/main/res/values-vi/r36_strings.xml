@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S và bản nhái (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, không phải RK3326</string>
     <string name="r36_fam_all">Tất cả hệ thống</string>
-    <string name="r36_arc_intro">Hệ thống Debian có menu trò chơi cho máy nhái R36S V2.7 (chip HiChip E3100, 128 MB). Tác giả: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">HĐH 640x480 kiểu Switch cho bản clone R36S V2.7 (HiChip E3100, MIPS 128 MB). Có game C gốc, J2ME, Trình quản lý tác vụ, trình phát nhạc kiểu iPod, trình duyệt ngoại tuyến, USB XInput/MTP/màn hình thứ 2, bản cập nhật an toàn giữ lại dữ liệu và ứng dụng đồng hành cho Windows. Của Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Chỉ dành cho máy nhái R36S V2.7 dùng chip HiChip E3100 (bo mạch HC16E3100V20: hãy kiểm tra ký hiệu). Không dùng cho máy RK3326 hoặc Allwinner A33.</string>
     <string name="r36_arc_inplace">Trên thẻ gốc của máy</string>
     <string name="r36_arc_inplace_hint">Trò chơi vẫn ở trên thẻ. Các tệp khởi động của máy được lưu vào nzeus/backup. Cần khoảng 5 GB trống.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Cắm thẻ SD GỐC của máy (thẻ đi kèm khi mua) vào đầu đọc. Chỉ đọc cubegm/Bubbles.scr; thẻ không bị thay đổi.</string>
     <string name="r36_arc_board_read">Đọc thẻ gốc</string>
     <string name="r36_arc_board_rescue">Tôi không có thẻ gốc</string>
-    <string name="r36_arc_rescue_warn">Không có thẻ gốc thì dùng tệp bo mạch riêng của Arcadia: hệ thống gốc của máy không thể quay lại thẻ mới.</string>
+    <string name="r36_arc_rescue_warn">Không có thẻ gốc thì dùng tệp bo mạch riêng của Arcadia: hệ thống gốc của máy không thể quay lại thẻ mới. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Cài vào thẻ mới</string>
     <string name="r36_arc_run_inplace">Cài vào thẻ của máy</string>
     <string name="r36_arc_run_hint">Cắm thẻ cần ghi vào đầu đọc. Khoảng 4,8 GB sẽ được tải xuống và việc sao chép mất nhiều thời gian: hãy để ứng dụng mở và thẻ luôn được cắm.</string>

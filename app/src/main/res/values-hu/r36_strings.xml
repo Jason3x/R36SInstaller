@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S és klónok (RK3326)</string>
     <string name="r36_fam_mips">MIPS chip, nem RK3326</string>
     <string name="r36_fam_all">Minden rendszer</string>
-    <string name="r36_arc_intro">Debian rendszer játékmenüvel az R36S V2.7 klónhoz (HiChip E3100 chip, 128 MB). Készítette: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Switch-stílusú 640x480-as operációs rendszer az R36S V2.7 klónhoz (HiChip E3100, 128 MB MIPS). Natív C játékok, J2ME, feladatkezelő, iPod-stílusú zenelejátszó, offline böngésző, USB XInput/MTP/2. képernyő, az adatokat megőrző biztonságos frissítések és Windows-os kísérőalkalmazás. Készítette: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Csak a HiChip E3100 chipes R36S V2.7 klónhoz (HC16E3100V20 alaplap: ellenőrizd a jelölést). Ne használd RK3326 vagy Allwinner A33 konzolon.</string>
     <string name="r36_arc_inplace">A konzol saját kártyájára</string>
     <string name="r36_arc_inplace_hint">A játékok a kártyán maradnak. A konzol indítófájljai az nzeus/backup mappába kerülnek mentésre. Körülbelül 5 GB szabad hely kell.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Tedd az olvasóba a konzol EREDETI SD-kártyáját (azt, amelyik vele jött). Csak a cubegm/Bubbles.scr olvasódik; a kártya nem változik.</string>
     <string name="r36_arc_board_read">Eredeti kártya beolvasása</string>
     <string name="r36_arc_board_rescue">Nincs meg az eredeti kártyám</string>
-    <string name="r36_arc_rescue_warn">Az eredeti kártya nélkül az Arcadia saját alaplapi fájlját használja: a konzol saját rendszere nem kerülhet vissza az új kártyára.</string>
+    <string name="r36_arc_rescue_warn">Az eredeti kártya nélkül az Arcadia saját alaplapi fájlját használja: a konzol saját rendszere nem kerülhet vissza az új kártyára. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Telepítés az új kártyára</string>
     <string name="r36_arc_run_inplace">Telepítés a konzol kártyájára</string>
     <string name="r36_arc_run_hint">Tedd az olvasóba az írandó kártyát. Kb. 4,8 GB töltődik le, és a másolás sokáig tart: hagyd nyitva az alkalmazást és csatlakoztatva a kártyát.</string>

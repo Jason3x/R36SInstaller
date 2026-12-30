@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S dan klon (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, bukan RK3326</string>
     <string name="r36_fam_all">Semua sistem</string>
-    <string name="r36_arc_intro">Sistem Debian dengan menu game untuk klon R36S V2.7 (chip HiChip E3100, 128 MB). Oleh Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">OS 640x480 bergaya Switch untuk klon R36S V2.7 (HiChip E3100, MIPS 128 MB). Berisi game native C, J2ME, Task Manager, pemutar musik bergaya iPod, browser offline, USB XInput/MTP/layar ke-2, pembaruan aman yang mempertahankan data, dan aplikasi pendamping Windows. Oleh Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Hanya untuk klon R36S V2.7 dengan chip HiChip E3100 (papan HC16E3100V20: periksa penandaannya). Jangan dipakai pada konsol RK3326 atau Allwinner A33.</string>
     <string name="r36_arc_inplace">Di kartu asli konsol</string>
     <string name="r36_arc_inplace_hint">Game tetap di kartu. File boot konsol disimpan di nzeus/backup. Butuh sekitar 5 GB ruang kosong.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Masukkan kartu SD ASLI konsol (yang disertakan saat dibeli) ke pembaca. Hanya cubegm/Bubbles.scr yang dibaca; kartu tidak diubah.</string>
     <string name="r36_arc_board_read">Baca kartu asli</string>
     <string name="r36_arc_board_rescue">Saya tidak punya kartu asli</string>
-    <string name="r36_arc_rescue_warn">Tanpa kartu asli, file papan milik Arcadia dipakai: sistem asli konsol tidak bisa kembali ke kartu baru.</string>
+    <string name="r36_arc_rescue_warn">Tanpa kartu asli, file papan milik Arcadia dipakai: sistem asli konsol tidak bisa kembali ke kartu baru. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Pasang di kartu baru</string>
     <string name="r36_arc_run_inplace">Pasang di kartu konsol</string>
     <string name="r36_arc_run_hint">Masukkan kartu yang akan ditulis ke pembaca. Sekitar 4,8 GB diunduh dan penyalinan memakan waktu lama: biarkan aplikasi terbuka dan kartu tetap terpasang.</string>

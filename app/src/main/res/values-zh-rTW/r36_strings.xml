@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S 及仿製機（RK3326）</string>
     <string name="r36_fam_mips">MIPS 晶片，非 RK3326</string>
     <string name="r36_fam_all">所有系統</string>
-    <string name="r36_arc_intro">適用於 R36S V2.7 複製機(HiChip E3100 晶片,128 MB)的 Debian 系統,附遊戲選單。作者:Mehul Jain(GPLv3)。</string>
+    <string name="r36_arc_intro">適用於 R36S V2.7 複製機（HiChip E3100，128 MB MIPS）的 Switch 風格 640x480 系統。內建原生 C 遊戲、J2ME、工作管理員、iPod 風格音樂播放器、離線瀏覽器、USB XInput/MTP/第二螢幕、保留資料的安全更新，以及 Windows 配套應用程式。作者：Mehul Jain（GPLv3）。</string>
     <string name="r36_arc_only">僅適用於搭載 HiChip E3100 晶片的 R36S V2.7 複製機(主機板 HC16E3100V20:請核對印字)。請勿用於 RK3326 或 Allwinner A33 掌機。</string>
     <string name="r36_arc_inplace">裝在掌機原廠卡上</string>
     <string name="r36_arc_inplace_hint">遊戲會留在卡上。掌機的開機檔案會備份到 nzeus/backup。需要約 5 GB 可用空間。</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">請把掌機原廠的 SD 卡(隨機附贈的那張)插入讀卡機。只讀取 cubegm/Bubbles.scr,卡不會被修改。</string>
     <string name="r36_arc_board_read">讀取原廠卡</string>
     <string name="r36_arc_board_rescue">我沒有原廠卡</string>
-    <string name="r36_arc_rescue_warn">沒有原廠卡時會使用 Arcadia 自帶的主機板檔案:掌機原有系統無法回到新卡上。</string>
+    <string name="r36_arc_rescue_warn">沒有原廠卡時會使用 Arcadia 自帶的主機板檔案:掌機原有系統無法回到新卡上。 (rescue-board.scr)</string>
     <string name="r36_arc_run_new">安裝到新卡</string>
     <string name="r36_arc_run_inplace">安裝到掌機的卡</string>
     <string name="r36_arc_run_hint">請把要寫入的卡插入讀卡機。約需下載 4.8 GB,複製耗時較長:請保持應用程式開啟、卡不要拔出。</string>

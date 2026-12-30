@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S とクローン（RK3326）</string>
     <string name="r36_fam_mips">MIPS チップ（RK3326 ではない）</string>
     <string name="r36_fam_all">すべてのシステム</string>
-    <string name="r36_arc_intro">R36S V2.7互換機(HiChip E3100チップ、128 MB)向けの、ゲームメニュー付きDebianシステムです。作者:Mehul Jain(GPLv3)。</string>
+    <string name="r36_arc_intro">R36S V2.7 クローン（HiChip E3100、128 MB MIPS）向けの Switch 風 640x480 OS。ネイティブ C ゲーム、J2ME、タスクマネージャー、iPod 風ミュージックプレーヤー、オフラインブラウザ、USB XInput/MTP/セカンドスクリーン、データを残す安全なアップデート、Windows 用コンパニオンアプリを搭載。作者：Mehul Jain（GPLv3）。</string>
     <string name="r36_arc_only">HiChip E3100チップ搭載のR36S V2.7互換機専用です(基板HC16E3100V20:刻印を確認してください)。RK3326やAllwinner A33の本体では使わないでください。</string>
     <string name="r36_arc_inplace">本体付属のカードに</string>
     <string name="r36_arc_inplace_hint">ゲームはカードに残ります。本体の起動ファイルはnzeus/backupに保存されます。約5 GBの空き容量が必要です。</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">本体付属の元のSDカードをリーダーに挿してください。読み取るのはcubegm/Bubbles.scrだけで、カードは変更されません。</string>
     <string name="r36_arc_board_read">元のカードを読み取る</string>
     <string name="r36_arc_board_rescue">元のカードがありません</string>
-    <string name="r36_arc_rescue_warn">元のカードがない場合はArcadia自身のボードファイルを使います。本体のシステムは新しいカードには戻せません。</string>
+    <string name="r36_arc_rescue_warn">元のカードがない場合はArcadia自身のボードファイルを使います。本体のシステムは新しいカードには戻せません。 (rescue-board.scr)</string>
     <string name="r36_arc_run_new">新しいカードにインストール</string>
     <string name="r36_arc_run_inplace">本体のカードにインストール</string>
     <string name="r36_arc_run_hint">書き込むカードをリーダーに挿してください。約4.8 GBをダウンロードし、コピーには長い時間がかかります。アプリを開いたまま、カードを挿したままにしてください。</string>

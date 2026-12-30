@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S ve klonlar (RK3326)</string>
     <string name="r36_fam_mips">MIPS çip, RK3326 değil</string>
     <string name="r36_fam_all">Tüm sistemler</string>
-    <string name="r36_arc_intro">Arcadia\'nın oyun menülü Debian sistemi, R36S V2.7 klonu için (HiChip E3100 çipi, 128 MB). Mehul Jain tarafından (GPLv3).</string>
+    <string name="r36_arc_intro">R36S V2.7 klonu (HiChip E3100, 128 MB MIPS) için Switch tarzı 640x480 işletim sistemi. Yerel C oyunları, J2ME, Görev Yöneticisi, iPod tarzı müzik çalar, çevrimdışı tarayıcı, USB XInput/MTP/2. ekran, verileri koruyan güvenli güncellemeler ve bir Windows yardımcı uygulaması içerir. Geliştiren: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Yalnızca HiChip E3100 çipli R36S V2.7 klonu için (kart HC16E3100V20: işaretini kontrol edin). RK3326 veya Allwinner A33 konsollarında kullanmayın.</string>
     <string name="r36_arc_inplace">Konsolun kendi kartında</string>
     <string name="r36_arc_inplace_hint">Oyunlar kartta kalır. Konsolun açılış dosyaları nzeus/backup içine kaydedilir. Yaklaşık 5 GB boş yer gerekir.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Konsolun ÖZGÜN SD kartını (kutudan çıkanı) okuyucuya takın. Yalnızca cubegm/Bubbles.scr okunur; kart değişmez.</string>
     <string name="r36_arc_board_read">Özgün kartı oku</string>
     <string name="r36_arc_board_rescue">Özgün kartım yok</string>
-    <string name="r36_arc_rescue_warn">Özgün kart olmadan Arcadia\'nın kendi kart dosyası kullanılır: konsolun kendi sistemi yeni karta geri dönemez.</string>
+    <string name="r36_arc_rescue_warn">Özgün kart olmadan Arcadia\'nın kendi kart dosyası kullanılır: konsolun kendi sistemi yeni karta geri dönemez. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Yeni karta kur</string>
     <string name="r36_arc_run_inplace">Konsolun kartına kur</string>
     <string name="r36_arc_run_hint">Yazılacak kartı okuyucuya takın. Yaklaşık 4,8 GB indirilir ve kopyalama uzun sürer: uygulamayı açık, kartı takılı tutun.</string>

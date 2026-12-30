@@ -296,7 +296,7 @@
     <string name="r36_fam_rk">R36S e cloni (RK3326)</string>
     <string name="r36_fam_mips">Chip MIPS, non RK3326</string>
     <string name="r36_fam_all">Tutti i sistemi</string>
-    <string name="r36_arc_intro">Un sistema Debian con menu dei giochi per il clone R36S V2.7 (chip HiChip E3100, 128 MB). Di Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">SO 640x480 in stile Switch per il clone R36S V2.7 (HiChip E3100, MIPS da 128 MB). Include giochi nativi in C, J2ME, gestione attività, lettore musicale in stile iPod, browser offline, USB XInput/MTP/2º schermo, aggiornamenti sicuri che mantengono i dati e un\'app complementare per Windows. Di Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Solo per il clone R36S V2.7 con chip HiChip E3100 (scheda HC16E3100V20: controlla la marcatura). Non usarlo su console RK3326 o Allwinner A33.</string>
     <string name="r36_arc_inplace">Sulla scheda originale della console</string>
     <string name="r36_arc_inplace_hint">I giochi restano sulla scheda. I file di avvio della console vengono salvati in nzeus/backup. Servono circa 5 GB liberi.</string>
@@ -307,7 +307,7 @@
     <string name="r36_arc_board_hint">Inserisci nel lettore la scheda SD ORIGINALE della console (quella fornita). Viene letto solo cubegm/Bubbles.scr; la scheda non cambia.</string>
     <string name="r36_arc_board_read">Leggi la scheda originale</string>
     <string name="r36_arc_board_rescue">Non ho la scheda originale</string>
-    <string name="r36_arc_rescue_warn">Senza la scheda originale si usa il file di Arcadia: il sistema originale della console non potrà tornare sulla scheda nuova.</string>
+    <string name="r36_arc_rescue_warn">Senza la scheda originale si usa il file di Arcadia: il sistema originale della console non potrà tornare sulla scheda nuova. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Installa sulla scheda nuova</string>
     <string name="r36_arc_run_inplace">Installa sulla scheda della console</string>
     <string name="r36_arc_run_hint">Inserisci nel lettore la scheda su cui scrivere. Si scaricano circa 4,8 GB e la copia richiede molto tempo: tieni l\'app aperta e la scheda collegata.</string>

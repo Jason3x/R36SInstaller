@@ -296,7 +296,7 @@
     <string name="r36_fam_rk">R36S und Klone (RK3326)</string>
     <string name="r36_fam_mips">MIPS-Chip, nicht RK3326</string>
     <string name="r36_fam_all">Alle Systeme</string>
-    <string name="r36_arc_intro">Ein Debian-System mit Spielemenü für den R36S-V2.7-Klon (HiChip-E3100-Chip, 128 MB). Von Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">OS im Switch-Stil mit 640x480 für den R36S-V2.7-Klon (HiChip E3100, 128 MB MIPS). Mit nativen C-Spielen, J2ME, Task-Manager, Musikplayer im iPod-Stil, Offline-Browser, USB XInput/MTP/2. Bildschirm, sicheren Updates, die Daten behalten, und einer Windows-Begleit-App. Von Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Nur für den R36S-V2.7-Klon mit HiChip-E3100-Chip (Platine HC16E3100V20: Beschriftung prüfen). Nicht auf RK3326- oder Allwinner-A33-Konsolen verwenden.</string>
     <string name="r36_arc_inplace">Auf der Original-Karte der Konsole</string>
     <string name="r36_arc_inplace_hint">Die Spiele bleiben auf der Karte. Die Boot-Dateien der Konsole werden in nzeus/backup gesichert. Es werden etwa 5 GB freier Platz benötigt.</string>
@@ -307,7 +307,7 @@
     <string name="r36_arc_board_hint">Steck die ORIGINAL-SD-Karte der Konsole (die mitgelieferte) in den Leser. Es wird nur cubegm/Bubbles.scr gelesen; die Karte bleibt unverändert.</string>
     <string name="r36_arc_board_read">Original-Karte lesen</string>
     <string name="r36_arc_board_rescue">Ich habe die Original-Karte nicht</string>
-    <string name="r36_arc_rescue_warn">Ohne die Original-Karte wird Arcadias eigene Board-Datei verwendet: Das Originalsystem der Konsole kann nicht auf die neue Karte zurückkehren.</string>
+    <string name="r36_arc_rescue_warn">Ohne die Original-Karte wird Arcadias eigene Board-Datei verwendet: Das Originalsystem der Konsole kann nicht auf die neue Karte zurückkehren. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Auf der neuen Karte installieren</string>
     <string name="r36_arc_run_inplace">Auf der Karte der Konsole installieren</string>
     <string name="r36_arc_run_hint">Steck die Karte zum Beschreiben in den Leser. Etwa 4,8 GB werden heruntergeladen und das Kopieren dauert lange: App geöffnet und Karte eingesteckt lassen.</string>

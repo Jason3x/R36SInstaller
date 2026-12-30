@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S og kloner (RK3326)</string>
     <string name="r36_fam_mips">MIPS-brikke, ikke RK3326</string>
     <string name="r36_fam_all">Alle systemer</string>
-    <string name="r36_arc_intro">Et Debian-system med spillmeny for R36S V2.7-klonen (HiChip E3100-brikke, 128 MB). Av Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">Switch-lignende 640x480-OS for R36S V2.7-klonen (HiChip E3100, 128 MB MIPS). Har native C-spill, J2ME, oppgavebehandling, musikkspiller i iPod-stil, frakoblet nettleser, USB XInput/MTP/2. skjerm, trygge oppdateringer som beholder dataene, og en følgeapp for Windows. Av Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Kun for R36S V2.7-klonen med HiChip E3100-brikke (kort HC16E3100V20: sjekk merkingen). Ikke bruk det på RK3326- eller Allwinner A33-konsoller.</string>
     <string name="r36_arc_inplace">På konsollens eget kort</string>
     <string name="r36_arc_inplace_hint">Spillene blir på kortet. Konsollens oppstartsfiler lagres i nzeus/backup. Det trengs omtrent 5 GB ledig plass.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Sett konsollens ORIGINALE SD-kort (det som fulgte med) i leseren. Bare cubegm/Bubbles.scr leses; kortet endres ikke.</string>
     <string name="r36_arc_board_read">Les originalkortet</string>
     <string name="r36_arc_board_rescue">Jeg har ikke originalkortet</string>
-    <string name="r36_arc_rescue_warn">Uten originalkortet brukes Arcadias egen kortfil: konsollens eget system kan ikke komme tilbake på det nye kortet.</string>
+    <string name="r36_arc_rescue_warn">Uten originalkortet brukes Arcadias egen kortfil: konsollens eget system kan ikke komme tilbake på det nye kortet. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Installer på det nye kortet</string>
     <string name="r36_arc_run_inplace">Installer på konsollens kort</string>
     <string name="r36_arc_run_hint">Sett kortet det skal skrives til i leseren. Omtrent 4,8 GB lastes ned og kopieringen tar lang tid: la appen stå åpen og kortet være tilkoblet.</string>

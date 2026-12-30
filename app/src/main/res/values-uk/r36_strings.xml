@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S і клони (RK3326)</string>
     <string name="r36_fam_mips">Чип MIPS, не RK3326</string>
     <string name="r36_fam_all">Усі системи</string>
-    <string name="r36_arc_intro">Система Debian з меню ігор для клона R36S V2.7 (чип HiChip E3100, 128 МБ). Автор: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_intro">ОС у стилі Switch з роздільністю 640x480 для клона R36S V2.7 (HiChip E3100, MIPS, 128 МБ). Має нативні ігри на C, J2ME, диспетчер завдань, музичний плеєр у стилі iPod, офлайн-браузер, USB XInput/MTP/другий екран, безпечні оновлення зі збереженням даних і застосунок-компаньйон для Windows. Автор: Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Лише для клона R36S V2.7 з чипом HiChip E3100 (плата HC16E3100V20: перевірте маркування). Не використовуйте на консолях RK3326 і Allwinner A33.</string>
     <string name="r36_arc_inplace">На оригінальній карті консолі</string>
     <string name="r36_arc_inplace_hint">Ігри залишаються на карті. Завантажувальні файли консолі зберігаються в nzeus/backup. Потрібно близько 5 ГБ вільного місця.</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">Вставте в кардридер ОРИГІНАЛЬНУ SD-карту консолі (ту, що була в комплекті). Читається лише cubegm/Bubbles.scr; карта не змінюється.</string>
     <string name="r36_arc_board_read">Прочитати оригінальну карту</string>
     <string name="r36_arc_board_rescue">У мене немає оригінальної карти</string>
-    <string name="r36_arc_rescue_warn">Без оригінальної карти використовується власний файл плати Arcadia: рідна система консолі не зможе повернутися на нову карту.</string>
+    <string name="r36_arc_rescue_warn">Без оригінальної карти використовується власний файл плати Arcadia: рідна система консолі не зможе повернутися на нову карту. (rescue-board.scr)</string>
     <string name="r36_arc_run_new">Встановити на нову карту</string>
     <string name="r36_arc_run_inplace">Встановити на карту консолі</string>
     <string name="r36_arc_run_hint">Вставте в кардридер карту, на яку йтиме запис. Завантажується близько 4,8 ГБ, копіювання триває довго: не закривайте застосунок і не виймайте карту.</string>

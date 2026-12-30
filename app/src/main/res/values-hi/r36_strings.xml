@@ -281,7 +281,7 @@
     <string name="r36_fam_rk">R36S और क्लोन (RK3326)</string>
     <string name="r36_fam_mips">MIPS चिप, RK3326 नहीं</string>
     <string name="r36_fam_all">सभी सिस्टम</string>
-    <string name="r36_arc_intro">R36S V2.7 क्लोन (HiChip E3100 चिप, 128 MB) के लिए गेम मेन्यू वाला Debian सिस्टम। निर्माता: Mehul Jain (GPLv3)।</string>
+    <string name="r36_arc_intro">R36S V2.7 क्लोन (HiChip E3100, 128 MB MIPS) के लिए Switch-शैली का 640x480 OS। इसमें नेटिव C गेम, J2ME, टास्क मैनेजर, iPod-शैली का म्यूज़िक प्लेयर, ऑफ़लाइन ब्राउज़र, USB XInput/MTP/दूसरी स्क्रीन, डेटा सुरक्षित रखने वाले अपडेट और एक Windows साथी ऐप है। निर्माता: Mehul Jain (GPLv3)।</string>
     <string name="r36_arc_only">केवल HiChip E3100 चिप वाले R36S V2.7 क्लोन के लिए (बोर्ड HC16E3100V20: निशान जाँचें)। इसे RK3326 या Allwinner A33 कंसोल पर न इस्तेमाल करें।</string>
     <string name="r36_arc_inplace">कंसोल के अपने कार्ड पर</string>
     <string name="r36_arc_inplace_hint">गेम कार्ड पर ही रहते हैं। कंसोल की बूट फ़ाइलें nzeus/backup में सहेजी जाती हैं। लगभग 5 GB खाली जगह चाहिए।</string>
@@ -292,7 +292,7 @@
     <string name="r36_arc_board_hint">कंसोल का मूल SD कार्ड (जो साथ आया था) रीडर में लगाएँ। केवल cubegm/Bubbles.scr पढ़ी जाती है; कार्ड नहीं बदलता।</string>
     <string name="r36_arc_board_read">मूल कार्ड पढ़ें</string>
     <string name="r36_arc_board_rescue">मेरे पास मूल कार्ड नहीं है</string>
-    <string name="r36_arc_rescue_warn">मूल कार्ड के बिना Arcadia की अपनी बोर्ड फ़ाइल इस्तेमाल होती है: कंसोल का अपना सिस्टम नए कार्ड पर वापस नहीं आ सकता।</string>
+    <string name="r36_arc_rescue_warn">मूल कार्ड के बिना Arcadia की अपनी बोर्ड फ़ाइल इस्तेमाल होती है: कंसोल का अपना सिस्टम नए कार्ड पर वापस नहीं आ सकता। (rescue-board.scr)</string>
     <string name="r36_arc_run_new">नए कार्ड पर इंस्टॉल करें</string>
     <string name="r36_arc_run_inplace">कंसोल के कार्ड पर इंस्टॉल करें</string>
     <string name="r36_arc_run_hint">जिस कार्ड पर लिखना है उसे रीडर में लगाएँ। लगभग 4.8 GB डाउनलोड होता है और कॉपी में काफ़ी समय लगता है: ऐप खुला रखें और कार्ड लगा रहने दें।</string>
