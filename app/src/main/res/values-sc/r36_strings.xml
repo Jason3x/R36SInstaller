@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Installa TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Cunnete sa carta ripristinada a su letore. S\'aplicatzione iscàrrigat s\'ùrtima versione de TreeFrogUI e sa còpiat in sa carta cun is archìvios de avviu de %1$s.</string>
     <string name="r36_mips_copy">Iscàrriga TreeFrogUI e còpialu</string>
+    <string name="r36_mips_phase_backup">Iscarrighende sa còpia de seguresa</string>
+    <string name="r36_mips_phase_format">Formatende sa carta</string>
+    <string name="r36_mips_phase_extract">Copiende sa còpia de seguresa in sa carta</string>
     <string name="r36_mips_phase_download">Iscarrighende TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Controllende s\'iscarrigamentu</string>
     <string name="r36_mips_phase_copy">Copiende archìvios in sa carta</string>

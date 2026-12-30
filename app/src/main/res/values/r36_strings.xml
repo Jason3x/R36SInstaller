@@ -305,6 +305,9 @@
     <string name="r36_mips_step2">Install TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Plug the restored card into the reader. The app downloads the latest TreeFrogUI and copies it to the card, with the boot files of the %1$s.</string>
     <string name="r36_mips_copy">Download TreeFrogUI and copy it</string>
+    <string name="r36_mips_phase_backup">Downloading the backup</string>
+    <string name="r36_mips_phase_format">Formatting the card</string>
+    <string name="r36_mips_phase_extract">Copying the backup to the card</string>
     <string name="r36_mips_phase_download">Downloading TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Checking the download</string>
     <string name="r36_mips_phase_copy">Copying files to the card</string>

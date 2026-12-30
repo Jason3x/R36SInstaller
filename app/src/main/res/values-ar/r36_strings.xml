@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">تثبيت TreeFrogUI</string>
     <string name="r36_mips_step2_hint">أدخل البطاقة المستعادة في القارئ. ينزّل التطبيق أحدث إصدار من TreeFrogUI وينسخه إلى البطاقة مع ملفات الإقلاع الخاصة بـ %1$s.</string>
     <string name="r36_mips_copy">تنزيل TreeFrogUI ونسخه</string>
+    <string name="r36_mips_phase_backup">جارٍ تنزيل النسخة الاحتياطية</string>
+    <string name="r36_mips_phase_format">جارٍ تهيئة البطاقة</string>
+    <string name="r36_mips_phase_extract">جارٍ نسخ النسخة الاحتياطية إلى البطاقة</string>
     <string name="r36_mips_phase_download">جارٍ تنزيل TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">جارٍ فحص التنزيل</string>
     <string name="r36_mips_phase_copy">جارٍ نسخ الملفات إلى البطاقة</string>

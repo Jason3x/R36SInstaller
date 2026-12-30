@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Instalar TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Conecta a tarxeta restaurada ao lector. A app descarga a última versión de TreeFrogUI e cópiaa na tarxeta cos ficheiros de arranque de %1$s.</string>
     <string name="r36_mips_copy">Descargar TreeFrogUI e copialo</string>
+    <string name="r36_mips_phase_backup">Descargando a copia de seguridade</string>
+    <string name="r36_mips_phase_format">Formatando a tarxeta</string>
+    <string name="r36_mips_phase_extract">Copiando a copia de seguridade á tarxeta</string>
     <string name="r36_mips_phase_download">Descargando TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Comprobando a descarga</string>
     <string name="r36_mips_phase_copy">Copiando ficheiros á tarxeta</string>

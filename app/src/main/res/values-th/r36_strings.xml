@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">ติดตั้ง TreeFrogUI</string>
     <string name="r36_mips_step2_hint">เสียบการ์ดที่กู้คืนแล้วเข้ากับเครื่องอ่านการ์ด แอปจะดาวน์โหลด TreeFrogUI ล่าสุดและคัดลอกลงการ์ดพร้อมไฟล์บูตของ %1$s</string>
     <string name="r36_mips_copy">ดาวน์โหลด TreeFrogUI และคัดลอก</string>
+    <string name="r36_mips_phase_backup">กำลังดาวน์โหลดข้อมูลสำรอง</string>
+    <string name="r36_mips_phase_format">กำลังฟอร์แมตการ์ด</string>
+    <string name="r36_mips_phase_extract">กำลังคัดลอกข้อมูลสำรองลงการ์ด</string>
     <string name="r36_mips_phase_download">กำลังดาวน์โหลด TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด</string>
     <string name="r36_mips_phase_copy">กำลังคัดลอกไฟล์ลงการ์ด</string>

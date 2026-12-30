@@ -83,7 +83,6 @@ private fun DeviceCard(d: MipsDevice, onClick: () -> Unit) {
 private fun RestoreStep(vm: MainViewModel) {
     val d = vm.mipsDevice ?: return
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.mipsPickLocal(uri) }
-    val running = FlashSession.busy && vm.mipsRestoring
     Step(1, stringResource(R.string.r36_mips_step1))
     Card {
         Text(d.name, color = Palette.Text, fontWeight = FontWeight.SemiBold)
@@ -91,29 +90,25 @@ private fun RestoreStep(vm: MainViewModel) {
         if (d.note.isNotEmpty()) Muted(d.note)
     }
     Notice(stringResource(R.string.r36_mips_step1_hint, d.name), Palette.Warn)
-    (vm.mipsError ?: vm.error.takeIf { vm.mipsRestoring })?.let { Notice(it, Palette.Danger) }
-    if (running) {
-        val label = when (vm.phase) {
-            Phase.DOWNLOAD -> R.string.r36_phase_download
-            Phase.CHECKSUM -> R.string.r36_phase_checksum
-            Phase.PREPARE -> R.string.r36_phase_prepare
-            Phase.WRITE -> R.string.r36_phase_write
-            Phase.VERIFY -> R.string.r36_phase_verify
+    vm.mipsError?.let { Notice(it, Palette.Danger) }
+    if (vm.mipsBusy) {
+        val label = when (vm.mipsPhase) {
+            3 -> R.string.r36_mips_phase_backup
+            4 -> R.string.r36_mips_phase_checksum
+            5 -> R.string.r36_mips_phase_format
+            else -> R.string.r36_mips_phase_extract
         }
-        Progress(stringResource(label), vm.done, vm.total, FlashSession.imageName)
-        SecondButton(stringResource(R.string.r36_cancel), Modifier.fillMaxWidth()) { vm.cancel() }
+        Progress(stringResource(label), vm.mipsDone, vm.mipsTotal, vm.mipsCurrent, count = false)
         return
     }
-    val prepared = FlashSession.ready.takeIf { vm.mipsRestoring }
-    if (prepared != null) {
-        val activity = androidx.compose.ui.platform.LocalContext.current as android.app.Activity
-        Notice(stringResource(R.string.r36_image_ready, prepared.imageName, formatSize(prepared.size)), Palette.AccentLight)
-        MainButton(stringResource(R.string.r36_write_with_etchdroid)) { vm.openWriter(activity) }
-    } else if (d.hasBackup) {
-        MainButton(stringResource(R.string.r36_mips_write)) { vm.mipsStartRestore() }
+    if (vm.readers.isEmpty()) Notice(stringResource(R.string.r36_plug_reader), Palette.Warn)
+    vm.readers.forEach { r -> Card(onClick = { vm.selectReader(r) }, selected = vm.reader == r) { Text(r.name, color = Palette.Text) } }
+    if (d.hasBackup) {
+        MainButton(stringResource(R.string.r36_mips_write), enabled = vm.reader != null) { vm.mipsStartRestore() }
     } else {
         Notice(stringResource(R.string.r36_mips_no_backup), Palette.Warn)
     }
+    SecondButton(stringResource(R.string.r36_refresh), Modifier.fillMaxWidth()) { vm.refreshReaders() }
     SecondButton(stringResource(R.string.r36_mips_pick_file), Modifier.fillMaxWidth()) { picker.launch(arrayOf("*/*")) }
     SecondButton(stringResource(R.string.r36_mips_skip), Modifier.fillMaxWidth()) { vm.mipsSkipRestore() }
     SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.mipsBack() }

@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI انسٹال کریں</string>
     <string name="r36_mips_step2_hint">بحال شدہ کارڈ کو ریڈر میں لگائیں۔ ایپ TreeFrogUI کا تازہ ترین ورژن ڈاؤن لوڈ کر کے %1$s کی بوٹ فائلوں کے ساتھ کارڈ پر کاپی کرتی ہے۔</string>
     <string name="r36_mips_copy">TreeFrogUI ڈاؤن لوڈ کر کے کاپی کریں</string>
+    <string name="r36_mips_phase_backup">بیک اپ ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="r36_mips_phase_format">کارڈ فارمیٹ ہو رہا ہے</string>
+    <string name="r36_mips_phase_extract">بیک اپ کارڈ پر کاپی ہو رہا ہے</string>
     <string name="r36_mips_phase_download">TreeFrogUI ڈاؤن لوڈ ہو رہا ہے</string>
     <string name="r36_mips_phase_checksum">ڈاؤن لوڈ کی جانچ ہو رہی ہے</string>
     <string name="r36_mips_phase_copy">فائلیں کارڈ پر کاپی ہو رہی ہیں</string>

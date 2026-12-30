@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Installeer TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Steek die herstelde kaart in die kaartleser. Die toep laai die nuutste TreeFrogUI af en kopieer dit na die kaart, saam met die opstartlêers vir %1$s.</string>
     <string name="r36_mips_copy">Laai TreeFrogUI af en kopieer dit</string>
+    <string name="r36_mips_phase_backup">Rugsteun word afgelaai</string>
+    <string name="r36_mips_phase_format">Kaart word geformateer</string>
+    <string name="r36_mips_phase_extract">Rugsteun word na die kaart gekopieer</string>
     <string name="r36_mips_phase_download">Laai tans TreeFrogUI af</string>
     <string name="r36_mips_phase_checksum">Kontroleer tans die aflaai</string>
     <string name="r36_mips_phase_copy">Kopieer tans lêers na die kaart</string>

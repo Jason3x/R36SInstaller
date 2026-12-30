@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI-ஐ நிறுவவும்</string>
     <string name="r36_mips_step2_hint">மீட்டெடுத்த கார்டை ரீடரில் செருகவும். பயன்பாடு TreeFrogUI-இன் சமீபத்திய பதிப்பைப் பதிவிறக்கி, %1$s-இன் பூட் கோப்புகளுடன் கார்டில் நகலெடுக்கும்.</string>
     <string name="r36_mips_copy">TreeFrogUI-ஐப் பதிவிறக்கி நகலெடுக்கவும்</string>
+    <string name="r36_mips_phase_backup">காப்புப்பிரதி பதிவிறக்கப்படுகிறது</string>
+    <string name="r36_mips_phase_format">அட்டை வடிவமைக்கப்படுகிறது</string>
+    <string name="r36_mips_phase_extract">காப்புப்பிரதி அட்டையில் நகலெடுக்கப்படுகிறது</string>
     <string name="r36_mips_phase_download">TreeFrogUI பதிவிறக்கப்படுகிறது</string>
     <string name="r36_mips_phase_checksum">பதிவிறக்கம் சரிபார்க்கப்படுகிறது</string>
     <string name="r36_mips_phase_copy">கோப்புகள் கார்டில் நகலெடுக்கப்படுகின்றன</string>

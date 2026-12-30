@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Instalează TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Introdu cardul restaurat în cititor. Aplicația descarcă ultima versiune TreeFrogUI și o copiază pe card, împreună cu fișierele de pornire pentru %1$s.</string>
     <string name="r36_mips_copy">Descarcă TreeFrogUI și copiază-l</string>
+    <string name="r36_mips_phase_backup">Se descarcă copia de rezervă</string>
+    <string name="r36_mips_phase_format">Se formatează cardul</string>
+    <string name="r36_mips_phase_extract">Se copiază copia de rezervă pe card</string>
     <string name="r36_mips_phase_download">Se descarcă TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Se verifică descărcarea</string>
     <string name="r36_mips_phase_copy">Se copiază fișierele pe card</string>

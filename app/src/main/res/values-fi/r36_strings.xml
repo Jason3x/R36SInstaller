@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Asenna TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Laita palautettu kortti lukijaan. Sovellus lataa uusimman TreeFrogUI:n ja kopioi sen kortille laitteen %1$s käynnistystiedostojen kanssa.</string>
     <string name="r36_mips_copy">Lataa TreeFrogUI ja kopioi se</string>
+    <string name="r36_mips_phase_backup">Ladataan varmuuskopiota</string>
+    <string name="r36_mips_phase_format">Alustetaan korttia</string>
+    <string name="r36_mips_phase_extract">Kopioidaan varmuuskopiota kortille</string>
     <string name="r36_mips_phase_download">Ladataan TreeFrogUI:ta</string>
     <string name="r36_mips_phase_checksum">Tarkistetaan latausta</string>
     <string name="r36_mips_phase_copy">Kopioidaan tiedostoja kortille</string>

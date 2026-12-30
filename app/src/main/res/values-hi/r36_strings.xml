@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI इंस्टॉल करें</string>
     <string name="r36_mips_step2_hint">रीस्टोर किया हुआ कार्ड रीडर में लगाएँ। ऐप TreeFrogUI का नवीनतम संस्करण डाउनलोड करके उसे %1$s की बूट फ़ाइलों के साथ कार्ड पर कॉपी करता है।</string>
     <string name="r36_mips_copy">TreeFrogUI डाउनलोड करें और कॉपी करें</string>
+    <string name="r36_mips_phase_backup">बैकअप डाउनलोड हो रहा है</string>
+    <string name="r36_mips_phase_format">कार्ड फ़ॉर्मेट हो रहा है</string>
+    <string name="r36_mips_phase_extract">बैकअप कार्ड पर कॉपी हो रहा है</string>
     <string name="r36_mips_phase_download">TreeFrogUI डाउनलोड हो रहा है</string>
     <string name="r36_mips_phase_checksum">डाउनलोड जाँचा जा रहा है</string>
     <string name="r36_mips_phase_copy">फ़ाइलें कार्ड पर कॉपी हो रही हैं</string>

@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Nainštalovať TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Vlož obnovenú kartu do čítačky. Aplikácia stiahne najnovší TreeFrogUI a skopíruje ho na kartu so štartovacími súbormi pre %1$s.</string>
     <string name="r36_mips_copy">Stiahnuť TreeFrogUI a skopírovať</string>
+    <string name="r36_mips_phase_backup">Sťahovanie zálohy</string>
+    <string name="r36_mips_phase_format">Formátovanie karty</string>
+    <string name="r36_mips_phase_extract">Kopírovanie zálohy na kartu</string>
     <string name="r36_mips_phase_download">Sťahovanie TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Kontrola stiahnutia</string>
     <string name="r36_mips_phase_copy">Kopírovanie súborov na kartu</string>

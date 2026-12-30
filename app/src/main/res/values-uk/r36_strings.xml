@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Встановити TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Вставте відновлену картку в кардридер. Застосунок завантажить останню версію TreeFrogUI і скопіює її на картку разом із завантажувальними файлами для %1$s.</string>
     <string name="r36_mips_copy">Завантажити TreeFrogUI і скопіювати</string>
+    <string name="r36_mips_phase_backup">Завантаження резервної копії</string>
+    <string name="r36_mips_phase_format">Форматування картки</string>
+    <string name="r36_mips_phase_extract">Копіювання резервної копії на картку</string>
     <string name="r36_mips_phase_download">Завантаження TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Перевірка завантаження</string>
     <string name="r36_mips_phase_copy">Копіювання файлів на картку</string>

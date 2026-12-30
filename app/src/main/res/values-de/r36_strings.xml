@@ -263,6 +263,9 @@
     <string name="r36_mips_step2">TreeFrogUI installieren</string>
     <string name="r36_mips_step2_hint">Stecke die wiederhergestellte Karte in den Kartenleser. Die App lädt die neueste TreeFrogUI herunter und kopiert sie mit den Startdateien von %1$s auf die Karte.</string>
     <string name="r36_mips_copy">TreeFrogUI herunterladen und kopieren</string>
+    <string name="r36_mips_phase_backup">Sicherung wird heruntergeladen</string>
+    <string name="r36_mips_phase_format">Karte wird formatiert</string>
+    <string name="r36_mips_phase_extract">Sicherung wird auf die Karte kopiert</string>
     <string name="r36_mips_phase_download">TreeFrogUI wird heruntergeladen</string>
     <string name="r36_mips_phase_checksum">Download wird geprüft</string>
     <string name="r36_mips_phase_copy">Dateien werden auf die Karte kopiert</string>

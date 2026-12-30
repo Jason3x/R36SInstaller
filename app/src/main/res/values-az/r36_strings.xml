@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI-ni quraşdır</string>
     <string name="r36_mips_step2_hint">Bərpa olunmuş kartı oxuyucuya tak. Tətbiq ən son TreeFrogUI-ni yükləyir və %1$s üçün açılış faylları ilə birlikdə karta kopyalayır.</string>
     <string name="r36_mips_copy">TreeFrogUI-ni yüklə və kopyala</string>
+    <string name="r36_mips_phase_backup">Ehtiyat nüsxə yüklənir</string>
+    <string name="r36_mips_phase_format">Kart formatlanır</string>
+    <string name="r36_mips_phase_extract">Ehtiyat nüsxə karta kopyalanır</string>
     <string name="r36_mips_phase_download">TreeFrogUI yüklənir</string>
     <string name="r36_mips_phase_checksum">Yükləmə yoxlanılır</string>
     <string name="r36_mips_phase_copy">Fayllar karta kopyalanır</string>

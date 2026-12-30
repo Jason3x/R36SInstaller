@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Zainstaluj TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Włóż przywróconą kartę do czytnika. Aplikacja pobierze najnowszy TreeFrogUI i skopiuje go na kartę razem z plikami startowymi dla: %1$s.</string>
     <string name="r36_mips_copy">Pobierz TreeFrogUI i skopiuj</string>
+    <string name="r36_mips_phase_backup">Pobieranie kopii zapasowej</string>
+    <string name="r36_mips_phase_format">Formatowanie karty</string>
+    <string name="r36_mips_phase_extract">Kopiowanie kopii zapasowej na kartę</string>
     <string name="r36_mips_phase_download">Pobieranie TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Sprawdzanie pobranego pliku</string>
     <string name="r36_mips_phase_copy">Kopiowanie plików na kartę</string>

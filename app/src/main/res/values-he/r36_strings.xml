@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">התקן את TreeFrogUI</string>
     <string name="r36_mips_step2_hint">חבר את הכרטיס ששוחזר לקורא הכרטיסים. האפליקציה מורידה את TreeFrogUI העדכני ומעתיקה אותו לכרטיס יחד עם קובצי האתחול של %1$s.</string>
     <string name="r36_mips_copy">הורד את TreeFrogUI והעתק</string>
+    <string name="r36_mips_phase_backup">מוריד את הגיבוי</string>
+    <string name="r36_mips_phase_format">מפרמט את הכרטיס</string>
+    <string name="r36_mips_phase_extract">מעתיק את הגיבוי לכרטיס</string>
     <string name="r36_mips_phase_download">מוריד את TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">בודק את ההורדה</string>
     <string name="r36_mips_phase_copy">מעתיק קבצים לכרטיס</string>

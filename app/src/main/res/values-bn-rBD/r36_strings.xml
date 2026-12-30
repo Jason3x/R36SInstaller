@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI ইনস্টল করুন</string>
     <string name="r36_mips_step2_hint">পুনরুদ্ধার করা কার্ড রিডারে লাগান। অ্যাপ TreeFrogUI-এর সর্বশেষ সংস্করণ ডাউনলোড করে %1$s-এর বুট ফাইলসহ কার্ডে কপি করে।</string>
     <string name="r36_mips_copy">TreeFrogUI ডাউনলোড করে কপি করুন</string>
+    <string name="r36_mips_phase_backup">ব্যাকআপ ডাউনলোড হচ্ছে</string>
+    <string name="r36_mips_phase_format">কার্ড ফরম্যাট হচ্ছে</string>
+    <string name="r36_mips_phase_extract">ব্যাকআপ কার্ডে কপি হচ্ছে</string>
     <string name="r36_mips_phase_download">TreeFrogUI ডাউনলোড হচ্ছে</string>
     <string name="r36_mips_phase_checksum">ডাউনলোড যাচাই করা হচ্ছে</string>
     <string name="r36_mips_phase_copy">কার্ডে ফাইল কপি হচ্ছে</string>

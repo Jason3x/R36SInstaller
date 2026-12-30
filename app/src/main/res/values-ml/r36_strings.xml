@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI ഇൻസ്റ്റാൾ ചെയ്യുക</string>
     <string name="r36_mips_step2_hint">പുനഃസ്ഥാപിച്ച കാർഡ് റീഡറിൽ ഇടുക. ആപ്പ് TreeFrogUI-ന്റെ ഏറ്റവും പുതിയ പതിപ്പ് ഡൗൺലോഡ് ചെയ്ത് %1$s-ന്റെ ബൂട്ട് ഫയലുകൾക്കൊപ്പം കാർഡിലേക്ക് പകർത്തുന്നു.</string>
     <string name="r36_mips_copy">TreeFrogUI ഡൗൺലോഡ് ചെയ്ത് പകർത്തുക</string>
+    <string name="r36_mips_phase_backup">ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്യുന്നു</string>
+    <string name="r36_mips_phase_format">കാർഡ് ഫോർമാറ്റ് ചെയ്യുന്നു</string>
+    <string name="r36_mips_phase_extract">ബാക്കപ്പ് കാർഡിലേക്ക് പകർത്തുന്നു</string>
     <string name="r36_mips_phase_download">TreeFrogUI ഡൗൺലോഡ് ചെയ്യുന്നു</string>
     <string name="r36_mips_phase_checksum">ഡൗൺലോഡ് പരിശോധിക്കുന്നു</string>
     <string name="r36_mips_phase_copy">ഫയലുകൾ കാർഡിലേക്ക് പകർത്തുന്നു</string>

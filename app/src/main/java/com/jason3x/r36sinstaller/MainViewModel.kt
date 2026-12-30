@@ -742,20 +742,86 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 c.getColumnIndex(OpenableColumns.SIZE).takeIf { it >= 0 }?.let { size = c.getLong(it) }
             }
         }
-        if (ImageFormat.of(name) == null) { mipsError = ctx.getString(R.string.r36_unknown_format, name); return }
+        if (!name.lowercase().endsWith(".7z")) { mipsError = ctx.getString(R.string.r36_unknown_format, name); return }
         mipsLocal = Source.Local(uri, name, size)
         mipsError = null
         mipsStartRestore()
     }
 
-    /** Step 1: downloads the stock backup (or takes the picked one) and hands it to EtchDroid. */
+    /**
+     * Step 1: downloads the stock backup (or takes the picked one), formats the card (MBR + one FAT32 partition)
+     * and copies the backup's files onto it. The backups are archives of the card's files, not disk images.
+     */
     fun mipsStartRestore() {
         val d = mipsDevice ?: return
-        val src: Source = mipsLocal ?: d.choice()?.let { Source.Release(it) } ?: return
-        mipsError = null; error = null; flashFailed = false
+        if (mipsBusy) return
+        val r = reader ?: run { refreshReaders(); reader } ?: run { mipsError = ctx.getString(R.string.r36_no_reader); return }
+        val choice = d.choice()
+        val local = mipsLocal
+        if (choice == null && local == null) return
         closeCard()
-        mipsRestoring = true
-        FlashSession.start(ctx, src, null)
+        mipsBusy = true; mipsError = null; error = null; mipsPhase = 3; mipsDone = 0; mipsTotal = -1; mipsCurrent = ""
+        viewModelScope.launch {
+            val dir = File(ctx.cacheDir, "mips")
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                val archive: File = if (local != null) {
+                    mipsCurrent = local.fileName
+                    withContext(Dispatchers.IO) {
+                        dir.mkdirs()
+                        File(dir, "backup.7z").also { f ->
+                            ctx.contentResolver.openInputStream(local.uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+                        }
+                    }
+                } else {
+                    mipsCurrent = choice!!.displayName
+                    val f = withContext(Dispatchers.IO) { Downloader.download(choice, dir) { n, t -> mipsDone = n; mipsTotal = t }.single() }
+                    (choice.checksumSource as? com.jason3x.r36sinstaller.data.ChecksumSource.Known)?.let { k ->
+                        mipsPhase = 4; mipsDone = 0
+                        val got = withContext(Dispatchers.IO) { Downloader.sha256(f) { n, t -> mipsDone = n; mipsTotal = t } }
+                        if (got != k.hex) { f.delete(); throw IllegalStateException(ctx.getString(R.string.r36_checksum_mismatch)) }
+                    }
+                    f
+                }
+                withContext(Dispatchers.IO) {
+                    var formatted = false
+                    var attempt = 0
+                    while (true) {
+                        var dk: com.jason3x.r36sinstaller.usb.RawDisk? = null
+                        try {
+                            dk = UsbCard.open(ctx, r)
+                            if (!formatted) {
+                                mipsPhase = 5; mipsDone = 0; mipsTotal = -1; mipsCurrent = ""
+                                com.jason3x.r36sinstaller.mips.CardFormat.format(dk)
+                                formatted = true
+                                dk.close()
+                                dk = UsbCard.open(ctx, r)
+                            }
+                            mipsPhase = 6; mipsDone = 0; mipsTotal = -1
+                            val f = BootFs.open(dk)
+                            fs = f; disk = dk
+                            Mips.restore(f, archive, { n, t -> mipsDone = n; mipsTotal = t }, { mipsCurrent = it })
+                            f.flush()
+                            break
+                        } catch (e: Exception) {
+                            runCatching { fs?.close() }; runCatching { dk?.close() }
+                            fs = null; disk = null
+                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            Log.w("R36SInstaller", "USB failure, reconnecting", e)
+                            delay(1500L * attempt)
+                        }
+                    }
+                }
+                closeCard()
+                mipsError = null; mipsStep = MipsStep.COPY; refreshReaders()
+            } catch (e: Exception) {
+                mipsError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally {
+                closeCard()
+                mipsBusy = false
+                withContext(Dispatchers.IO) { runCatching { dir.deleteRecursively() } }
+            }
+        }
     }
 
     /** Step 2: downloads the latest TreeFrogUI and copies it, with the model's boot files, to the restored card. */
@@ -771,10 +837,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
                 val choice = withContext(Dispatchers.IO) { Mips.latestPackage() }
                 mipsCurrent = choice.displayName
-                val zip = Downloader.download(choice, dir) { n, t -> mipsDone = n; mipsTotal = t }.single()
+                val zip = withContext(Dispatchers.IO) { Downloader.download(choice, dir) { n, t -> mipsDone = n; mipsTotal = t }.single() }
                 (choice.checksumSource as? com.jason3x.r36sinstaller.data.ChecksumSource.Known)?.let { k ->
                     mipsPhase = 1; mipsDone = 0
-                    val got = Downloader.sha256(zip) { n, t -> mipsDone = n; mipsTotal = t }
+                    val got = withContext(Dispatchers.IO) { Downloader.sha256(zip) { n, t -> mipsDone = n; mipsTotal = t } }
                     if (got != k.hex) { zip.delete(); throw IllegalStateException(ctx.getString(R.string.r36_checksum_mismatch)) }
                 }
                 mipsPhase = 2; mipsDone = 0; mipsTotal = -1

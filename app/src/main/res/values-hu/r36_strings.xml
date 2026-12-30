@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI telepítése</string>
     <string name="r36_mips_step2_hint">Dugd a visszaállított kártyát az olvasóba. Az app letölti a legfrissebb TreeFrogUI-t, és a(z) %1$s indítófájljaival együtt a kártyára másolja.</string>
     <string name="r36_mips_copy">TreeFrogUI letöltése és másolása</string>
+    <string name="r36_mips_phase_backup">Mentés letöltése</string>
+    <string name="r36_mips_phase_format">Kártya formázása</string>
+    <string name="r36_mips_phase_extract">Mentés másolása a kártyára</string>
     <string name="r36_mips_phase_download">TreeFrogUI letöltése</string>
     <string name="r36_mips_phase_checksum">A letöltés ellenőrzése</string>
     <string name="r36_mips_phase_copy">Fájlok másolása a kártyára</string>

@@ -9,6 +9,7 @@ import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.util.zip.ZipFile
+import org.apache.commons.compress.archivers.sevenz.SevenZFile
 
 /** The stock backup of one MIPS console, as the index lists it. [url] is null when no file is published for it. */
 data class MipsBackup(val url: String?, val file: String?, val size: Long, val sha256: String?)
@@ -136,5 +137,47 @@ object Mips {
                 progress(i + 1, plan.size)
             }
         }
+    }
+
+    /**
+     * Copies a stock backup (a .7z holding the card's files, not a disk image) onto the card, at its root.
+     * A single wrapping folder ("SF3000_sdcard/...") is dropped. [progress] gets the bytes done and their total.
+     */
+    fun restore(fs: BootFs, archive: File, progress: (Long, Long) -> Unit = { _, _ -> }, log: (String) -> Unit = {}) {
+        SevenZFile.builder().setFile(archive).get().use { sz ->
+            val all = sz.entries.toList()
+            val files = all.filter { !it.isDirectory }
+            val total = files.sumOf { it.size }.coerceAtLeast(1)
+            val wrapper = wrapperFolder(files.map { it.name })
+            var done = 0L
+            var count = 0
+            while (true) {
+                val e = sz.nextEntry ?: break
+                if (e.isDirectory) continue
+                val dst = cardPath(e.name, wrapper) ?: continue
+                val input = object : java.io.InputStream() {
+                    override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) < 0) -1 else b[0].toInt() and 0xff }
+                    override fun read(b: ByteArray, off: Int, len: Int) = sz.read(b, off, len)
+                }
+                if (e.size == 0L) fs.write(dst, ByteArray(0)) else fs.writeStream(dst, e.size, input)
+                done += e.size
+                if (count++ % 25 == 0) log(dst)
+                progress(done, total)
+            }
+        }
+    }
+
+    /** The one folder every file of the backup sits in ("SF3000_sdcard/"), or "" when they sit at the root. */
+    fun wrapperFolder(names: List<String>): String {
+        val tops = names.map { it.substringBefore('/', "") }.toSet()
+        if (tops.size != 1 || names.any { !it.contains('/') }) return ""
+        return tops.first() + "/"
+    }
+
+    /** The path on the card of an archive entry, or null for one that would leave the card's root. */
+    fun cardPath(name: String, wrapper: String): String? {
+        val rel = name.replace('\\', '/').removePrefix(wrapper).trim('/')
+        if (rel.isEmpty() || rel.split('/').any { it == ".." || it.isEmpty() }) return null
+        return rel
     }
 }

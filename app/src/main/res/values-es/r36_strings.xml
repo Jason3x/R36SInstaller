@@ -263,6 +263,9 @@
     <string name="r36_mips_step2">Instalar TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Conecta la tarjeta restaurada al lector. La app descarga la última versión de TreeFrogUI y la copia en la tarjeta, con los archivos de arranque de %1$s.</string>
     <string name="r36_mips_copy">Descargar TreeFrogUI y copiarlo</string>
+    <string name="r36_mips_phase_backup">Descargando la copia de seguridad</string>
+    <string name="r36_mips_phase_format">Formateando la tarjeta</string>
+    <string name="r36_mips_phase_extract">Copiando la copia de seguridad a la tarjeta</string>
     <string name="r36_mips_phase_download">Descargando TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Comprobando la descarga</string>
     <string name="r36_mips_phase_copy">Copiando archivos a la tarjeta</string>

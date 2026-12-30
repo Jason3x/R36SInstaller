@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">Cài TreeFrogUI</string>
     <string name="r36_mips_step2_hint">Cắm thẻ đã khôi phục vào đầu đọc. Ứng dụng tải TreeFrogUI mới nhất và chép vào thẻ cùng các tệp khởi động của %1$s.</string>
     <string name="r36_mips_copy">Tải TreeFrogUI và chép vào thẻ</string>
+    <string name="r36_mips_phase_backup">Đang tải bản sao lưu</string>
+    <string name="r36_mips_phase_format">Đang định dạng thẻ</string>
+    <string name="r36_mips_phase_extract">Đang chép bản sao lưu vào thẻ</string>
     <string name="r36_mips_phase_download">Đang tải TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">Đang kiểm tra bản tải</string>
     <string name="r36_mips_phase_copy">Đang chép tệp vào thẻ</string>

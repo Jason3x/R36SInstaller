@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">安装 TreeFrogUI</string>
     <string name="r36_mips_step2_hint">把已恢复的卡插入读卡器。应用会下载最新的 TreeFrogUI，并连同 %1$s 的启动文件一起复制到卡上。</string>
     <string name="r36_mips_copy">下载 TreeFrogUI 并复制</string>
+    <string name="r36_mips_phase_backup">正在下载备份</string>
+    <string name="r36_mips_phase_format">正在格式化存储卡</string>
+    <string name="r36_mips_phase_extract">正在将备份复制到存储卡</string>
     <string name="r36_mips_phase_download">正在下载 TreeFrogUI</string>
     <string name="r36_mips_phase_checksum">正在检查下载</string>
     <string name="r36_mips_phase_copy">正在把文件复制到卡上</string>

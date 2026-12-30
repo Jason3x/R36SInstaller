@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI ਇੰਸਟਾਲ ਕਰੋ</string>
     <string name="r36_mips_step2_hint">ਬਹਾਲ ਕੀਤਾ ਕਾਰਡ ਰੀਡਰ ਵਿੱਚ ਲਗਾਓ। ਐਪ TreeFrogUI ਦਾ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਡਾਊਨਲੋਡ ਕਰਕੇ %1$s ਦੀਆਂ ਬੂਟ ਫ਼ਾਈਲਾਂ ਸਮੇਤ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਕਰਦੀ ਹੈ।</string>
     <string name="r36_mips_copy">TreeFrogUI ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="r36_mips_phase_backup">ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="r36_mips_phase_format">ਕਾਰਡ ਫਾਰਮੈਟ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="r36_mips_phase_extract">ਬੈਕਅੱਪ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="r36_mips_phase_download">TreeFrogUI ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="r36_mips_phase_checksum">ਡਾਊਨਲੋਡ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ</string>
     <string name="r36_mips_phase_copy">ਫ਼ਾਈਲਾਂ ਕਾਰਡ ਉੱਤੇ ਕਾਪੀ ਹੋ ਰਹੀਆਂ ਹਨ</string>

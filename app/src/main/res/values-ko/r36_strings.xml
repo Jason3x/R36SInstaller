@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI 설치</string>
     <string name="r36_mips_step2_hint">복원한 카드를 카드 리더에 꽂으세요. 앱이 최신 TreeFrogUI를 다운로드하여 %1$s의 부팅 파일과 함께 카드에 복사합니다.</string>
     <string name="r36_mips_copy">TreeFrogUI 다운로드 후 복사</string>
+    <string name="r36_mips_phase_backup">백업 다운로드 중</string>
+    <string name="r36_mips_phase_format">카드 포맷 중</string>
+    <string name="r36_mips_phase_extract">백업을 카드에 복사 중</string>
     <string name="r36_mips_phase_download">TreeFrogUI 다운로드 중</string>
     <string name="r36_mips_phase_checksum">다운로드 확인 중</string>
     <string name="r36_mips_phase_copy">카드에 파일 복사 중</string>

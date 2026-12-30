@@ -248,6 +248,9 @@
     <string name="r36_mips_step2">TreeFrogUI ကို ထည့်သွင်းပါ</string>
     <string name="r36_mips_step2_hint">ပြန်လည်ထည့်သွင်းထားသော ကတ်ကို ကတ်ဖတ်စက်တွင် ထည့်ပါ။ အက်ပ်သည် နောက်ဆုံး TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်ပြီး %1$s ၏ boot ဖိုင်များနှင့်အတူ ကတ်ထဲသို့ ကူးပေးသည်။</string>
     <string name="r36_mips_copy">TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်ပြီး ကူးပါ</string>
+    <string name="r36_mips_phase_backup">အရန်ကူးယူမှုကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="r36_mips_phase_format">ကတ်ကို ဖော်မတ်လုပ်နေသည်</string>
+    <string name="r36_mips_phase_extract">အရန်ကူးယူမှုကို ကတ်သို့ ကူးနေသည်</string>
     <string name="r36_mips_phase_download">TreeFrogUI ကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
     <string name="r36_mips_phase_checksum">ဒေါင်းလုဒ်ကို စစ်နေသည်</string>
     <string name="r36_mips_phase_copy">ဖိုင်များကို ကတ်ထဲသို့ ကူးနေသည်</string>

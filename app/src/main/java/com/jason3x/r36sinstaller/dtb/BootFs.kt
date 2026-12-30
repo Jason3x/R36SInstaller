@@ -33,6 +33,8 @@ interface BootFs : AutoCloseable {
     fun read(path: String): ByteArray
     fun readText(path: String) = String(read(path), Charsets.UTF_8)
     fun write(path: String, data: ByteArray)
+    /** Writes [size] bytes read from [input]; the card's FAT version does it by pieces, for files too big for the memory. */
+    fun writeStream(path: String, size: Long, input: java.io.InputStream) = write(path, input.readBytes())
     fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))
     fun delete(path: String)
     fun copyFile(src: String, dst: String) = write(dst, read(src))
@@ -189,6 +191,29 @@ class FatBootFs(
         f.write(0, ByteBuffer.wrap(data))
         f.flush()
         // the FAT (the chain) before the folder entry that points at it, so a cut never leaves a dangling entry
+        fs.flush()
+        parent.flush()
+    }
+
+    override fun writeStream(path: String, size: Long, input: java.io.InputStream) {
+        val parts = split(path)
+        val parent = dir(parts.dropLast(1).joinToString("/"), create = true) ?: throw IOException("No folder for $path")
+        val name = parts.last()
+        var existing = parent.getEntry(name)
+        if (existing != null && existing.isDirectory) throw IOException("$path is a folder")
+        var f = existing?.let { runCatching { it.file }.getOrNull() }
+        if (existing != null && f == null) { parent.remove(name); parent.flush(); existing = null }
+        if (f == null) f = parent.addFile(name).file
+        f.setLength(size)
+        val buf = ByteArray(1 shl 20)
+        var off = 0L
+        while (off < size) {
+            val n = input.read(buf, 0, minOf(buf.size.toLong(), size - off).toInt())
+            if (n < 0) throw IOException("$path: the archive ends before the file does")
+            f.write(off, ByteBuffer.wrap(buf, 0, n))
+            off += n
+        }
+        f.flush()
         fs.flush()
         parent.flush()
     }
