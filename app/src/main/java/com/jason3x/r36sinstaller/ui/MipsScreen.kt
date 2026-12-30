@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.jason3x.r36sinstaller.MainViewModel
+import com.jason3x.r36sinstaller.ArcadiaMode
+import com.jason3x.r36sinstaller.ArcadiaStep
 import com.jason3x.r36sinstaller.MipsStep
 import com.jason3x.r36sinstaller.Phase
 import com.jason3x.r36sinstaller.flash.FlashSession
@@ -163,5 +167,87 @@ private fun Progress(label: String, done: Long, total: Long, name: String, count
             color = Palette.Text,
         )
         if (name.isNotEmpty()) Muted(name)
+    }
+}
+
+
+/** Project Arcadia (HiChip E3100, R36S V2.7 clone): installed over the console's own card, or on a new card. */
+@Composable
+fun ArcadiaScreen(vm: MainViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        when (vm.arcadiaStep) {
+            ArcadiaStep.MODE -> {
+                Title("Project Arcadia")
+                Muted(stringResource(R.string.r36_arc_intro))
+                Notice(stringResource(R.string.r36_arc_only), Palette.Warn)
+                Card(onClick = { vm.arcadiaChoose(ArcadiaMode.IN_PLACE) }) {
+                    Text(stringResource(R.string.r36_arc_inplace), color = Palette.Text, fontWeight = FontWeight.SemiBold)
+                    Muted(stringResource(R.string.r36_arc_inplace_hint))
+                }
+                Card(onClick = { vm.arcadiaChoose(ArcadiaMode.NEW_CARD) }) {
+                    Text(stringResource(R.string.r36_arc_new), color = Palette.Text, fontWeight = FontWeight.SemiBold)
+                    Muted(stringResource(R.string.r36_arc_new_hint))
+                }
+                SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
+                Muted(stringResource(R.string.r36_arc_credit))
+            }
+            ArcadiaStep.BOARD -> {
+                Step(1, stringResource(R.string.r36_arc_board_title))
+                Muted(stringResource(R.string.r36_arc_board_hint))
+                vm.arcadiaError?.let { Notice(it, Palette.Danger) }
+                if (vm.arcadiaBusy) { Progress(stringResource(R.string.r36_mips_phase_checksum), vm.arcadiaDone, vm.arcadiaTotal, ""); return@Column }
+                if (vm.readers.isEmpty()) Notice(stringResource(R.string.r36_plug_reader), Palette.Warn)
+                vm.readers.forEach { r -> Card(onClick = { vm.selectReader(r) }, selected = vm.reader == r) { Text(r.name, color = Palette.Text) } }
+                MainButton(stringResource(R.string.r36_arc_board_read), enabled = vm.reader != null) { vm.arcadiaReadBoard() }
+                SecondButton(stringResource(R.string.r36_refresh), Modifier.fillMaxWidth()) { vm.refreshReaders() }
+                Notice(stringResource(R.string.r36_arc_rescue_warn), Palette.Warn)
+                SecondButton(stringResource(R.string.r36_arc_board_rescue), Modifier.fillMaxWidth()) { vm.arcadiaUseRescue() }
+                SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
+            }
+            ArcadiaStep.RUN -> {
+                val newCard = vm.arcadiaMode == ArcadiaMode.NEW_CARD
+                Step(if (newCard) 2 else 1, stringResource(if (newCard) R.string.r36_arc_run_new else R.string.r36_arc_run_inplace))
+                Muted(stringResource(R.string.r36_arc_run_hint))
+                vm.arcadiaError?.let { Notice(it, Palette.Danger) }
+                if (vm.arcadiaBusy) {
+                    val label = when (vm.arcadiaPhase) {
+                        0 -> R.string.r36_arc_ph_download
+                        1 -> R.string.r36_mips_phase_checksum
+                        2 -> R.string.r36_mips_phase_format
+                        else -> R.string.r36_arc_ph_copy
+                    }
+                    Progress(stringResource(label), vm.arcadiaDone, vm.arcadiaTotal, vm.arcadiaCurrent)
+                    Muted(stringResource(R.string.r36_arc_keep_open))
+                    return@Column
+                }
+                if (vm.readers.isEmpty()) Notice(stringResource(R.string.r36_plug_reader), Palette.Warn)
+                vm.readers.forEach { r -> Card(onClick = { vm.selectReader(r) }, selected = vm.reader == r) { Text(r.name, color = Palette.Text) } }
+                if (newCard) {
+                    Notice(stringResource(R.string.r36_arc_erase_warn), Palette.Danger)
+                    Card(onClick = { vm.arcadiaErase = !vm.arcadiaErase }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(vm.arcadiaErase, { vm.arcadiaErase = it }, colors = CheckboxDefaults.colors(checkedColor = Palette.Accent))
+                            Text(stringResource(R.string.r36_arc_erase_ok), color = Palette.Text)
+                        }
+                    }
+                } else {
+                    Card(onClick = { vm.arcadiaOverwriteData = !vm.arcadiaOverwriteData }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(vm.arcadiaOverwriteData, { vm.arcadiaOverwriteData = it }, colors = CheckboxDefaults.colors(checkedColor = Palette.Accent))
+                            Text(stringResource(R.string.r36_arc_overwrite_data), color = Palette.Text)
+                        }
+                    }
+                }
+                MainButton(stringResource(R.string.r36_arc_install), enabled = vm.reader != null && (!newCard || vm.arcadiaErase)) { vm.arcadiaInstall() }
+                SecondButton(stringResource(R.string.r36_refresh), Modifier.fillMaxWidth()) { vm.refreshReaders() }
+                SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
+                Muted(stringResource(R.string.r36_arc_credit))
+            }
+            ArcadiaStep.DONE -> {
+                Step(3, stringResource(R.string.r36_mips_done_title))
+                Notice(stringResource(R.string.r36_arc_done), Palette.AccentLight)
+                SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.arcadiaBack() }
+            }
+        }
     }
 }

@@ -167,7 +167,7 @@ fun AboutScreen() {
             }
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.r36_mips_credits), color = Palette.Text, fontWeight = FontWeight.Bold)
-            com.jason3x.r36sinstaller.mips.Mips.credits.forEach { (label, url) ->
+            (com.jason3x.r36sinstaller.mips.Mips.credits + com.jason3x.r36sinstaller.mips.Arcadia.credits).forEach { (label, url) ->
                 SecondButton(label, Modifier.fillMaxWidth()) { uri.openUri(url) }
             }
             Spacer(Modifier.height(6.dp))

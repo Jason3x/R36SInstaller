@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/-Syst%C3%A8mes%20pris%20en%20charge-555555?style=flat" alt="Systèmes pris en charge"><br>
   <img src="https://img.shields.io/badge/-ArkOS4Clone-blue?style=flat" alt="ArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOS4Clone-blue?style=flat" alt="dArkOS4Clone"> <img src="https://img.shields.io/badge/-dArkOSen-blue?style=flat" alt="dArkOSen"><br>
   <img src="https://img.shields.io/badge/-ROCKNIX-blue?style=flat" alt="ROCKNIX"> <img src="https://img.shields.io/badge/-ZyperOS-blue?style=flat" alt="ZyperOS"> <img src="https://img.shields.io/badge/-Zenith-blue?style=flat" alt="Zenith"><br>
-  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid"> <img src="https://img.shields.io/badge/-TreeFrogUI-blue?style=flat" alt="TreeFrogUI">
+  <img src="https://img.shields.io/badge/-PaperPlane-blue?style=flat" alt="PaperPlane"> <img src="https://img.shields.io/badge/-X7%20Game-blue?style=flat" alt="X7 Game"> <img src="https://img.shields.io/badge/-muOS-blue?style=flat" alt="muOS"> <img src="https://img.shields.io/badge/-AndR36oid-blue?style=flat" alt="AndR36oid"> <img src="https://img.shields.io/badge/-TreeFrogUI-blue?style=flat" alt="TreeFrogUI"> <img src="https://img.shields.io/badge/-Project%20Arcadia-blue?style=flat" alt="Project Arcadia">
 </p>
 
 ![Écriture](https://img.shields.io/badge/%C3%89criture%20Android-EtchDroid-orange)
@@ -33,6 +33,7 @@ Il suffit d'un lecteur de carte USB. La même application existe aussi pour **Wi
 - 🧹 **Cache autonettoyant** — les fichiers téléchargés sont supprimés ensuite, les restes de plus de 12 h au lancement
 - 🧭 **Choisissez d'abord votre console** — R36S et clones RK3326, ou clones MIPS (R36SX, SF3000, GB350) : l'onglet Consoles n'affiche alors que les systèmes prévus pour elle, avec « Tous les systèmes » si vous hésitez (Android)
 - 🐸 **Tuile TreeFrogUI** (onglet Consoles) — pour les consoles MIPS Hichip (R36SX, R36HD, famille SF3000, GB350), pas la R36S RK3326 : restaure la sauvegarde d'usine de la console, puis télécharge la dernière version de [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et la copie sur la carte (Android seulement)
+- 🕹️ **Tuile Project Arcadia** (onglet Consoles) — uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (ni RK3326, ni Allwinner A33) : installe [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (système Debian, GPLv3) sur la carte d'origine de la console ou sur une carte neuve, en téléchargeant ses fichiers depuis les releases GitHub de l'auteur (Android seulement)
 - 🌍 **41 langues** — suit la langue du téléphone, la même liste qu'EtchDroid
 
 ---
@@ -187,7 +188,7 @@ Tout ce dont l'app est faite est listé dans [THIRD-PARTY.md](THIRD-PARTY.md).
 - [PaperPlaneOS](https://github.com/PaperPlaneOS/paperplane) pour PaperPlane
 - [laurorual](https://github.com/laurorual/MustardOS-R36S-port) pour le port non officiel de muOS pour R36S, et l'équipe [MustardOS](https://muos.dev) pour muOS
 - [MarsInsanity](https://github.com/MarsInsanity/X7Game) pour X7 Game, bâti sur [NZEUS Deck](https://github.com/nzeuslab/nzeus-deck) et le [linux-hichip](https://github.com/SiarheiVolkau/linux-hichip) de SiarheiVolkau
-- [tzubertowski](https://github.com/tzubertowski) pour [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et les [sauvegardes d'usine R36HD et SF3000HD](https://github.com/tzubertowski/H.OS_stock_backup), [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) pour celles des SF3000, SF3100, SF3500 et GB350, et [SjslTech](https://m.youtube.com/@SjslTech) pour celles des R36SX (tuile TreeFrogUI ; TreeFrogUI est sous CC BY-NC-SA 4.0, non commercial)
+- [tzubertowski](https://github.com/tzubertowski) pour [TreeFrogUI](https://github.com/tzubertowski/TreeFrogUI) et les [sauvegardes d'usine R36HD et SF3000HD](https://github.com/tzubertowski/H.OS_stock_backup), [Q-ta-s](https://github.com/Q-ta-s/q-ta-s.github.io/releases) pour celles des SF3000, SF3100, SF3500 et GB350, et [SjslTech](https://m.youtube.com/@SjslTech) pour celles des R36SX (tuile TreeFrogUI ; TreeFrogUI est sous CC BY-NC-SA 4.0, non commercial), et [Mehul Jain](https://github.com/mehuljain866) pour [Project Arcadia](https://github.com/mehuljain866/Project-Arcadia) (basé sur NZEUS Deck, linux-hichip et nano_j2me)
 - L'équipe [ROCKNIX](https://github.com/ROCKNIX/distribution) et l'équipe [andr36oid](https://github.com/andr36oid) (AndR36oid et andr36oid_sdflasher)
 - [magnusja](https://github.com/magnusja) (libaums) et [waldheinz](https://github.com/waldheinz) (fat32-lib)
 - La communauté des consoles rétro pour les tests et les rapports de bugs qui ont façonné chaque correction

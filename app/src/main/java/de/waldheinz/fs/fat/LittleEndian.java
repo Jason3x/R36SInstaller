@@ -92,7 +92,7 @@ final class LittleEndian {
     public static void setInt32(byte[] dst, int offset, long value)
             throws IllegalArgumentException {
         
-        assert value <= Integer.MAX_VALUE : "value out of range";
+        assert value >= 0 && value <= 0xFFFFFFFFL : "value out of range";
         
         dst[offset + 0] = (byte) (value & 0xFF);
         dst[offset + 1] = (byte) ((value >>> 8) & 0xFF);

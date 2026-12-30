@@ -248,8 +248,8 @@ public final class FatFileSystem extends AbstractFileSystem {
      */
     @Override
     public long getFreeSpace() {
-        // TODO implement me
-        return -1;
+        // counted in the FAT itself (the FSInfo sector of a card can be out of date)
+        return (long) fat.getFreeClusterCount() * bs.getBytesPerCluster();
     }
 
     /**

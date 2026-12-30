@@ -111,7 +111,7 @@ final class ClusterChain extends AbstractFsObject {
     public long getLengthOnDisk() {
         if (getStartCluster() == 0) return 0;
         
-        return getChainLength() * clusterSize;
+        return (long) getChainLength() * clusterSize;
     }
     
     /**

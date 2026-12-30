@@ -67,6 +67,7 @@ fun osDescription(os: OsTarget) = when (os) {
 @Composable
 fun InstallScreen(vm: MainViewModel) {
     if (vm.mipsOpen) { MipsScreen(vm); return }
+    if (vm.arcadiaOpen) { ArcadiaScreen(vm); return }
     when (vm.step) {
         InstallStep.OS -> OsStep(vm)
         InstallStep.IMAGE -> ImageStep(vm)
@@ -106,10 +107,12 @@ private fun OsStep(vm: MainViewModel) {
     if (fam == null) { FamilyStep(vm); return }
     var sel by remember(fam) { mutableStateOf(fam.systems.firstOrNull { it == OsTarget.DARKOSEN } ?: fam.systems.first()) }
     var tree by remember(fam) { mutableStateOf(false) }
+    var arc by remember(fam) { mutableStateOf(false) }
     val treeTint = Color(0xFF3FA34D)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         StepHeader(2, stringResource(R.string.r36_choose_system))
-        if (tree) HeroCard("TreeFrogUI", stringResource(R.string.r36_mips_intro), "tzubertowski/TreeFrogUI", stringResource(R.string.r36_selected), treeTint)
+        if (arc) HeroCard("Project Arcadia", stringResource(R.string.r36_arc_intro), "mehuljain866/Project-Arcadia", stringResource(R.string.r36_selected), treeTint)
+        else if (tree) HeroCard("TreeFrogUI", stringResource(R.string.r36_mips_intro), "tzubertowski/TreeFrogUI", stringResource(R.string.r36_selected), treeTint)
         else HeroCard(sel.displayName, stringResource(osDescription(sel)), sel.repo, stringResource(R.string.r36_selected), Color(sel.accent))
         Muted(stringResource(R.string.r36_change_system))
         val beta = stringResource(R.string.r36_beta)
@@ -117,18 +120,19 @@ private fun OsStep(vm: MainViewModel) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { os ->
                     Box(Modifier.weight(1f)) {
-                        IconTile(os.displayName, Color(os.accent), if (os.includePrereleases && os.betaLabel) beta else null, !tree && os == sel) { sel = os; tree = false }
+                        IconTile(os.displayName, Color(os.accent), if (os.includePrereleases && os.betaLabel) beta else null, !tree && !arc && os == sel) { sel = os; tree = false; arc = false }
                     }
                 }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
         if (fam.treeFrog) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.weight(1f)) { IconTile("TreeFrogUI", treeTint, null, tree) { tree = true } }
-            Spacer(Modifier.weight(1f))
+            Box(Modifier.weight(1f)) { IconTile("TreeFrogUI", treeTint, null, tree) { tree = true; arc = false } }
+            Box(Modifier.weight(1f)) { IconTile("Project Arcadia", treeTint, null, arc) { arc = true; tree = false } }
         }
+        if (arc) Notice(stringResource(R.string.r36_arc_only), Palette.Warn)
         if (tree && fam == ConsoleFamily.ALL) Notice(stringResource(R.string.r36_mips_not_r36s), Palette.Warn)
-        MainButton(stringResource(R.string.r36_continue_with, if (tree) "TreeFrogUI" else sel.displayName)) { if (tree) vm.mipsOpen = true else vm.pickOs(sel) }
+        MainButton(stringResource(R.string.r36_continue_with, if (arc) "Project Arcadia" else if (tree) "TreeFrogUI" else sel.displayName)) { if (arc) vm.arcadiaOpen = true else if (tree) vm.mipsOpen = true else vm.pickOs(sel) }
         SecondButton(stringResource(R.string.r36_back), Modifier.fillMaxWidth()) { vm.family = null }
     }
 }

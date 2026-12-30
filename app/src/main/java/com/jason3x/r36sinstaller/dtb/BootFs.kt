@@ -31,11 +31,17 @@ interface BootFs : AutoCloseable {
     fun listDirs(path: String = ""): List<String>
     fun listFiles(path: String = ""): List<String>
     fun read(path: String): ByteArray
+    /** The file's length. */
+    fun fileSize(path: String): Long = read(path).size.toLong()
+    /** The file as a stream, for files too big for the memory. */
+    fun openRead(path: String): java.io.InputStream = read(path).inputStream()
     fun readText(path: String) = String(read(path), Charsets.UTF_8)
     fun write(path: String, data: ByteArray)
     /** Writes [size] bytes read from [input]; the card's FAT version does it by pieces, for files too big for the memory. */
     fun writeStream(path: String, size: Long, input: java.io.InputStream) = write(path, input.readBytes())
     fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))
+    /** Free bytes on the card, or null when not known. */
+    val freeBytes: Long? get() = null
     fun delete(path: String)
     fun copyFile(src: String, dst: String) = write(dst, read(src))
 
@@ -90,6 +96,7 @@ class FatBootFs(
     }
 
     private val root: FsDirectory get() = fs.root
+    override val freeBytes: Long? get() = runCatching { fs.freeSpace }.getOrNull()
 
     private fun split(path: String) = path.split('/').filter { it.isNotEmpty() }
 
@@ -137,6 +144,25 @@ class FatBootFs(
         f.read(0, buf)
         buf.array()
     }) { it.read(path) }
+
+    override fun fileSize(path: String): Long =
+        entry(path)?.takeIf { it.isFile }?.file?.length ?: throw IOException("Missing $path")
+
+    override fun openRead(path: String): java.io.InputStream {
+        val f = entry(path)?.takeIf { it.isFile }?.file ?: throw IOException("Missing $path")
+        val len = f.length
+        return object : java.io.InputStream() {
+            var pos = 0L
+            override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) < 0) -1 else b[0].toInt() and 0xff }
+            override fun read(b: ByteArray, off: Int, n: Int): Int {
+                if (pos >= len) return -1
+                val m = minOf(n.toLong(), len - pos, 1L shl 20).toInt()
+                f.read(pos, ByteBuffer.wrap(b, off, m))
+                pos += m
+                return m
+            }
+        }
+    }
 
     /**
      * Walks the whole card and removes every file or folder whose first cluster the FAT says is free (what a
@@ -274,7 +300,8 @@ class FatBootFs(
         /** Opens the first FAT partition of [raw] (the boot partition of every system here). */
         fun open(raw: RawDisk): FatBootFs {
             // Large USB transfers instead of one per 512-byte cluster
-            val disk = CachedRawDisk(raw)
+            // A stock HiChip card keeps its sector 0 scrambled: read it as a plain table
+            val disk = CachedRawDisk(com.jason3x.r36sinstaller.usb.Sector0.auto(raw))
             val parts = PartitionTable.read(disk)
             val why = mutableListOf<String>()
             for (p in parts) {

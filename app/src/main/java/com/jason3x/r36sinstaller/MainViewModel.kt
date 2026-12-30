@@ -47,11 +47,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.jason3x.r36sinstaller.mips.Arcadia
+import com.jason3x.r36sinstaller.mips.ArcadiaFile
 import com.jason3x.r36sinstaller.mips.Mips
 import com.jason3x.r36sinstaller.mips.MipsDevice
 
 enum class Tab { INSTALL, DTB, HELP, ABOUT }
 enum class MipsStep { PICK, RESTORE, COPY, DONE }
+enum class ArcadiaStep { MODE, BOARD, RUN, DONE }
+enum class ArcadiaMode { IN_PLACE, NEW_CARD }
 enum class InstallStep { OS, IMAGE, CARD, WORKING, DONE }
 enum class Phase { DOWNLOAD, CHECKSUM, PREPARE, WRITE, VERIFY }
 
@@ -871,6 +875,160 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 closeCard()
                 mipsBusy = false
+                withContext(Dispatchers.IO) { runCatching { dir.deleteRecursively() } }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- Project Arcadia (HiChip E3100)
+
+    var arcadiaOpen by mutableStateOf(false)
+    var arcadiaStep by mutableStateOf(ArcadiaStep.MODE)
+    var arcadiaMode by mutableStateOf(ArcadiaMode.IN_PLACE)
+    var arcadiaBusy by mutableStateOf(false)
+    var arcadiaError by mutableStateOf<String?>(null)
+    /** 0 = downloading, 1 = checking, 2 = formatting, 3 = copying. */
+    var arcadiaPhase by mutableStateOf(0)
+    var arcadiaDone by mutableStateOf(0L)
+    var arcadiaTotal by mutableStateOf(-1L)
+    var arcadiaCurrent by mutableStateOf("")
+    /** The console's board file, read off its original card, or Arcadia's own (rescue). */
+    private var arcadiaBoard: ByteArray? = null
+    var arcadiaRescue by mutableStateOf(false)
+    var arcadiaHaveBoard by mutableStateOf(false)
+    var arcadiaOverwriteData by mutableStateOf(false)
+    var arcadiaErase by mutableStateOf(false)
+
+    fun arcadiaBack() {
+        if (arcadiaBusy) return
+        arcadiaError = null
+        when (arcadiaStep) {
+            ArcadiaStep.MODE, ArcadiaStep.DONE -> { arcadiaOpen = false; arcadiaStep = ArcadiaStep.MODE }
+            ArcadiaStep.BOARD -> arcadiaStep = ArcadiaStep.MODE
+            ArcadiaStep.RUN -> arcadiaStep = if (arcadiaMode == ArcadiaMode.NEW_CARD) ArcadiaStep.BOARD else ArcadiaStep.MODE
+        }
+    }
+
+    fun arcadiaChoose(m: ArcadiaMode) {
+        arcadiaMode = m; arcadiaError = null; arcadiaErase = false
+        if (m == ArcadiaMode.NEW_CARD) { arcadiaBoard = null; arcadiaHaveBoard = false; arcadiaRescue = false; arcadiaStep = ArcadiaStep.BOARD }
+        else arcadiaStep = ArcadiaStep.RUN
+        refreshReaders()
+    }
+
+    /** New card, step 1: the board file is read off the console's original card, which is only read. */
+    fun arcadiaReadBoard() {
+        val r = reader ?: run { arcadiaError = ctx.getString(R.string.r36_no_reader); return }
+        if (arcadiaBusy) return
+        closeCard()
+        arcadiaBusy = true; arcadiaError = null; arcadiaPhase = 1; arcadiaDone = 0; arcadiaTotal = -1; arcadiaCurrent = ""
+        viewModelScope.launch {
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                val b = withContext(Dispatchers.IO) {
+                    val dk = UsbCard.open(ctx, r)
+                    try {
+                        val f = BootFs.open(dk)
+                        try {
+                            Arcadia.stockProblem(f)?.let { throw IllegalStateException(it) }
+                            f.read("cubegm/Bubbles.scr").also { Arcadia.boardProblem(it)?.let { m -> throw IllegalStateException(m) } }
+                        } finally { runCatching { f.close() } }
+                    } finally { runCatching { dk.close() } }
+                }
+                arcadiaBoard = b; arcadiaRescue = false; arcadiaHaveBoard = true
+                arcadiaStep = ArcadiaStep.RUN
+            } catch (e: Exception) {
+                arcadiaError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally { arcadiaBusy = false }
+        }
+    }
+
+    /** New card without the original one: Arcadia's own board file (checked against its published SHA-256) is used. */
+    fun arcadiaUseRescue() { arcadiaBoard = null; arcadiaRescue = true; arcadiaHaveBoard = true; arcadiaError = null; arcadiaStep = ArcadiaStep.RUN }
+
+    private suspend fun arcadiaFetch(f: ArcadiaFile, dir: File): File {
+        arcadiaPhase = 0; arcadiaDone = 0; arcadiaTotal = f.size; arcadiaCurrent = f.name
+        val choice = com.jason3x.r36sinstaller.data.ImageChoice("Arcadia", false, f.name,
+            listOf(com.jason3x.r36sinstaller.data.Asset(f.name, f.size, f.url, f.sha256)), null)
+        val file = withContext(Dispatchers.IO) { Downloader.download(choice, dir) { n, t -> arcadiaDone = n; arcadiaTotal = t }.single() }
+        arcadiaPhase = 1; arcadiaDone = 0; arcadiaTotal = -1
+        val got = withContext(Dispatchers.IO) { Downloader.sha256(file) { n, t -> arcadiaDone = n; arcadiaTotal = t } }
+        if (got != f.sha256) { file.delete(); throw IllegalStateException(ctx.getString(R.string.r36_checksum_mismatch)) }
+        return file
+    }
+
+    fun arcadiaInstall() {
+        val r = reader ?: run { arcadiaError = ctx.getString(R.string.r36_no_reader); return }
+        if (arcadiaBusy) return
+        val newCard = arcadiaMode == ArcadiaMode.NEW_CARD
+        if (newCard && !arcadiaErase) return
+        closeCard()
+        arcadiaBusy = true; arcadiaError = null; arcadiaPhase = 0; arcadiaDone = 0; arcadiaTotal = -1; arcadiaCurrent = ""
+        viewModelScope.launch {
+            val dir = File(ctx.cacheDir, "arcadia")
+            try {
+                if (!UsbCard.requestPermission(ctx, r)) throw IllegalStateException(ctx.getString(R.string.r36_usb_denied))
+                // an install over the console's own card: look at it first, and keep nzdata.img (the saves) unless asked
+                var keepData = false
+                if (!newCard) {
+                    arcadiaPhase = 1; arcadiaCurrent = ""
+                    keepData = withContext(Dispatchers.IO) {
+                        val dk = UsbCard.open(ctx, r)
+                        try {
+                            val f = BootFs.open(dk)
+                            try {
+                                Arcadia.stockProblem(f)?.let { throw IllegalStateException(it) }
+                                f.isFile("nzeus/nzdata.img") && !arcadiaOverwriteData
+                            } finally { runCatching { f.close() } }
+                        } finally { runCatching { dk.close() } }
+                    }
+                }
+                val packFile = arcadiaFetch(Arcadia.PACK, dir)
+                val pack = withContext(Dispatchers.IO) { Arcadia.readPack(packFile) }
+                var board = arcadiaBoard
+                if (newCard && arcadiaRescue) {
+                    board = pack.rescueBoard
+                    if (Arcadia.sha256(board) != Arcadia.RESCUE_SHA) throw IllegalStateException(ctx.getString(R.string.r36_checksum_mismatch))
+                }
+                val gz = arcadiaFetch(Arcadia.NZROOT_GZ, dir)
+                val data = if (keepData) null else arcadiaFetch(Arcadia.NZDATA, dir)
+                val job = Arcadia.Job(pack, gz, data, board, newCard, newCard && arcadiaRescue)
+                withContext(Dispatchers.IO) {
+                    var formatted = !newCard
+                    var attempt = 0
+                    while (true) {
+                        var dk: RawDisk? = null
+                        try {
+                            dk = UsbCard.open(ctx, r)
+                            if (!formatted) {
+                                arcadiaPhase = 2; arcadiaDone = 0; arcadiaTotal = -1; arcadiaCurrent = ""
+                                Arcadia.formatNewCard(dk)
+                                formatted = true
+                                dk.close()
+                                dk = UsbCard.open(ctx, r)
+                            }
+                            arcadiaPhase = 3; arcadiaDone = 0; arcadiaTotal = -1
+                            val f = BootFs.open(dk)
+                            fs = f; disk = dk
+                            Arcadia.install(f, job, { n, t -> arcadiaDone = n; arcadiaTotal = t }, { arcadiaCurrent = it })
+                            f.flush()
+                            break
+                        } catch (e: Exception) {
+                            runCatching { fs?.close() }; runCatching { dk?.close() }
+                            fs = null; disk = null
+                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            Log.w("R36SInstaller", "USB failure, reconnecting", e)
+                            delay(1500L * attempt)
+                        }
+                    }
+                }
+                closeCard()
+                arcadiaStep = ArcadiaStep.DONE
+            } catch (e: Exception) {
+                arcadiaError = if (isUsbFailure(e)) ctx.getString(R.string.r36_usb_lost) + "\n\n" + (e.message ?: e.toString()) else e.message ?: e.toString()
+            } finally {
+                closeCard()
+                arcadiaBusy = false
                 withContext(Dispatchers.IO) { runCatching { dir.deleteRecursively() } }
             }
         }

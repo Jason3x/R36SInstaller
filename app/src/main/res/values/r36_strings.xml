@@ -101,7 +101,7 @@
     <string name="r36_repair_none">Nothing damaged found.</string>
     <string name="r36_pick_dtbo">Pick a .dtbo file</string>
 
-    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
+    <string name="r36_about_text">Writes ArkOS4Clone, dArkOS4Clone, dArkOSen, ROCKNIX, ZyperOS, Zenith, PaperPlane, X7 Game, TreeFrogUI, Project Arcadia or AndR36oid to a microSD card through a USB card reader, then sets the console\'s DTB or panel. No root needed.</string>
     <string name="r36_about_credits">The systems and their authors</string>
     <string name="r36_about_libs">libaums (Apache 2.0), fat32-lib (LGPL 2.1), Apache Commons Compress and AndroidX / Compose / Material / Coil / Lottie (Apache 2.0), XZ for Java (public domain).</string>
     <string name="r36_reconnect_title">Card disconnected</string>
@@ -338,4 +338,27 @@
     <string name="r36_fam_rk">R36S and clones (RK3326)</string>
     <string name="r36_fam_mips">MIPS chip, not RK3326</string>
     <string name="r36_fam_all">All systems</string>
+    <string name="r36_arc_intro">A Debian system with a games menu for the R36S V2.7 clone (HiChip E3100 chip, 128 MB). By Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_only">Only for the R36S V2.7 clone with the HiChip E3100 chip (board HC16E3100V20: check the marking). Do not use it on RK3326 or Allwinner A33 consoles.</string>
+    <string name="r36_arc_inplace">On the console\'s own card</string>
+    <string name="r36_arc_inplace_hint">The games stay on the card. The console\'s own boot files are saved in nzeus\backup. It needs about 5 GB free.</string>
+    <string name="r36_arc_new">On a new card</string>
+    <string name="r36_arc_new_hint">A blank card of 8 GB or more is erased and set up for the console. The original card is only read.</string>
+    <string name="r36_arc_credit">Project Arcadia by Mehul Jain (GPLv3), built on NZEUS Deck, linux-hichip and nano_j2me. Downloaded from its GitHub releases.</string>
+    <string name="r36_arc_board_title">The console\'s board file</string>
+    <string name="r36_arc_board_hint">Put the console\'s ORIGINAL SD card (the one it came with) in the reader. Only cubegm\Bubbles.scr is read from it; the card is not changed.</string>
+    <string name="r36_arc_board_read">Read the original card</string>
+    <string name="r36_arc_board_rescue">I don\'t have the original card</string>
+    <string name="r36_arc_rescue_warn">Without the original card Arcadia\'s own board file is used: the console\'s own system can\'t come back on the new card.</string>
+    <string name="r36_arc_run_new">Install on the new card</string>
+    <string name="r36_arc_run_inplace">Install on the console\'s card</string>
+    <string name="r36_arc_run_hint">Put the card to write in the reader. About 4.8 GB are downloaded and the copy takes a long time: keep the app open and the card plugged in.</string>
+    <string name="r36_arc_erase_warn">This card will be ERASED. Everything on it is deleted.</string>
+    <string name="r36_arc_erase_ok">I understand: erase this card</string>
+    <string name="r36_arc_overwrite_data">Replace nzdata.img too (erases the saves and settings of an earlier Arcadia)</string>
+    <string name="r36_arc_install">Install Project Arcadia</string>
+    <string name="r36_arc_ph_download">Downloading</string>
+    <string name="r36_arc_ph_copy">Copying to the card</string>
+    <string name="r36_arc_keep_open">Do not take the card out and do not close the app.</string>
+    <string name="r36_arc_done">Project Arcadia is on the card. Put it in the console and switch it on: the first start takes about 30 seconds.</string>
 </resources>

@@ -16,7 +16,7 @@ val androidApp = rootDir.resolve("../app/src/main")
 val sharedKotlin = listOf(
     "data/GitHub.kt", "data/ImageReader.kt", "data/OsTarget.kt", "data/Downloader.kt",
     "dtb/BootFs.kt", "dtb/DirBootFs.kt", "dtb/RawFat.kt", "dtb/Strategies.kt", "dtb/AndrExtras.kt", "dtb/ZenithFlow.kt", "dtb/MuosFlow.kt",
-    "usb/RawDisk.kt", "ui/Theme.kt", "ui/DtbScreen.kt", "ui/HelpScreen.kt",
+    "usb/RawDisk.kt", "usb/Sector0.kt", "ui/Theme.kt", "ui/DtbScreen.kt", "ui/HelpScreen.kt",
 )
 val generated = layout.buildDirectory.dir("generated")
 val syncShared by tasks.registering(Sync::class) {

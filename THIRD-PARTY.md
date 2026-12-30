@@ -102,3 +102,15 @@ Tests only: JUnit, org.json (JSON License). They are not in the APK.
   R36HD and SF3000HD without HDMI by tzubertowski (<https://github.com/tzubertowski/H.OS_stock_backup>);
   SF3000, SF3000 HD, SF3100, SF3500 and GB350 by Q-ta-s (<https://github.com/Q-ta-s/q-ta-s.github.io/releases>);
   R36SX by SjslTech (<https://m.youtube.com/@SjslTech>).
+
+## Project Arcadia tile (R36S V2.7 clone, HiChip E3100)
+
+- **Project Arcadia** is © Mehul Jain, under GNU GPLv3 (<https://github.com/mehuljain866/Project-Arcadia>).
+  The app does not carry it: when the user asks, it downloads `nzroot.img.gz` (release v2.1.5), `nzdata.img`
+  (release v2.0) and the boot files (`arcadia-hichip-boot-v2.1.5.zip`, tag boot-v2.1.5) from the author's GitHub releases, checks their SHA-256
+  against the values the author published, and copies them to the user's card. Only the R36S V2.7 clone with the
+  HiChip E3100 chip is supported; the author asked that it is not used on RK3326 or Allwinner A33 boards.
+- Project Arcadia is built on NZEUS Deck (<https://github.com/nzeuslab/nzeus-deck>), linux-hichip
+  (<https://github.com/SiarheiVolkau/linux-hichip>) and nano_j2me (<https://github.com/lucinhu/nano_j2me>, MIT).
+- The card layout and the scrambled sector 0 the console's bootloader needs are those described by the author
+  (his `ArcadiaCard.psm1`); the code here is written independently.
