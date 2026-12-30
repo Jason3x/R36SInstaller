@@ -329,12 +329,12 @@
     <string name="r36_arc_intro">Un système Debian avec menu de jeux pour le clone R36S V2.7 (puce HiChip E3100, 128 Mo). Par Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (carte HC16E3100V20 : vérifie le marquage). À ne pas utiliser sur les consoles RK3326 ou Allwinner A33.</string>
     <string name="r36_arc_inplace">Sur la carte d\'origine de la console</string>
-    <string name="r36_arc_inplace_hint">Les jeux restent sur la carte. Les fichiers de démarrage d\'origine sont sauvegardés dans nzeus\backup. Il faut environ 5 Go libres.</string>
+    <string name="r36_arc_inplace_hint">Les jeux restent sur la carte. Les fichiers de démarrage d\'origine sont sauvegardés dans nzeus/backup. Il faut environ 5 Go libres.</string>
     <string name="r36_arc_new">Sur une carte neuve</string>
     <string name="r36_arc_new_hint">Une carte vide de 8 Go ou plus est effacée et préparée pour la console. La carte d\'origine est seulement lue.</string>
     <string name="r36_arc_credit">Project Arcadia par Mehul Jain (GPLv3), basé sur NZEUS Deck, linux-hichip et nano_j2me. Téléchargé depuis ses releases GitHub.</string>
     <string name="r36_arc_board_title">Le fichier carte de la console</string>
-    <string name="r36_arc_board_hint">Mets la carte SD d\'ORIGINE de la console (celle livrée avec) dans le lecteur. Seul cubegm\Bubbles.scr est lu ; la carte n\'est pas modifiée.</string>
+    <string name="r36_arc_board_hint">Mets la carte SD d\'ORIGINE de la console (celle livrée avec) dans le lecteur. Seul cubegm/Bubbles.scr est lu ; la carte n\'est pas modifiée.</string>
     <string name="r36_arc_board_read">Lire la carte d\'origine</string>
     <string name="r36_arc_board_rescue">Je n\'ai pas la carte d\'origine</string>
     <string name="r36_arc_rescue_warn">Sans la carte d\'origine, le fichier carte d\'Arcadia est utilisé : le système d\'origine de la console ne pourra pas revenir sur la nouvelle carte.</string>
@@ -376,4 +376,21 @@
     <string name="r36_arc_restore_done">Le système d\'origine de la console est revenu. Les données Arcadia sont restées sur la carte.</string>
     <string name="r36_arc_restore_done_deleted">Le système d\'origine de la console est revenu. Les données Arcadia ont été supprimées.</string>
     <string name="r36_arc_not_installed">Cette carte n\'a pas Project Arcadia : installez-le d\'abord.</string>
+    <string name="r36_help_ar_scope_t">Ma console est-elle compatible ?</string>
+    <string name="r36_help_ar_scope_b">Project Arcadia est uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (carte HC16E3100V20, 128 Mo). Vérifiez le marquage sur la carte.
+Il ne fonctionne pas sur les consoles RK3326 ni Allwinner A33 : utilisez les autres systèmes de l\'onglet Consoles.</string>
+    <string name="r36_help_ar_boot_t">La console affiche une erreur au démarrage</string>
+    <string name="r36_help_ar_boot_b">« Please insert TF card » signifie que la console n\'a pas accepté le premier secteur de la carte. « TF card is damaged » signifie que le fichier de la carte (cubegm/Bubbles.scr) manque ou n\'est pas celui de votre console.
+Refaites l\'installation, en lisant le fichier de la carte sur la carte d\'origine de la console si vous l\'avez.</string>
+    <string name="r36_help_ar_space_t">Pas assez de place sur la carte</string>
+    <string name="r36_help_ar_space_b">L\'installation demande environ 5 Go libres sur la carte de la console. Libérez de la place (par exemple en supprimant des jeux depuis un ordinateur) ou utilisez une carte neuve de 8 Go ou plus.</string>
+    <string name="r36_help_ar_usb_t">La copie s\'arrête ou la carte est perdue</string>
+    <string name="r36_help_ar_usb_b">Utilisez un bon lecteur et laissez la carte branchée jusqu\'à la fin. L\'appli se reconnecte seule plusieurs fois après une coupure USB. Si cela échoue encore, débranchez le lecteur, rebranchez-le et recommencez : la copie peut être refaite.
+Utilisez Vérifier la carte pour voir si on peut écrire dessus.</string>
+    <string name="r36_help_ar_games_t">Mes jeux ou jaquettes n\'apparaissent pas</string>
+    <string name="r36_help_ar_games_b">Les jeux vont dans nzeus/games/roms/&lt;système&gt; et les jaquettes dans nzeus/games/covers/&lt;système&gt;, avec le même nom que le jeu.
+Les jaquettes demandent internet et n\'existent que pour GBA, GBC, GB, NES, SNES, Mega Drive et PSX. Ajoutez d\'abord les jeux, puis téléchargez les jaquettes.</string>
+    <string name="r36_help_ar_stock_t">Je ne peux pas revenir au système de la console</string>
+    <string name="r36_help_ar_stock_b">C\'est possible seulement sur la carte d\'origine de la console, où Arcadia a été installé par cette appli ou par le gestionnaire Windows : les fichiers de démarrage d\'origine sont alors sauvegardés dans nzeus/backup. Une carte neuve n\'a jamais eu le système de la console.
+Si un fichier sauvegardé est abîmé, rien n\'est modifié.</string>
 </resources>

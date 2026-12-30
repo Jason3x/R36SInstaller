@@ -49,7 +49,19 @@ private fun treeFrogProblems(): List<Pair<String, String>> = listOf(
     stringResource(R.string.r36_help_tf_games_t) to stringResource(R.string.r36_help_tf_games_b),
 )
 
+/** What goes wrong with Project Arcadia (HiChip E3100 clone). */
+@Composable
+private fun arcadiaProblems(): List<Pair<String, String>> = listOf(
+    stringResource(R.string.r36_help_ar_scope_t) to stringResource(R.string.r36_help_ar_scope_b),
+    stringResource(R.string.r36_help_ar_boot_t) to stringResource(R.string.r36_help_ar_boot_b),
+    stringResource(R.string.r36_help_ar_space_t) to stringResource(R.string.r36_help_ar_space_b),
+    stringResource(R.string.r36_help_ar_usb_t) to stringResource(R.string.r36_help_ar_usb_b),
+    stringResource(R.string.r36_help_ar_games_t) to stringResource(R.string.r36_help_ar_games_b),
+    stringResource(R.string.r36_help_ar_stock_t) to stringResource(R.string.r36_help_ar_stock_b),
+)
+
 private const val TREEFROG = "treefrog"
+private const val ARCADIA = "arcadia"
 
 /** What goes wrong on [os] in particular. */
 @Composable
@@ -112,10 +124,11 @@ private fun problemsFor(os: OsTarget): List<Pair<String, String>> = when (os) {
 fun HelpScreen(vm: MainViewModel, showTreeFrog: Boolean = false) {
     var sel by remember { mutableStateOf(vm.os ?: OsTarget.DARKOSEN) }
     var tree by remember { mutableStateOf(false) }
+    var arc by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
     var copied by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
-    val report = listOf("R36S Installer", if (tree) "TreeFrogUI" else sel.displayName).joinToString("\n")
+    val report = listOf("R36S Installer", if (tree) "TreeFrogUI" else if (arc) "Project Arcadia" else sel.displayName).joinToString("\n")
     val copiedText = stringResource(R.string.r36_help_copied)
     val copyText = stringResource(R.string.r36_help_copy)
 
@@ -125,15 +138,19 @@ fun HelpScreen(vm: MainViewModel, showTreeFrog: Boolean = false) {
         Card {
             Muted(stringResource(R.string.r36_help_system_hint))
             Spacer(Modifier.size(6.dp))
-            val ids = OsTarget.entries.map { it.id } + if (showTreeFrog) listOf(TREEFROG) else emptyList()
-            Chips(ids, if (tree) TREEFROG else sel.id, {
-                if (it == TREEFROG) tree = true else { tree = false; sel = OsTarget.byId(it) ?: sel }
+            val ids = OsTarget.entries.map { it.id } + if (showTreeFrog) listOf(TREEFROG, ARCADIA) else emptyList()
+            Chips(ids, if (tree) TREEFROG else if (arc) ARCADIA else sel.id, {
+                tree = it == TREEFROG; arc = it == ARCADIA
+                if (!tree && !arc) sel = OsTarget.byId(it) ?: sel
                 open = null; copied = false
-            }) { if (it == TREEFROG) "TreeFrogUI" else OsTarget.byId(it)!!.displayName }
+            }) { if (it == TREEFROG) "TreeFrogUI" else if (it == ARCADIA) "Project Arcadia" else OsTarget.byId(it)!!.displayName }
         }
         if (tree) {
             Text(stringResource(R.string.r36_mips_title), color = Palette.AccentLight, fontWeight = FontWeight.Bold)
             treeFrogProblems().forEach { (t, b) -> Problem("$TREEFROG/$t", t, b, open) { open = it } }
+        } else if (arc) {
+            Text("Project Arcadia", color = Palette.AccentLight, fontWeight = FontWeight.Bold)
+            arcadiaProblems().forEach { (t, b) -> Problem("$ARCADIA/$t", t, b, open) { open = it } }
         } else sel.let { os ->
             Text(os.displayName, color = Palette.AccentLight, fontWeight = FontWeight.Bold)
             problemsFor(os).forEach { (t, b) -> Problem("${os.id}/$t", t, b, open) { open = it } }

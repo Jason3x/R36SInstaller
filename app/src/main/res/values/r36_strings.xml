@@ -341,12 +341,12 @@
     <string name="r36_arc_intro">A Debian system with a games menu for the R36S V2.7 clone (HiChip E3100 chip, 128 MB). By Mehul Jain (GPLv3).</string>
     <string name="r36_arc_only">Only for the R36S V2.7 clone with the HiChip E3100 chip (board HC16E3100V20: check the marking). Do not use it on RK3326 or Allwinner A33 consoles.</string>
     <string name="r36_arc_inplace">On the console\'s own card</string>
-    <string name="r36_arc_inplace_hint">The games stay on the card. The console\'s own boot files are saved in nzeus\backup. It needs about 5 GB free.</string>
+    <string name="r36_arc_inplace_hint">The games stay on the card. The console\'s own boot files are saved in nzeus/backup. It needs about 5 GB free.</string>
     <string name="r36_arc_new">On a new card</string>
     <string name="r36_arc_new_hint">A blank card of 8 GB or more is erased and set up for the console. The original card is only read.</string>
     <string name="r36_arc_credit">Project Arcadia by Mehul Jain (GPLv3), built on NZEUS Deck, linux-hichip and nano_j2me. Downloaded from its GitHub releases.</string>
     <string name="r36_arc_board_title">The console\'s board file</string>
-    <string name="r36_arc_board_hint">Put the console\'s ORIGINAL SD card (the one it came with) in the reader. Only cubegm\Bubbles.scr is read from it; the card is not changed.</string>
+    <string name="r36_arc_board_hint">Put the console\'s ORIGINAL SD card (the one it came with) in the reader. Only cubegm/Bubbles.scr is read from it; the card is not changed.</string>
     <string name="r36_arc_board_read">Read the original card</string>
     <string name="r36_arc_board_rescue">I don\'t have the original card</string>
     <string name="r36_arc_rescue_warn">Without the original card Arcadia\'s own board file is used: the console\'s own system can\'t come back on the new card.</string>
@@ -388,4 +388,21 @@
     <string name="r36_arc_restore_done">The console\'s own system is back. The Arcadia data stayed on the card.</string>
     <string name="r36_arc_restore_done_deleted">The console\'s own system is back. The Arcadia data was deleted.</string>
     <string name="r36_arc_not_installed">This card has no Project Arcadia on it: install it first.</string>
+    <string name="r36_help_ar_scope_t">Is my console supported?</string>
+    <string name="r36_help_ar_scope_b">Project Arcadia is only for the R36S V2.7 clone with the HiChip E3100 chip (board HC16E3100V20, 128 MB). Check the marking on the board.
+It does not work on RK3326 or Allwinner A33 consoles: use the other systems of the Consoles tab.</string>
+    <string name="r36_help_ar_boot_t">The console shows an error at start</string>
+    <string name="r36_help_ar_boot_b">\"Please insert TF card\" means the console did not accept the first sector of the card. \"TF card is damaged\" means the board file (cubegm/Bubbles.scr) is missing or is not the one of your console.
+Install again, and read the board file from the console\'s original card when you have it.</string>
+    <string name="r36_help_ar_space_t">Not enough room on the card</string>
+    <string name="r36_help_ar_space_b">The install needs about 5 GB free on the console\'s card. Free some space (for example delete games from the card on a computer), or use a new card of 8 GB or more.</string>
+    <string name="r36_help_ar_usb_t">The copy stops or the card is lost</string>
+    <string name="r36_help_ar_usb_b">Use a good reader and keep the card plugged in until the end. The app reconnects by itself a few times after a USB drop. If it still fails, unplug the reader, plug it back and start again: the copy can be repeated.
+Use Check the card to see whether the card can be written.</string>
+    <string name="r36_help_ar_games_t">My games or covers do not show</string>
+    <string name="r36_help_ar_games_b">Games go to nzeus/games/roms/&lt;system&gt; and covers to nzeus/games/covers/&lt;system&gt;, with the same name as the game.
+Covers need internet and exist only for GBA, GBC, GB, NES, SNES, Mega Drive and PSX. Add the games first, then download the covers.</string>
+    <string name="r36_help_ar_stock_t">I can\'t go back to the console\'s system</string>
+    <string name="r36_help_ar_stock_b">It is only possible on the console\'s own card, where Arcadia was installed by this app or by the Windows manager: the console\'s boot files were then saved in nzeus/backup. A new card never had the console\'s system.
+If a saved file is damaged, nothing is changed.</string>
 </resources>
