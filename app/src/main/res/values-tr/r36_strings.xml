@@ -263,11 +263,11 @@
     <string name="r36_help_tf_scope_t">Konsolum destekleniyor mu?</string>
     <string name="r36_help_tf_scope_b">TreeFrogUI, Hichip MIPS el konsolları içindir: R36SX, R36HD, SF3000 ailesi, GB350.\nRK3326\'lı R36S ve klonları MIPS değildir: Konsollar sekmesindeki diğer sistemleri kullan.\nModelin TreeFrogUI listesinde yoksa desteklenmiyor.</string>
     <string name="r36_help_tf_list_t">Konsol listesi yüklenmiyor</string>
-    <string name="r36_help_tf_list_b">Telefonun çevrimiçi olduğunu kontrol et ve TreeFrogUI'de Yenile düğmesine dokun.\nListe GitHub\'daki R36S-MIPS-Assets deposundan okunur: GitHub çalışmıyorsa veya ağında engelliyse sonra ya da başka bir bağlantıyla dene.\nBir hata mesajı görünürse bildirimine kopyala.</string>
+    <string name="r36_help_tf_list_b">Telefonun çevrimiçi olduğunu kontrol et ve TreeFrogUI\'de Yenile düğmesine dokun.\nListe GitHub\'daki R36S-MIPS-Assets deposundan okunur: GitHub çalışmıyorsa veya ağında engelliyse sonra ya da başka bir bağlantıyla dene.\nBir hata mesajı görünürse bildirimine kopyala.</string>
     <string name="r36_help_tf_boot_t">Konsol yedekten sonra açılmıyor</string>
     <string name="r36_help_tf_boot_b">Neredeyse her zaman yedek, modeline ve revizyonuna tam uymuyordur: R36SX v2.6, v2.7 ve v3.0 ile SF3500 v1.1\'in her birinin kendi yedeği vardır.\nListeden doğru modeli seç ya da doğru yedek dosyasını kendin seç ve yeniden yaz (adım 1).\nAdım 1 kartın tamamını siler, bu yüzden sonrasında adım 2\'yi tekrarla.</string>
     <string name="r36_help_tf_stock_t">Konsol açılıyor ama TreeFrogUI görünmüyor</string>
-    <string name="r36_help_tf_stock_b">Adım 2, adım 1\'de geri yüklenen kartta ve TreeFrogUI'de seçilen aynı modelle yapılmalıdır.\nAdım 2\'yi tekrarla: güvenle tekrarlanabilir.\nBaşka bir model seçtiysen yedeği yeniden geri yükle (adım 1) ve adım 2\'yi doğru modelle tekrarla: başka bir modelin önyükleme dosyaları konsolun açılmasını engelleyebilir.</string>
+    <string name="r36_help_tf_stock_b">Adım 2, adım 1\'de geri yüklenen kartta ve TreeFrogUI\'de seçilen aynı modelle yapılmalıdır.\nAdım 2\'yi tekrarla: güvenle tekrarlanabilir.\nBaşka bir model seçtiysen yedeği yeniden geri yükle (adım 1) ve adım 2\'yi doğru modelle tekrarla: başka bir modelin önyükleme dosyaları konsolun açılmasını engelleyebilir.</string>
     <string name="r36_help_tf_reader_t">Adım 2 kartı bulamıyor</string>
     <string name="r36_help_tf_reader_b">Telefona kartlı bir USB kart okuyucu tak (OTG adaptörü) ve Yenile düğmesine dokun.\nAndroid sorduğunda USB iznini ver.\nKart görünmüyorsa okuyucuyu çıkarıp yeniden tak.</string>
     <string name="r36_help_tf_usb_t">Kopyalama duruyor veya okuyucu yanıt vermiyor</string>
