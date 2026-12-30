@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS 晶片，非 RK3326</string>
     <string name="r36_fam_all">所有系統</string>
     <string name="r36_arc_intro">適用於 R36S V2.7 複製機（HiChip E3100，128 MB MIPS）的 Switch 風格 640x480 系統。內建原生 C 遊戲、J2ME、工作管理員、iPod 風格音樂播放器、離線瀏覽器、USB XInput/MTP/第二螢幕、保留資料的安全更新，以及 Windows 配套應用程式。作者：Mehul Jain（GPLv3）。</string>
+    <string name="r36_arc_pc_note">額外的電腦功能（USB 第二螢幕、Stream Deck 巨集編輯器、網頁/影院打包器、Store）需要作者的 Windows 應用程式 Project Arcadia Manager。主機本身、有線 Xbox 360 XInput 和 MTP 無需它也能使用。</string>
     <string name="r36_arc_only">僅適用於搭載 HiChip E3100 晶片的 R36S V2.7 複製機(主機板 HC16E3100V20:請核對印字)。請勿用於 RK3326 或 Allwinner A33 掌機。</string>
     <string name="r36_arc_inplace">裝在掌機原廠卡上</string>
     <string name="r36_arc_inplace_hint">遊戲會留在卡上。掌機的開機檔案會備份到 nzeus/backup。需要約 5 GB 可用空間。</string>

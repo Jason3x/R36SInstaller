@@ -180,6 +180,7 @@ fun ArcadiaScreen(vm: MainViewModel) {
             ArcadiaStep.MODE -> {
                 Title("Project Arcadia")
                 Muted(stringResource(R.string.r36_arc_intro))
+                Muted(stringResource(R.string.r36_arc_pc_note))
                 Notice(stringResource(R.string.r36_arc_only), Palette.Warn)
                 Card(onClick = { vm.arcadiaChoose(ArcadiaMode.IN_PLACE) }) {
                     Text(stringResource(R.string.r36_arc_inplace), color = Palette.Text, fontWeight = FontWeight.SemiBold)

@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS çipi, RK3326 deyil</string>
     <string name="r36_fam_all">Bütün sistemlər</string>
     <string name="r36_arc_intro">R36S V2.7 klonu üçün Switch üslubunda 640x480 ƏS (HiChip E3100, 128 MB MIPS). Yerli C oyunları, J2ME, Tapşırıq meneceri, iPod üslubunda musiqi pleyeri, oflayn brauzer, USB XInput/MTP/2-ci ekran, məlumatı saxlayan təhlükəsiz yeniləmələr və Windows yoldaş tətbiqi var. Müəllif: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Əlavə kompüter funksiyaları (USB 2-ci ekran, Stream Deck makro redaktoru, veb/kino bundler, Store) müəllifin Windows tətbiqini, Project Arcadia Manager-i tələb edir. Konsolun özü, naqilli Xbox 360 XInput və MTP onsuz da işləyir.</string>
     <string name="r36_arc_only">Yalnız HiChip E3100 çipli R36S V2.7 klonu üçündür (lövhə HC16E3100V20: işarəni yoxlayın). RK3326 və ya Allwinner A33 konsollarında istifadə etməyin.</string>
     <string name="r36_arc_inplace">Konsolun öz kartında</string>
     <string name="r36_arc_inplace_hint">Oyunlar kartda qalır. Konsolun yükləmə faylları nzeus/backup qovluğunda saxlanır. Təxminən 5 GB boş yer lazımdır.</string>

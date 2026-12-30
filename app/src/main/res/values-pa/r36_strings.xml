@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS ਚਿੱਪ, RK3326 ਨਹੀਂ</string>
     <string name="r36_fam_all">ਸਾਰੇ ਸਿਸਟਮ</string>
     <string name="r36_arc_intro">R36S V2.7 ਕਲੋਨ (HiChip E3100, 128 MB MIPS) ਲਈ Switch-ਸ਼ੈਲੀ ਦਾ 640x480 OS। ਇਸ ਵਿੱਚ ਨੇਟਿਵ C ਗੇਮਾਂ, J2ME, ਟਾਸਕ ਮੈਨੇਜਰ, iPod-ਸ਼ੈਲੀ ਦਾ ਸੰਗੀਤ ਪਲੇਅਰ, ਆਫ਼ਲਾਈਨ ਬ੍ਰਾਊਜ਼ਰ, USB XInput/MTP/ਦੂਜੀ ਸਕ੍ਰੀਨ, ਡੇਟਾ ਸੰਭਾਲਣ ਵਾਲੇ ਸੁਰੱਖਿਅਤ ਅੱਪਡੇਟ ਅਤੇ ਇੱਕ Windows ਸਾਥੀ ਐਪ ਹੈ। ਬਣਾਉਣ ਵਾਲੇ: Mehul Jain (GPLv3)।</string>
+    <string name="r36_arc_pc_note">ਵਾਧੂ PC ਫੀਚਰਾਂ (USB ਦੂਜੀ ਸਕ੍ਰੀਨ, Stream Deck ਮੈਕਰੋ ਐਡੀਟਰ, ਵੈੱਬ/ਸਿਨੇਮਾ ਬੰਡਲਰ, Store) ਲਈ ਲੇਖਕ ਦੀ Windows ਐਪ Project Arcadia Manager ਚਾਹੀਦੀ ਹੈ। ਕੰਸੋਲ ਆਪ, ਤਾਰ ਵਾਲਾ Xbox 360 XInput ਅਤੇ MTP ਇਸ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੇ ਹਨ।</string>
     <string name="r36_arc_only">ਸਿਰਫ਼ HiChip E3100 ਚਿੱਪ ਵਾਲੇ R36S V2.7 ਕਲੋਨ ਲਈ (ਬੋਰਡ HC16E3100V20: ਨਿਸ਼ਾਨ ਜਾਂਚੋ)। RK3326 ਜਾਂ Allwinner A33 ਕੰਸੋਲਾਂ \'ਤੇ ਨਾ ਵਰਤੋ।</string>
     <string name="r36_arc_inplace">ਕੰਸੋਲ ਦੇ ਆਪਣੇ ਕਾਰਡ \'ਤੇ</string>
     <string name="r36_arc_inplace_hint">ਗੇਮਾਂ ਕਾਰਡ \'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਕੰਸੋਲ ਦੀਆਂ ਬੂਟ ਫ਼ਾਈਲਾਂ nzeus/backup ਵਿੱਚ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਲਗਭਗ 5 GB ਖਾਲੀ ਥਾਂ ਚਾਹੀਦੀ ਹੈ।</string>

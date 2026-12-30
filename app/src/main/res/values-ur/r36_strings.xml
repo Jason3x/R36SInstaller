@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS چپ، RK3326 نہیں</string>
     <string name="r36_fam_all">تمام سسٹمز</string>
     <string name="r36_arc_intro">R36S V2.7 کلون (HiChip E3100، 128 MB MIPS) کے لیے Switch طرز کا 640x480 OS۔ اس میں نیٹو C گیمز، J2ME، ٹاسک مینیجر، iPod طرز کا میوزک پلیئر، آف لائن براؤزر، USB XInput/MTP/دوسری اسکرین، ڈیٹا محفوظ رکھنے والی محفوظ اپ ڈیٹس اور Windows کی ساتھی ایپ شامل ہے۔ از Mehul Jain (GPLv3)۔</string>
+    <string name="r36_arc_pc_note">اضافی PC فیچرز (USB دوسری اسکرین، Stream Deck میکرو ایڈیٹر، ویب/سنیما بنڈلر، Store) کے لیے مصنف کی Windows ایپ Project Arcadia Manager درکار ہے۔ کنسول خود، تار والا Xbox 360 XInput اور MTP اس کے بغیر چلتے ہیں۔</string>
     <string name="r36_arc_only">صرف HiChip E3100 چپ والے R36S V2.7 کلون کے لیے (بورڈ HC16E3100V20: نشان چیک کریں)۔ اسے RK3326 یا Allwinner A33 کنسولز پر استعمال نہ کریں۔</string>
     <string name="r36_arc_inplace">کنسول کے اپنے کارڈ پر</string>
     <string name="r36_arc_inplace_hint">گیمز کارڈ پر ہی رہتی ہیں۔ کنسول کی بوٹ فائلیں nzeus/backup میں محفوظ ہوتی ہیں۔ تقریباً 5 GB خالی جگہ درکار ہے۔</string>

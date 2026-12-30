@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">ชิป MIPS ไม่ใช่ RK3326</string>
     <string name="r36_fam_all">ทุกระบบ</string>
     <string name="r36_arc_intro">ระบบปฏิบัติการสไตล์ Switch 640x480 สำหรับเครื่องโคลน R36S V2.7 (HiChip E3100, MIPS 128 MB) มีเกม C แบบเนทีฟ, J2ME, ตัวจัดการงาน, เครื่องเล่นเพลงสไตล์ iPod, เบราว์เซอร์ออฟไลน์, USB XInput/MTP/หน้าจอที่ 2, การอัปเดตที่ปลอดภัยและเก็บข้อมูลไว้ และแอป Windows คู่หู โดย Mehul Jain (GPLv3)</string>
+    <string name="r36_arc_pc_note">ฟีเจอร์พีซีเพิ่มเติม (หน้าจอที่ 2 ผ่าน USB, ตัวแก้ไขมาโคร Stream Deck, ตัวรวมเว็บ/ซีนีมา, Store) ต้องใช้แอป Windows ของผู้สร้าง คือ Project Arcadia Manager ส่วนตัวเครื่อง, XInput Xbox 360 แบบมีสาย และ MTP ใช้งานได้โดยไม่ต้องมี</string>
     <string name="r36_arc_only">ใช้กับเครื่องเลียนแบบ R36S V2.7 ที่มีชิป HiChip E3100 เท่านั้น (บอร์ด HC16E3100V20: ตรวจดูเครื่องหมายบนบอร์ด) อย่าใช้กับเครื่อง RK3326 หรือ Allwinner A33</string>
     <string name="r36_arc_inplace">บนการ์ดเดิมของเครื่อง</string>
     <string name="r36_arc_inplace_hint">เกมยังอยู่บนการ์ด ไฟล์บูตของเครื่องจะถูกเก็บไว้ใน nzeus/backup ต้องมีพื้นที่ว่างประมาณ 5 GB</string>

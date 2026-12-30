@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">Čip MIPS, ne RK3326</string>
     <string name="r36_fam_all">Všechny systémy</string>
     <string name="r36_arc_intro">Systém 640x480 ve stylu Switch pro klon R36S V2.7 (HiChip E3100, 128 MB MIPS). Nabízí nativní hry v C, J2ME, správce úloh, hudební přehrávač ve stylu iPodu, offline prohlížeč, USB XInput/MTP/2. obrazovku, bezpečné aktualizace se zachováním dat a doprovodnou aplikaci pro Windows. Autor: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Další funkce pro PC (2. obrazovka přes USB, editor maker Stream Deck, web/cinema bundler, Store) vyžadují autorovu aplikaci pro Windows, Project Arcadia Manager. Samotná konzole, drátový Xbox 360 XInput a MTP fungují i bez ní.</string>
     <string name="r36_arc_only">Pouze pro klon R36S V2.7 s čipem HiChip E3100 (deska HC16E3100V20: zkontrolujte označení). Nepoužívejte na konzolích RK3326 ani Allwinner A33.</string>
     <string name="r36_arc_inplace">Na původní kartě konzole</string>
     <string name="r36_arc_inplace_hint">Hry zůstanou na kartě. Spouštěcí soubory konzole se uloží do nzeus/backup. Potřebuje asi 5 GB volného místa.</string>

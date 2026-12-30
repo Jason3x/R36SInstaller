@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">Чип MIPS, не RK3326</string>
     <string name="r36_fam_all">Усі системи</string>
     <string name="r36_arc_intro">ОС у стилі Switch з роздільністю 640x480 для клона R36S V2.7 (HiChip E3100, MIPS, 128 МБ). Має нативні ігри на C, J2ME, диспетчер завдань, музичний плеєр у стилі iPod, офлайн-браузер, USB XInput/MTP/другий екран, безпечні оновлення зі збереженням даних і застосунок-компаньйон для Windows. Автор: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Додаткові функції для ПК (другий екран через USB, редактор макросів Stream Deck, веб/кіно-бандлер, Store) потребують застосунку автора для Windows — Project Arcadia Manager. Сама консоль, дротовий Xbox 360 XInput і MTP працюють без нього.</string>
     <string name="r36_arc_only">Лише для клона R36S V2.7 з чипом HiChip E3100 (плата HC16E3100V20: перевірте маркування). Не використовуйте на консолях RK3326 і Allwinner A33.</string>
     <string name="r36_arc_inplace">На оригінальній карті консолі</string>
     <string name="r36_arc_inplace_hint">Ігри залишаються на карті. Завантажувальні файли консолі зберігаються в nzeus/backup. Потрібно близько 5 ГБ вільного місця.</string>

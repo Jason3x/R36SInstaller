@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS-siru, ei RK3326</string>
     <string name="r36_fam_all">Kaikki järjestelmät</string>
     <string name="r36_arc_intro">Switch-tyylinen 640x480-käyttöjärjestelmä R36S V2.7 -klooniin (HiChip E3100, 128 Mt MIPS). Sisältää natiivit C-pelit, J2MEn, tehtävienhallinnan, iPod-tyylisen musiikkisoittimen, offline-selaimen, USB XInput/MTP/2. näytön, turvalliset päivitykset, jotka säilyttävät tiedot, ja Windows-oheissovelluksen. Tekijä: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Tietokoneen lisäominaisuudet (USB-2. näyttö, Stream Deck -makroeditori, web-/elokuvapaketoija, Store) vaativat tekijän Windows-sovelluksen, Project Arcadia Managerin. Itse konsoli, langallinen Xbox 360 XInput ja MTP toimivat ilman sitä.</string>
     <string name="r36_arc_only">Vain R36S V2.7 -kloonille, jossa on HiChip E3100 -siru (kortti HC16E3100V20: tarkista merkintä). Älä käytä RK3326- tai Allwinner A33 -konsoleilla.</string>
     <string name="r36_arc_inplace">Konsolin omalle kortille</string>
     <string name="r36_arc_inplace_hint">Pelit pysyvät kortilla. Konsolin käynnistystiedostot tallennetaan kansioon nzeus/backup. Tarvitaan noin 5 Gt vapaata tilaa.</string>

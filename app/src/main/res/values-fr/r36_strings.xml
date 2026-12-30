@@ -327,6 +327,7 @@
     <string name="r36_fam_mips">Puce MIPS, pas RK3326</string>
     <string name="r36_fam_all">Tous les systèmes</string>
     <string name="r36_arc_intro">Système 640x480 façon Switch pour le clone R36S V2.7 (HiChip E3100, MIPS 128 Mo). Jeux natifs en C, J2ME, gestionnaire de tâches, lecteur de musique façon iPod, navigateur hors ligne, USB XInput/MTP/2ᵉ écran, mises à jour sûres qui gardent les données et application Windows associée. Par Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Les fonctions PC en plus (2ᵉ écran USB, éditeur de macros Stream Deck, bundler web/cinéma, Store) demandent l\'application Windows de l\'auteur, Project Arcadia Manager. La console elle-même, la manette Xbox 360 filaire (XInput) et le MTP marchent sans elle.</string>
     <string name="r36_arc_only">Uniquement pour le clone R36S V2.7 avec la puce HiChip E3100 (carte HC16E3100V20 : vérifie le marquage). À ne pas utiliser sur les consoles RK3326 ou Allwinner A33.</string>
     <string name="r36_arc_inplace">Sur la carte d\'origine de la console</string>
     <string name="r36_arc_inplace_hint">Les jeux restent sur la carte. Les fichiers de démarrage d\'origine sont sauvegardés dans nzeus/backup. Il faut environ 5 Go libres.</string>

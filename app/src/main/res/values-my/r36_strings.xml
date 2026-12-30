@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS ချစ်ပ်၊ RK3326 မဟုတ်</string>
     <string name="r36_fam_all">စနစ်အားလုံး</string>
     <string name="r36_arc_intro">R36S V2.7 ကလုန်း (HiChip E3100၊ 128 MB MIPS) အတွက် Switch ပုံစံ 640x480 OS။ native C ဂိမ်းများ၊ J2ME၊ Task Manager၊ iPod ပုံစံ ဂီတဖွင့်စက်၊ အော့ဖ်လိုင်း ဘရောက်ဇာ၊ USB XInput/MTP/ဒုတိယ မျက်နှာပြင်၊ ဒေတာကို ထိန်းသိမ်းပေးသော လုံခြုံသည့် အပ်ဒိတ်များနှင့် Windows အဖော်အက်ပ် ပါဝင်သည်။ ရေးသူ Mehul Jain (GPLv3)။</string>
+    <string name="r36_arc_pc_note">အပို PC လုပ်ဆောင်ချက်များ (USB ဒုတိယ မျက်နှာပြင်၊ Stream Deck မက်ခရို တည်းဖြတ်ကိရိယာ၊ web/cinema bundler၊ Store) အတွက် ရေးသူ၏ Windows အက်ပ် Project Arcadia Manager လိုအပ်သည်။ ကွန်ဆိုးလ်ကိုယ်တိုင်၊ ကြိုးတပ် Xbox 360 XInput နှင့် MTP တို့သည် ၎င်းမပါဘဲ အလုပ်လုပ်သည်။</string>
     <string name="r36_arc_only">HiChip E3100 ချစ်ပ်ပါသော R36S V2.7 ကလုန်းအတွက်သာ (ဘုတ် HC16E3100V20- အမှတ်အသားကို စစ်ပါ)။ RK3326 သို့မဟုတ် Allwinner A33 ကိရိယာများတွင် မသုံးပါနှင့်။</string>
     <string name="r36_arc_inplace">ကိရိယာ၏ မူရင်းကတ်ပေါ်တွင်</string>
     <string name="r36_arc_inplace_hint">ဂိမ်းများ ကတ်ပေါ်တွင် ဆက်ရှိနေမည်။ ကိရိယာ၏ boot ဖိုင်များကို nzeus/backup ထဲတွင် သိမ်းထားမည်။ လွတ်နေသော နေရာ ၅ GB ခန့် လိုသည်။</string>

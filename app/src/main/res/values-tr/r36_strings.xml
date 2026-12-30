@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS çip, RK3326 değil</string>
     <string name="r36_fam_all">Tüm sistemler</string>
     <string name="r36_arc_intro">R36S V2.7 klonu (HiChip E3100, 128 MB MIPS) için Switch tarzı 640x480 işletim sistemi. Yerel C oyunları, J2ME, Görev Yöneticisi, iPod tarzı müzik çalar, çevrimdışı tarayıcı, USB XInput/MTP/2. ekran, verileri koruyan güvenli güncellemeler ve bir Windows yardımcı uygulaması içerir. Geliştiren: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">Ek PC özellikleri (USB 2. ekran, Stream Deck makro düzenleyici, web/sinema paketleyici, Store) yapımcının Windows uygulaması Project Arcadia Manager\'ı gerektirir. Konsolun kendisi, kablolu Xbox 360 XInput ve MTP onsuz da çalışır.</string>
     <string name="r36_arc_only">Yalnızca HiChip E3100 çipli R36S V2.7 klonu için (kart HC16E3100V20: işaretini kontrol edin). RK3326 veya Allwinner A33 konsollarında kullanmayın.</string>
     <string name="r36_arc_inplace">Konsolun kendi kartında</string>
     <string name="r36_arc_inplace_hint">Oyunlar kartta kalır. Konsolun açılış dosyaları nzeus/backup içine kaydedilir. Yaklaşık 5 GB boş yer gerekir.</string>

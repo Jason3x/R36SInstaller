@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS 칩, RK3326 아님</string>
     <string name="r36_fam_all">모든 시스템</string>
     <string name="r36_arc_intro">R36S V2.7 클론(HiChip E3100, 128 MB MIPS)용 Switch 스타일 640x480 OS. 네이티브 C 게임, J2ME, 작업 관리자, iPod 스타일 음악 플레이어, 오프라인 브라우저, USB XInput/MTP/보조 화면, 데이터를 보존하는 안전한 업데이트, Windows 동반 앱을 제공합니다. 제작: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">추가 PC 기능(USB 보조 화면, Stream Deck 매크로 편집기, 웹/시네마 번들러, Store)에는 제작자의 Windows 앱 Project Arcadia Manager가 필요합니다. 본체, 유선 Xbox 360 XInput, MTP는 없어도 작동합니다.</string>
     <string name="r36_arc_only">HiChip E3100 칩이 있는 R36S V2.7 클론 전용입니다(보드 HC16E3100V20: 표기를 확인하세요). RK3326이나 Allwinner A33 기기에서는 사용하지 마세요.</string>
     <string name="r36_arc_inplace">기기 원래 카드에</string>
     <string name="r36_arc_inplace_hint">게임은 카드에 그대로 남습니다. 기기의 부팅 파일은 nzeus/backup에 저장됩니다. 약 5 GB의 여유 공간이 필요합니다.</string>

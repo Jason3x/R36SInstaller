@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS-chip, niet RK3326</string>
     <string name="r36_fam_all">Alle systemen</string>
     <string name="r36_arc_intro">OS in Switch-stijl op 640x480 voor de R36S V2.7-kloon (HiChip E3100, 128 MB MIPS). Met native C-games, J2ME, taakbeheer, muziekspeler in iPod-stijl, offlinebrowser, USB XInput/MTP/2e scherm, veilige updates die gegevens behouden en een Windows-begeleidende app. Door Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">De extra pc-functies (USB 2e scherm, Stream Deck-macro-editor, web-/cinema-bundler, Store) hebben de Windows-app van de maker nodig, Project Arcadia Manager. De console zelf, bedrade Xbox 360 XInput en MTP werken zonder.</string>
     <string name="r36_arc_only">Alleen voor de R36S V2.7-kloon met HiChip E3100-chip (bord HC16E3100V20: controleer de markering). Niet gebruiken op RK3326- of Allwinner A33-consoles.</string>
     <string name="r36_arc_inplace">Op de eigen kaart van de console</string>
     <string name="r36_arc_inplace_hint">De spellen blijven op de kaart. De opstartbestanden van de console worden bewaard in nzeus/backup. Er is ongeveer 5 GB vrije ruimte nodig.</string>

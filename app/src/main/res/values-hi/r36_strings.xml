@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS चिप, RK3326 नहीं</string>
     <string name="r36_fam_all">सभी सिस्टम</string>
     <string name="r36_arc_intro">R36S V2.7 क्लोन (HiChip E3100, 128 MB MIPS) के लिए Switch-शैली का 640x480 OS। इसमें नेटिव C गेम, J2ME, टास्क मैनेजर, iPod-शैली का म्यूज़िक प्लेयर, ऑफ़लाइन ब्राउज़र, USB XInput/MTP/दूसरी स्क्रीन, डेटा सुरक्षित रखने वाले अपडेट और एक Windows साथी ऐप है। निर्माता: Mehul Jain (GPLv3)।</string>
+    <string name="r36_arc_pc_note">अतिरिक्त PC सुविधाओं (USB दूसरी स्क्रीन, Stream Deck मैक्रो एडिटर, वेब/सिनेमा बंडलर, Store) के लिए लेखक का Windows ऐप Project Arcadia Manager चाहिए। कंसोल खुद, तार वाला Xbox 360 XInput और MTP इसके बिना चलते हैं।</string>
     <string name="r36_arc_only">केवल HiChip E3100 चिप वाले R36S V2.7 क्लोन के लिए (बोर्ड HC16E3100V20: निशान जाँचें)। इसे RK3326 या Allwinner A33 कंसोल पर न इस्तेमाल करें।</string>
     <string name="r36_arc_inplace">कंसोल के अपने कार्ड पर</string>
     <string name="r36_arc_inplace_hint">गेम कार्ड पर ही रहते हैं। कंसोल की बूट फ़ाइलें nzeus/backup में सहेजी जाती हैं। लगभग 5 GB खाली जगह चाहिए।</string>

@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS চিপ, RK3326 নয়</string>
     <string name="r36_fam_all">সব সিস্টেম</string>
     <string name="r36_arc_intro">R36S V2.7 ক্লোনের জন্য Switch-ধাঁচের 640x480 OS (HiChip E3100, 128 MB MIPS)। এতে আছে নেটিভ C গেম, J2ME, টাস্ক ম্যানেজার, iPod-ধাঁচের মিউজিক প্লেয়ার, অফলাইন ব্রাউজার, USB XInput/MTP/২য় স্ক্রিন, ডেটা রেখে নিরাপদ আপডেট এবং একটি Windows সহযোগী অ্যাপ। তৈরি করেছেন Mehul Jain (GPLv3)।</string>
+    <string name="r36_arc_pc_note">অতিরিক্ত পিসি ফিচারগুলোর (USB ২য় স্ক্রিন, Stream Deck ম্যাক্রো এডিটর, ওয়েব/সিনেমা বান্ডলার, Store) জন্য লেখকের Windows অ্যাপ Project Arcadia Manager লাগে। কনসোল নিজে, তারযুক্ত Xbox 360 XInput ও MTP এটি ছাড়াই চলে।</string>
     <string name="r36_arc_only">শুধু HiChip E3100 চিপযুক্ত R36S V2.7 ক্লোনের জন্য (বোর্ড HC16E3100V20: চিহ্ন দেখে নিন)। RK3326 বা Allwinner A33 কনসোলে ব্যবহার করবেন না।</string>
     <string name="r36_arc_inplace">কনসোলের নিজস্ব কার্ডে</string>
     <string name="r36_arc_inplace_hint">গেম কার্ডেই থাকে। কনসোলের বুট ফাইল nzeus/backup-এ সংরক্ষিত হয়। প্রায় ৫ GB ফাঁকা জায়গা লাগে।</string>

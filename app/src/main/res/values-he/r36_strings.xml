@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">שבב MIPS, לא RK3326</string>
     <string name="r36_fam_all">כל המערכות</string>
     <string name="r36_arc_intro">מערכת הפעלה בסגנון Switch ברזולוציית 640x480 לשכפול R36S V2.7 ‏(HiChip E3100, ‏MIPS עם 128 MB). כוללת משחקי C מקוריים, J2ME, מנהל משימות, נגן מוזיקה בסגנון iPod, דפדפן לא מקוון, USB XInput/MTP/מסך שני, עדכונים בטוחים ששומרים על הנתונים ואפליקציית לוויין ל-Windows. מאת Mehul Jain ‏(GPLv3).</string>
+    <string name="r36_arc_pc_note">תכונות המחשב הנוספות (מסך שני ב-USB, עורך מאקרו של Stream Deck, בונה חבילות web/קולנוע, Store) דורשות את אפליקציית ה-Windows של היוצר, Project Arcadia Manager. הקונסולה עצמה, XInput חוטי של Xbox 360 ו-MTP פועלים גם בלעדיה.</string>
     <string name="r36_arc_only">מיועד רק לשכפול R36S V2.7 עם שבב HiChip E3100 (לוח HC16E3100V20: בדקו את הסימון). אל תשתמשו בו בקונסולות RK3326 או Allwinner A33.</string>
     <string name="r36_arc_inplace">בכרטיס המקורי של הקונסולה</string>
     <string name="r36_arc_inplace_hint">המשחקים נשארים בכרטיס. קבצי האתחול של הקונסולה נשמרים ב-nzeus/backup. נדרשים כ-5 GB פנויים.</string>

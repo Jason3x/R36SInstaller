@@ -339,6 +339,7 @@
     <string name="r36_fam_mips">MIPS chip, not RK3326</string>
     <string name="r36_fam_all">All systems</string>
     <string name="r36_arc_intro">Switch-style 640x480 OS for the R36S V2.7 clone (HiChip E3100, 128 MB MIPS). Features native C games, J2ME, Task Manager, iPod-style music player, offline browser, USB XInput/MTP/2nd screen, safe updates that keep data, and a Windows companion app. By Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">The extra PC features (USB 2nd screen, Stream Deck macro editor, web/cinema bundler, Store) need the author\'s Windows app, Project Arcadia Manager. The console itself, wired Xbox 360 XInput and MTP work without it.</string>
     <string name="r36_arc_only">Only for the R36S V2.7 clone with the HiChip E3100 chip (board HC16E3100V20: check the marking). Do not use it on RK3326 or Allwinner A33 consoles.</string>
     <string name="r36_arc_inplace">On the console\'s own card</string>
     <string name="r36_arc_inplace_hint">The games stay on the card. The console\'s own boot files are saved in nzeus/backup. It needs about 5 GB free.</string>

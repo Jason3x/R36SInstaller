@@ -282,6 +282,7 @@
     <string name="r36_fam_mips">MIPS ചിപ്പ്, RK3326 അല്ല</string>
     <string name="r36_fam_all">എല്ലാ സിസ്റ്റങ്ങളും</string>
     <string name="r36_arc_intro">R36S V2.7 ക്ലോണിനുള്ള (HiChip E3100, 128 MB MIPS) Switch ശൈലിയിലുള്ള 640x480 OS. നേറ്റീവ് C ഗെയിമുകൾ, J2ME, ടാസ്ക് മാനേജർ, iPod ശൈലിയിലുള്ള മ്യൂസിക് പ്ലെയർ, ഓഫ്‌ലൈൻ ബ്രൗസർ, USB XInput/MTP/രണ്ടാം സ്ക്രീൻ, ഡാറ്റ നിലനിർത്തുന്ന സുരക്ഷിത അപ്ഡേറ്റുകൾ, ഒരു Windows സഹായ ആപ്പ് എന്നിവ ഉൾപ്പെടുന്നു. നിർമ്മാണം: Mehul Jain (GPLv3).</string>
+    <string name="r36_arc_pc_note">അധിക PC സവിശേഷതകൾക്ക് (USB രണ്ടാം സ്ക്രീൻ, Stream Deck മാക്രോ എഡിറ്റർ, വെബ്/സിനിമ ബണ്ട്‌ലർ, Store) നിർമ്മാതാവിന്റെ Windows ആപ്പായ Project Arcadia Manager വേണം. കൺസോൾ തന്നെയും വയർഡ് Xbox 360 XInput-ഉം MTP-യും അതില്ലാതെ പ്രവർത്തിക്കും.</string>
     <string name="r36_arc_only">HiChip E3100 ചിപ്പുള്ള R36S V2.7 ക്ലോണിന് മാത്രം (ബോർഡ് HC16E3100V20: അടയാളം പരിശോധിക്കുക). RK3326 അല്ലെങ്കിൽ Allwinner A33 കൺസോളുകളിൽ ഉപയോഗിക്കരുത്.</string>
     <string name="r36_arc_inplace">കൺസോളിന്റെ സ്വന്തം കാർഡിൽ</string>
     <string name="r36_arc_inplace_hint">ഗെയിമുകൾ കാർഡിൽ തന്നെ തുടരും. കൺസോളിന്റെ ബൂട്ട് ഫയലുകൾ nzeus/backup-ൽ സൂക്ഷിക്കും. ഏകദേശം 5 GB ഒഴിഞ്ഞ സ്ഥലം വേണം.</string>
