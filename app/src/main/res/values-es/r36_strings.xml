@@ -276,13 +276,13 @@
     <string name="r36_mips_again">Empezar de nuevo</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">¿Mi consola es compatible?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI es para consolas MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350.\nLa R36S RK3326 y sus clones no son MIPS: usa los demás sistemas de la pestaña Consolas.\nSi tu modelo no está en la lista de la pestaña TreeFrogUI, esta pestaña no lo admite.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI es para consolas MIPS de Hichip: R36SX, R36HD, familia SF3000, GB350.\nLa R36S RK3326 y sus clones no son MIPS: usa los demás sistemas de la pestaña Consolas.\nSi tu modelo no está en la lista de TreeFrogUI, no es compatible.</string>
     <string name="r36_help_tf_list_t">La lista de consolas no carga</string>
-    <string name="r36_help_tf_list_b">Comprueba que el teléfono tiene conexión y pulsa Actualizar en la pestaña TreeFrogUI.\nLa lista se lee del repositorio R36S-MIPS-Assets en GitHub: si GitHub no funciona o está bloqueado en tu red, inténtalo más tarde o con otra conexión.\nSi aparece un mensaje de error, cópialo en tu informe.</string>
+    <string name="r36_help_tf_list_b">Comprueba que el teléfono tiene conexión y pulsa Actualizar en TreeFrogUI.\nLa lista se lee del repositorio R36S-MIPS-Assets en GitHub: si GitHub no funciona o está bloqueado en tu red, inténtalo más tarde o con otra conexión.\nSi aparece un mensaje de error, cópialo en tu informe.</string>
     <string name="r36_help_tf_boot_t">La consola no arranca tras la copia</string>
     <string name="r36_help_tf_boot_b">Casi siempre es una copia que no es exactamente la de tu modelo y revisión: las R36SX v2.6, v2.7 y v3.0 y la SF3500 v1.1 tienen cada una la suya.\nElige el modelo correcto en la lista, o elige tú el archivo de copia correcto, y vuelve a escribirlo (paso 1).\nEl paso 1 borra toda la tarjeta, así que repite el paso 2 después.</string>
     <string name="r36_help_tf_stock_t">La consola arranca pero TreeFrogUI no aparece</string>
-    <string name="r36_help_tf_stock_b">El paso 2 debe hacerse en la tarjeta restaurada en el paso 1, con el mismo modelo elegido en la pestaña TreeFrogUI.\nRepite el paso 2: se puede repetir sin riesgo.\nSi elegiste otro modelo, restaura de nuevo la copia (paso 1) y repite el paso 2 con el modelo correcto: los archivos de arranque de otro modelo pueden impedir que la consola arranque.</string>
+    <string name="r36_help_tf_stock_b">El paso 2 debe hacerse en la tarjeta restaurada en el paso 1, con el mismo modelo elegido en TreeFrogUI.\nRepite el paso 2: se puede repetir sin riesgo.\nSi elegiste otro modelo, restaura de nuevo la copia (paso 1) y repite el paso 2 con el modelo correcto: los archivos de arranque de otro modelo pueden impedir que la consola arranque.</string>
     <string name="r36_help_tf_reader_t">El paso 2 no encuentra la tarjeta</string>
     <string name="r36_help_tf_reader_b">Conecta al teléfono un lector USB con la tarjeta (adaptador OTG) y pulsa Actualizar.\nAcepta el permiso USB cuando Android lo pida.\nSi la tarjeta no aparece, desconecta el lector y vuelve a conectarlo.</string>
     <string name="r36_help_tf_usb_t">La copia se detiene o el lector deja de responder</string>

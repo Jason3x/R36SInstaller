@@ -261,13 +261,13 @@
     <string name="r36_mips_again">Začít znovu</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Je moje konzole podporována?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI je pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350.\nR36S s RK3326 a její klony nejsou MIPS: použij ostatní systémy na záložce Konzole.\nPokud tvůj model není v seznamu na záložce TreeFrogUI, tato záložka ho nepodporuje.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI je pro kapesní konzole MIPS od Hichip: R36SX, R36HD, rodina SF3000, GB350.\nR36S s RK3326 a její klony nejsou MIPS: použij ostatní systémy na záložce Konzole.\nPokud tvůj model není v seznamu TreeFrogUI, není podporován.</string>
     <string name="r36_help_tf_list_t">Seznam konzolí se nenačte</string>
-    <string name="r36_help_tf_list_b">Zkontroluj, že je telefon online, a klepni na Obnovit na záložce TreeFrogUI.\nSeznam se čte z repozitáře R36S-MIPS-Assets na GitHubu: pokud GitHub nefunguje nebo je ve tvé síti blokován, zkus to později nebo přes jiné připojení.\nPokud se zobrazí chybová zpráva, zkopíruj ji do svého hlášení.</string>
+    <string name="r36_help_tf_list_b">Zkontroluj, že je telefon online, a klepni na Obnovit v TreeFrogUI.\nSeznam se čte z repozitáře R36S-MIPS-Assets na GitHubu: pokud GitHub nefunguje nebo je ve tvé síti blokován, zkus to později nebo přes jiné připojení.\nPokud se zobrazí chybová zpráva, zkopíruj ji do svého hlášení.</string>
     <string name="r36_help_tf_boot_t">Konzole po záloze nenaběhne</string>
     <string name="r36_help_tf_boot_b">Téměř vždy jde o zálohu, která není přesně pro tvůj model a revizi: R36SX v2.6, v2.7 a v3.0 a SF3500 v1.1 mají každá svou.\nVyber v seznamu správný model, nebo si sám vyber správný soubor zálohy a zapiš ji znovu (krok 1).\nKrok 1 vymaže celou kartu, takže po něm zopakuj krok 2.</string>
     <string name="r36_help_tf_stock_t">Konzole naběhne, ale TreeFrogUI se nezobrazí</string>
-    <string name="r36_help_tf_stock_b">Krok 2 se musí provést na kartě obnovené v kroku 1, se stejným modelem vybraným na záložce TreeFrogUI.\nZopakuj krok 2: lze ho bezpečně opakovat.\nPokud jsi vybral jiný model, obnov zálohu znovu (krok 1) a zopakuj krok 2 se správným modelem: spouštěcí soubory jiného modelu mohou konzoli zabránit v nastartování.</string>
+    <string name="r36_help_tf_stock_b">Krok 2 se musí provést na kartě obnovené v kroku 1, se stejným modelem vybraným v TreeFrogUI.\nZopakuj krok 2: lze ho bezpečně opakovat.\nPokud jsi vybral jiný model, obnov zálohu znovu (krok 1) a zopakuj krok 2 se správným modelem: spouštěcí soubory jiného modelu mohou konzoli zabránit v nastartování.</string>
     <string name="r36_help_tf_reader_t">Krok 2 nenajde kartu</string>
     <string name="r36_help_tf_reader_b">Připoj k telefonu USB čtečku s kartou (adaptér OTG) a klepni na Obnovit.\nPotvrď oprávnění USB, až se Android zeptá.\nPokud se karta nezobrazí, odpoj čtečku a znovu ji připoj.</string>
     <string name="r36_help_tf_usb_t">Kopírování se zastaví nebo čtečka přestane odpovídat</string>

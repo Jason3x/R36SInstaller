@@ -261,13 +261,13 @@
     <string name="r36_mips_again">Bắt đầu lại</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Máy chơi game của tôi có được hỗ trợ không?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI dành cho máy cầm tay MIPS của Hichip: R36SX, R36HD, dòng SF3000, GB350.\nR36S RK3326 và các bản nhái của nó không phải MIPS: hãy dùng các hệ thống khác ở tab Console.\nNếu model của bạn không có trong danh sách của tab TreeFrogUI thì tab này không hỗ trợ.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI dành cho máy cầm tay MIPS của Hichip: R36SX, R36HD, dòng SF3000, GB350.\nR36S RK3326 và các bản nhái của nó không phải MIPS: hãy dùng các hệ thống khác ở tab Console.\nNếu model của bạn không có trong danh sách của TreeFrogUI thì không được hỗ trợ.</string>
     <string name="r36_help_tf_list_t">Danh sách máy không tải được</string>
-    <string name="r36_help_tf_list_b">Kiểm tra điện thoại có mạng, rồi chạm Làm mới trong tab TreeFrogUI.\nDanh sách được đọc từ kho R36S-MIPS-Assets trên GitHub: nếu GitHub bị sập hoặc bị chặn trên mạng của bạn, hãy thử lại sau hoặc dùng kết nối khác.\nNếu có thông báo lỗi, hãy sao chép nó vào báo cáo của bạn.</string>
+    <string name="r36_help_tf_list_b">Kiểm tra điện thoại có mạng, rồi chạm Làm mới trong TreeFrogUI.\nDanh sách được đọc từ kho R36S-MIPS-Assets trên GitHub: nếu GitHub bị sập hoặc bị chặn trên mạng của bạn, hãy thử lại sau hoặc dùng kết nối khác.\nNếu có thông báo lỗi, hãy sao chép nó vào báo cáo của bạn.</string>
     <string name="r36_help_tf_boot_t">Máy không khởi động sau khi sao lưu</string>
     <string name="r36_help_tf_boot_b">Gần như luôn là do bản sao lưu không đúng chính xác model và phiên bản của bạn: R36SX v2.6, v2.7 và v3.0 cùng SF3500 v1.1 mỗi loại có bản sao lưu riêng.\nChọn đúng model trong danh sách, hoặc tự chọn đúng tệp sao lưu, rồi ghi lại (bước 1).\nBước 1 xóa toàn bộ thẻ, vì vậy hãy làm lại bước 2 sau đó.</string>
     <string name="r36_help_tf_stock_t">Máy khởi động nhưng TreeFrogUI không hiện</string>
-    <string name="r36_help_tf_stock_b">Bước 2 phải làm trên thẻ đã khôi phục ở bước 1, với cùng model đã chọn trong tab TreeFrogUI.\nLàm lại bước 2: có thể lặp lại an toàn.\nNếu bạn đã chọn model khác, hãy khôi phục lại bản sao lưu (bước 1) và làm lại bước 2 với đúng model: tệp khởi động của model khác có thể khiến máy không khởi động được.</string>
+    <string name="r36_help_tf_stock_b">Bước 2 phải làm trên thẻ đã khôi phục ở bước 1, với cùng model đã chọn trong TreeFrogUI.\nLàm lại bước 2: có thể lặp lại an toàn.\nNếu bạn đã chọn model khác, hãy khôi phục lại bản sao lưu (bước 1) và làm lại bước 2 với đúng model: tệp khởi động của model khác có thể khiến máy không khởi động được.</string>
     <string name="r36_help_tf_reader_t">Bước 2 không tìm thấy thẻ</string>
     <string name="r36_help_tf_reader_b">Cắm đầu đọc thẻ USB có thẻ vào điện thoại (cáp OTG), rồi chạm Làm mới.\nCho phép quyền USB khi Android hỏi.\nNếu thẻ không hiện, hãy rút đầu đọc ra rồi cắm lại.</string>
     <string name="r36_help_tf_usb_t">Quá trình sao chép dừng hoặc đầu đọc không phản hồi</string>

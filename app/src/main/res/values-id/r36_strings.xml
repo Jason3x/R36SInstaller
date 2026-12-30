@@ -261,13 +261,13 @@
     <string name="r36_mips_again">Mulai ulang</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Apakah konsol saya didukung?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI untuk konsol genggam MIPS Hichip: R36SX, R36HD, keluarga SF3000, GB350.\nR36S RK3326 dan kloningnya bukan MIPS: gunakan sistem lain di tab Konsol.\nJika modelmu tidak ada di daftar tab TreeFrogUI, tab ini tidak mendukungnya.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI untuk konsol genggam MIPS Hichip: R36SX, R36HD, keluarga SF3000, GB350.\nR36S RK3326 dan kloningnya bukan MIPS: gunakan sistem lain di tab Konsol.\nJika modelmu tidak ada di daftar TreeFrogUI, modelmu tidak didukung.</string>
     <string name="r36_help_tf_list_t">Daftar konsol tidak termuat</string>
-    <string name="r36_help_tf_list_b">Pastikan ponsel online, lalu ketuk Muat ulang di tab TreeFrogUI.\nDaftar dibaca dari repositori R36S-MIPS-Assets di GitHub: jika GitHub sedang down atau diblokir di jaringanmu, coba lagi nanti atau lewat koneksi lain.\nJika muncul pesan galat, salin ke laporanmu.</string>
+    <string name="r36_help_tf_list_b">Pastikan ponsel online, lalu ketuk Muat ulang di TreeFrogUI.\nDaftar dibaca dari repositori R36S-MIPS-Assets di GitHub: jika GitHub sedang down atau diblokir di jaringanmu, coba lagi nanti atau lewat koneksi lain.\nJika muncul pesan galat, salin ke laporanmu.</string>
     <string name="r36_help_tf_boot_t">Konsol tidak menyala setelah pencadangan</string>
     <string name="r36_help_tf_boot_b">Hampir selalu penyebabnya cadangan yang tidak persis untuk model dan revisimu: R36SX v2.6, v2.7 dan v3.0 serta SF3500 v1.1 masing-masing punya cadangan sendiri.\nPilih model yang benar di daftar, atau pilih sendiri berkas cadangan yang benar, lalu tulis ulang (langkah 1).\nLangkah 1 menghapus seluruh kartu, jadi ulangi langkah 2 setelahnya.</string>
     <string name="r36_help_tf_stock_t">Konsol menyala tetapi TreeFrogUI tidak muncul</string>
-    <string name="r36_help_tf_stock_b">Langkah 2 harus dilakukan pada kartu yang dipulihkan di langkah 1, dengan model yang sama yang dipilih di tab TreeFrogUI.\nUlangi langkah 2: aman diulang.\nJika kamu memilih model lain, pulihkan cadangan lagi (langkah 1) dan ulangi langkah 2 dengan model yang benar: berkas boot model lain dapat membuat konsol tidak menyala.</string>
+    <string name="r36_help_tf_stock_b">Langkah 2 harus dilakukan pada kartu yang dipulihkan di langkah 1, dengan model yang sama yang dipilih di TreeFrogUI.\nUlangi langkah 2: aman diulang.\nJika kamu memilih model lain, pulihkan cadangan lagi (langkah 1) dan ulangi langkah 2 dengan model yang benar: berkas boot model lain dapat membuat konsol tidak menyala.</string>
     <string name="r36_help_tf_reader_t">Langkah 2 tidak menemukan kartu</string>
     <string name="r36_help_tf_reader_b">Colokkan pembaca kartu USB berisi kartu ke ponsel (adaptor OTG), lalu ketuk Muat ulang.\nSetujui izin USB saat Android memintanya.\nJika kartu tidak muncul, cabut pembaca lalu colokkan lagi.</string>
     <string name="r36_help_tf_usb_t">Penyalinan berhenti atau pembaca tidak merespons</string>

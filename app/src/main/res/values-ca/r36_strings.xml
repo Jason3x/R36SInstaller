@@ -261,13 +261,13 @@
     <string name="r36_mips_again">Torna a començar</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">La meva consola és compatible?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI és per a consoles portàtils MIPS de Hichip: R36SX, R36HD, família SF3000, GB350.\nLa R36S RK3326 i els seus clons no són MIPS: fes servir els altres sistemes de la pestanya Consoles.\nSi el teu model no és a la llista de la pestanya TreeFrogUI, aquesta pestanya no l’admet.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI és per a consoles portàtils MIPS de Hichip: R36SX, R36HD, família SF3000, GB350.\nLa R36S RK3326 i els seus clons no són MIPS: fes servir els altres sistemes de la pestanya Consoles.\nSi el teu model no és a la llista de TreeFrogUI, no és compatible.</string>
     <string name="r36_help_tf_list_t">La llista de consoles no es carrega</string>
-    <string name="r36_help_tf_list_b">Comprova que el telèfon té connexió i toca Actualitza a la pestanya TreeFrogUI.\nLa llista es llegeix del repositori R36S-MIPS-Assets a GitHub: si GitHub no funciona o està bloquejat a la teva xarxa, prova-ho més tard o amb una altra connexió.\nSi apareix un missatge d\'error, copia\'l al teu informe.</string>
+    <string name="r36_help_tf_list_b">Comprova que el telèfon té connexió i toca Actualitza a TreeFrogUI.\nLa llista es llegeix del repositori R36S-MIPS-Assets a GitHub: si GitHub no funciona o està bloquejat a la teva xarxa, prova-ho més tard o amb una altra connexió.\nSi apareix un missatge d\'error, copia\'l al teu informe.</string>
     <string name="r36_help_tf_boot_t">La consola no arrenca després de la còpia</string>
     <string name="r36_help_tf_boot_b">Gairebé sempre és una còpia que no és exactament la del teu model i revisió: les R36SX v2.6, v2.7 i v3.0 i la SF3500 v1.1 tenen cadascuna la seva.\nTria el model correcte a la llista, o tria tu el fitxer de còpia correcte, i escriu-lo de nou (pas 1).\nEl pas 1 esborra tota la targeta, així que repeteix el pas 2 després.</string>
     <string name="r36_help_tf_stock_t">La consola arrenca però TreeFrogUI no apareix</string>
-    <string name="r36_help_tf_stock_b">El pas 2 s\'ha de fer a la targeta restaurada al pas 1, amb el mateix model triat a la pestanya TreeFrogUI.\nRepeteix el pas 2: es pot repetir sense risc.\nSi has triat un altre model, restaura de nou la còpia (pas 1) i repeteix el pas 2 amb el model correcte: els fitxers d\'arrencada d\'un altre model poden impedir que la consola arrenqui.</string>
+    <string name="r36_help_tf_stock_b">El pas 2 s\'ha de fer a la targeta restaurada al pas 1, amb el mateix model triat a TreeFrogUI.\nRepeteix el pas 2: es pot repetir sense risc.\nSi has triat un altre model, restaura de nou la còpia (pas 1) i repeteix el pas 2 amb el model correcte: els fitxers d\'arrencada d\'un altre model poden impedir que la consola arrenqui.</string>
     <string name="r36_help_tf_reader_t">El pas 2 no troba la targeta</string>
     <string name="r36_help_tf_reader_b">Connecta al telèfon un lector USB amb la targeta (adaptador OTG) i toca Actualitza.\nAcceptes el permís USB quan Android el demani.\nSi la targeta no apareix, desconnecta el lector i torna\'l a connectar.</string>
     <string name="r36_help_tf_usb_t">La còpia s\'atura o el lector no respon</string>

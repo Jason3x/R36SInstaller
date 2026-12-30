@@ -261,13 +261,13 @@
     <string name="r36_mips_again">Yenidən başla</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Konsolum dəstəklənir?</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip MIPS əl konsolları üçündür: R36SX, R36HD, SF3000 ailəsi, GB350.\nRK3326 əsaslı R36S və onun klonları MIPS deyil: Konsollar tabındakı digər sistemlərdən istifadə et.\nModelin TreeFrogUI tabının siyahısında yoxdursa, bu tab onu dəstəkləmir.</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI Hichip MIPS əl konsolları üçündür: R36SX, R36HD, SF3000 ailəsi, GB350.\nRK3326 əsaslı R36S və onun klonları MIPS deyil: Konsollar tabındakı digər sistemlərdən istifadə et.\nModelin TreeFrogUI siyahısında yoxdursa, dəstəklənmir.</string>
     <string name="r36_help_tf_list_t">Konsol siyahısı yüklənmir</string>
-    <string name="r36_help_tf_list_b">Telefonun onlayn olduğunu yoxla və TreeFrogUI tabında Yenilə düyməsinə toxun.\nSiyahı GitHub-dakı R36S-MIPS-Assets anbarından oxunur: GitHub işləmirsə və ya şəbəkəndə bloklanıbsa, sonra və ya başqa bağlantı ilə yenidən cəhd et.\nXəta mesajı görünürsə, onu hesabatına köçür.</string>
+    <string name="r36_help_tf_list_b">Telefonun onlayn olduğunu yoxla və TreeFrogUI ekranında Yenilə düyməsinə toxun.\nSiyahı GitHub-dakı R36S-MIPS-Assets anbarından oxunur: GitHub işləmirsə və ya şəbəkəndə bloklanıbsa, sonra və ya başqa bağlantı ilə yenidən cəhd et.\nXəta mesajı görünürsə, onu hesabatına köçür.</string>
     <string name="r36_help_tf_boot_t">Ehtiyat nüsxədən sonra konsol açılmır</string>
     <string name="r36_help_tf_boot_b">Demək olar həmişə ehtiyat nüsxə modelinə və redaksiyana tam uyğun olmur: R36SX v2.6, v2.7 və v3.0 ilə SF3500 v1.1-in hər birinin öz nüsxəsi var.\nSiyahıdan düzgün modeli seç və ya düzgün ehtiyat faylını özün seçib yenidən yaz (addım 1).\nAddım 1 bütün kartı silir, ona görə sonra addım 2-ni təkrarla.</string>
     <string name="r36_help_tf_stock_t">Konsol açılır, amma TreeFrogUI görünmür</string>
-    <string name="r36_help_tf_stock_b">Addım 2 addım 1-də bərpa olunmuş kartda, TreeFrogUI tabında seçilmiş eyni modellə edilməlidir.\nAddım 2-ni təkrarla: təhlükəsiz şəkildə təkrarlana bilər.\nBaşqa model seçmisənsə, ehtiyat nüsxəni yenidən bərpa et (addım 1) və addım 2-ni düzgün modellə təkrarla: başqa modelin yükləmə faylları konsolun açılmasına mane ola bilər.</string>
+    <string name="r36_help_tf_stock_b">Addım 2 addım 1-də bərpa olunmuş kartda, TreeFrogUI ekranında seçilmiş eyni modellə edilməlidir.\nAddım 2-ni təkrarla: təhlükəsiz şəkildə təkrarlana bilər.\nBaşqa model seçmisənsə, ehtiyat nüsxəni yenidən bərpa et (addım 1) və addım 2-ni düzgün modellə təkrarla: başqa modelin yükləmə faylları konsolun açılmasına mane ola bilər.</string>
     <string name="r36_help_tf_reader_t">Addım 2 kartı tapmır</string>
     <string name="r36_help_tf_reader_b">Kartı olan USB kart oxuyucunu telefona qoş (OTG adapteri) və Yenilə düyməsinə toxun.\nAndroid soruşanda USB icazəsini qəbul et.\nKart görünmürsə, oxuyucunu çıxarıb yenidən taxın.</string>
     <string name="r36_help_tf_usb_t">Kopyalama dayanır və ya oxuyucu cavab vermir</string>

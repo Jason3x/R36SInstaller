@@ -261,13 +261,13 @@
     <string name="r36_mips_again">重新开始</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">我的掌机受支持吗？</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI 适用于 Hichip MIPS 掌机：R36SX、R36HD、SF3000 系列、GB350。\n采用 RK3326 的 R36S 及其克隆机不是 MIPS：请使用主机标签页中的其他系统。\n如果你的型号不在 TreeFrogUI 标签页的列表中，则该标签页不支持它。</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI 适用于 Hichip MIPS 掌机：R36SX、R36HD、SF3000 系列、GB350。\n采用 RK3326 的 R36S 及其克隆机不是 MIPS：请使用主机标签页中的其他系统。\n如果你的型号不在 TreeFrogUI 的列表中，则不受支持。</string>
     <string name="r36_help_tf_list_t">掌机列表加载不出来</string>
-    <string name="r36_help_tf_list_b">确认手机已联网，然后在 TreeFrogUI 标签页点按刷新。\n列表读取自 GitHub 上的 R36S-MIPS-Assets 仓库：如果 GitHub 无法访问或在你的网络中被屏蔽，请稍后或换一个网络再试。\n如果显示错误信息，请把它复制到你的反馈中。</string>
+    <string name="r36_help_tf_list_b">确认手机已联网，然后在 TreeFrogUI点按刷新。\n列表读取自 GitHub 上的 R36S-MIPS-Assets 仓库：如果 GitHub 无法访问或在你的网络中被屏蔽，请稍后或换一个网络再试。\n如果显示错误信息，请把它复制到你的反馈中。</string>
     <string name="r36_help_tf_boot_t">备份后掌机无法启动</string>
     <string name="r36_help_tf_boot_b">几乎总是因为备份与你的型号和版本不完全一致：R36SX v2.6、v2.7、v3.0 和 SF3500 v1.1 各有自己的备份。\n在列表中选择正确的型号，或自己选择正确的备份文件，然后重新写入（第 1 步）。\n第 1 步会清空整张卡，因此之后请重做第 2 步。</string>
     <string name="r36_help_tf_stock_t">掌机能启动但看不到 TreeFrogUI</string>
-    <string name="r36_help_tf_stock_b">第 2 步必须在第 1 步恢复好的卡上进行，并使用在 TreeFrogUI 标签页选择的同一型号。\n重做第 2 步：可以放心重复。\n如果你选错了型号，请重新恢复备份（第 1 步），再用正确型号重做第 2 步：其他型号的启动文件可能导致掌机无法启动。</string>
+    <string name="r36_help_tf_stock_b">第 2 步必须在第 1 步恢复好的卡上进行，并使用在 TreeFrogUI选择的同一型号。\n重做第 2 步：可以放心重复。\n如果你选错了型号，请重新恢复备份（第 1 步），再用正确型号重做第 2 步：其他型号的启动文件可能导致掌机无法启动。</string>
     <string name="r36_help_tf_reader_t">第 2 步找不到卡</string>
     <string name="r36_help_tf_reader_b">把装有卡的 USB 读卡器接到手机上（OTG 转接头），然后点按刷新。\nAndroid 询问时请允许 USB 权限。\n如果卡没有出现，请拔出读卡器再重新插入。</string>
     <string name="r36_help_tf_usb_t">复制中途停止或读卡器不再响应</string>

@@ -261,13 +261,13 @@
     <string name="r36_mips_again">最初からやり直す</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">自分のゲーム機は対応していますか？</string>
-    <string name="r36_help_tf_scope_b">TreeFrogUI は Hichip の MIPS 携帯機向けです：R36SX、R36HD、SF3000 シリーズ、GB350。\nRK3326 搭載の R36S とそのクローンは MIPS ではありません。コンソール タブの他のシステムを使ってください。\nお使いの機種が TreeFrogUI タブの一覧になければ、このタブでは対応していません。</string>
+    <string name="r36_help_tf_scope_b">TreeFrogUI は Hichip の MIPS 携帯機向けです：R36SX、R36HD、SF3000 シリーズ、GB350。\nRK3326 搭載の R36S とそのクローンは MIPS ではありません。コンソール タブの他のシステムを使ってください。\nお使いの機種が TreeFrogUI の一覧になければ、対応していません。</string>
     <string name="r36_help_tf_list_t">機種の一覧が読み込まれない</string>
-    <string name="r36_help_tf_list_b">スマートフォンがオンラインか確認し、TreeFrogUI タブで更新をタップしてください。\n一覧は GitHub の R36S-MIPS-Assets リポジトリから読み込まれます。GitHub が停止している、またはネットワークでブロックされている場合は、後で、または別の回線で試してください。\nエラーメッセージが出たら、報告にコピーしてください。</string>
+    <string name="r36_help_tf_list_b">スマートフォンがオンラインか確認し、TreeFrogUI で更新をタップしてください。\n一覧は GitHub の R36S-MIPS-Assets リポジトリから読み込まれます。GitHub が停止している、またはネットワークでブロックされている場合は、後で、または別の回線で試してください。\nエラーメッセージが出たら、報告にコピーしてください。</string>
     <string name="r36_help_tf_boot_t">バックアップ後に本体が起動しない</string>
     <string name="r36_help_tf_boot_b">ほとんどの場合、機種とリビジョンに正確に一致しないバックアップが原因です。R36SX v2.6、v2.7、v3.0 と SF3500 v1.1 にはそれぞれ専用のバックアップがあります。\n一覧から正しい機種を選ぶか、正しいバックアップファイルを自分で選んで書き込み直してください（手順 1）。\n手順 1 はカード全体を消去するので、その後に手順 2 をやり直してください。</string>
     <string name="r36_help_tf_stock_t">本体は起動するが TreeFrogUI が表示されない</string>
-    <string name="r36_help_tf_stock_b">手順 2 は、手順 1 で復元したカードに対し、TreeFrogUI タブで選んだ同じ機種で行う必要があります。\n手順 2 をやり直してください。安全に繰り返せます。\n別の機種を選んでいた場合は、バックアップを復元し直し（手順 1）、正しい機種で手順 2 をやり直してください。別の機種の起動ファイルがあると本体が起動しなくなることがあります。</string>
+    <string name="r36_help_tf_stock_b">手順 2 は、手順 1 で復元したカードに対し、TreeFrogUI で選んだ同じ機種で行う必要があります。\n手順 2 をやり直してください。安全に繰り返せます。\n別の機種を選んでいた場合は、バックアップを復元し直し（手順 1）、正しい機種で手順 2 をやり直してください。別の機種の起動ファイルがあると本体が起動しなくなることがあります。</string>
     <string name="r36_help_tf_reader_t">手順 2 でカードが見つからない</string>
     <string name="r36_help_tf_reader_b">カード入りの USB カードリーダーをスマートフォンに接続し（OTG アダプター）、更新をタップしてください。\nAndroid が求めたら USB の許可を承認してください。\nカードが表示されない場合は、リーダーを抜いて挿し直してください。</string>
     <string name="r36_help_tf_usb_t">コピーが止まる、またはリーダーが応答しなくなる</string>
