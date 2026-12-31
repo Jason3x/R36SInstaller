@@ -96,6 +96,8 @@ fun AboutScreen() {
             Muted(stringResource(R.string.r36_desktop_about_text))
             Spacer(Modifier.height(8.dp))
             Text("by Jason3x", color = Palette.AccentLight)
+            Spacer(Modifier.height(8.dp))
+            SecondButton("☕ " + stringResource(R.string.r36_support), Modifier.fillMaxWidth()) { uri.openUri("https://ko-fi.com/jason3x") }
         }
         Card {
             Text(stringResource(R.string.r36_about_credits), color = Palette.Text, fontWeight = FontWeight.Bold)

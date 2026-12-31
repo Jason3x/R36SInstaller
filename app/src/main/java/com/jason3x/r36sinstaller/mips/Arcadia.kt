@@ -37,8 +37,8 @@ object Arcadia {
         "94dfd113497e69519d794246655180cea77e586f497fe93e12eb3a88e9c55be1")
     const val RESCUE_SHA = "39c32ffb787b16b76f9a76b99e8c6aecdcc6df85ceb5117221595c7133615c49"
 
-    val credits = listOf(
-        "Project Arcadia (Mehul Jain, GPLv3)" to PAGE,
+    val creditsProgram = listOf("Project Arcadia (Mehul Jain, GPLv3)" to PAGE)
+    val creditsBase = listOf(
         "NZEUS Deck (nzeuslab)" to "https://github.com/nzeuslab/nzeus-deck",
         "linux-hichip (SiarheiVolkau)" to "https://github.com/SiarheiVolkau/linux-hichip",
         "nano_j2me (lucinhu, MIT)" to "https://github.com/lucinhu/nano_j2me",

@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Scoate cardul în siguranță, pune-l în consolă și pornește-o. Adaugă ROM-urile în folderele potrivite din roms/. Unele sisteme au nevoie de fișiere BIOS, pe care trebuie să le procuri tu.</string>
     <string name="r36_mips_license">TreeFrogUI are licența CC BY-NC-SA 4.0 (necomercială). Aplicația îl descarcă din versiunile sale proprii; backup-urile originale vin de la comunitate (vezi Despre).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Copii de rezervă originale</string>
+    <string name="r36_credits_files">Fișiere descărcate</string>
+    <string name="r36_credits_built_on">Construit pe</string>
+    <string name="r36_support">Susține proiectul pe Ko-fi</string>
     <string name="r36_mips_again">Reia de la început</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Este consola mea compatibilă?</string>

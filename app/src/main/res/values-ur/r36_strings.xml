@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">کارڈ کو محفوظ طریقے سے نکالیں، کنسول میں لگائیں اور آن کریں۔ اپنے ROMs کو roms/ کے متعلقہ فولڈرز میں رکھیں۔ کچھ سسٹمز کو BIOS فائلیں درکار ہیں جو آپ کو خود فراہم کرنی ہوں گی۔</string>
     <string name="r36_mips_license">TreeFrogUI کا لائسنس CC BY-NC-SA 4.0 (غیر تجارتی) ہے۔ ایپ اسے اس کی اپنی ریلیزز سے ڈاؤن لوڈ کرتی ہے؛ اصل بیک اپ کمیونٹی کی طرف سے ہیں (تعارف دیکھیں)۔</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">اصل بیک اپس</string>
+    <string name="r36_credits_files">ڈاؤن لوڈ ہونے والی فائلیں</string>
+    <string name="r36_credits_built_on">بنیاد</string>
+    <string name="r36_support">Ko-fi پر پروجیکٹ کی حمایت کریں</string>
     <string name="r36_mips_again">دوبارہ شروع کریں</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">کیا میرا کنسول سپورٹڈ ہے؟</string>

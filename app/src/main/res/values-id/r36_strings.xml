@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Keluarkan kartu dengan aman, pasang di konsol, lalu nyalakan. Tambahkan ROM ke folder yang sesuai di roms/. Beberapa sistem memerlukan file BIOS yang harus kamu sediakan sendiri.</string>
     <string name="r36_mips_license">TreeFrogUI berlisensi CC BY-NC-SA 4.0 (nonkomersial). Aplikasi mengunduhnya dari rilisnya sendiri; cadangan asli berasal dari komunitas (lihat Tentang).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Cadangan bawaan</string>
+    <string name="r36_credits_files">File yang diunduh</string>
+    <string name="r36_credits_built_on">Dibangun di atas</string>
+    <string name="r36_support">Dukung proyek ini di Ko-fi</string>
     <string name="r36_mips_again">Mulai ulang</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Apakah konsol saya didukung?</string>

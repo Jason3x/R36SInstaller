@@ -38,14 +38,14 @@ object Mips {
     const val TREEFROG_PAGE = "https://github.com/tzubertowski/TreeFrogUI"
     const val ASSETS_PAGE = "https://github.com/Jason3x/R36S-MIPS-Assets"
 
-    /** Credits shown in the app: who made what this tab uses. */
-    val credits = listOf(
-        "TreeFrogUI (tzubertowski)" to TREEFROG_PAGE,
-        "Stock backups R36HD, SF3000HD without HDMI (tzubertowski)" to "https://github.com/tzubertowski/H.OS_stock_backup",
-        "Stock backups SF3000, SF3100, SF3500, GB350 (Q-ta-s)" to "https://github.com/Q-ta-s/q-ta-s.github.io/releases",
-        "Stock backups R36SX (SjslTech)" to "https://m.youtube.com/@SjslTech",
-        "R36S-MIPS-Assets" to ASSETS_PAGE,
+    /** Credits shown in the app, by group: the program, the stock backups it restores, the files it downloads. */
+    val creditsProgram = listOf("TreeFrogUI (tzubertowski, CC BY-NC-SA 4.0)" to TREEFROG_PAGE)
+    val creditsBackups = listOf(
+        "R36HD, SF3000HD without HDMI (tzubertowski)" to "https://github.com/tzubertowski/H.OS_stock_backup",
+        "SF3000, SF3100, SF3500, GB350 (Q-ta-s)" to "https://github.com/Q-ta-s/q-ta-s.github.io/releases",
+        "R36SX (SjslTech)" to "https://m.youtube.com/@SjslTech",
     )
+    val creditsAssets = listOf("R36S-MIPS-Assets" to ASSETS_PAGE)
 
     /** Largest single file copied to the card: files are copied through memory. */
     const val MAX_FILE = 96L shl 20

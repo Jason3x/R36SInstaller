@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Expulsa la targeta de manera segura, posa-la a la consola i encén-la. Afegeix les teves ROM a les carpetes corresponents de roms/. Alguns sistemes necessiten fitxers BIOS, que has d\'aconseguir tu.</string>
     <string name="r36_mips_license">TreeFrogUI té llicència CC BY-NC-SA 4.0 (no comercial). L\'aplicació el baixa de les seves pròpies versions; les còpies originals vénen de la comunitat (vegeu Quant a).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Còpies d\'origen</string>
+    <string name="r36_credits_files">Fitxers que descarrega</string>
+    <string name="r36_credits_built_on">Basat en</string>
+    <string name="r36_support">Dona suport al projecte a Ko-fi</string>
     <string name="r36_mips_again">Torna a començar</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">La meva consola és compatible?</string>

@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Poista kortti turvallisesti, laita se konsoliin ja kytke virta. Lisää ROMit roms/-kansion vastaaviin kansioihin. Jotkin järjestelmät tarvitsevat BIOS-tiedostoja, jotka hankit itse.</string>
     <string name="r36_mips_license">TreeFrogUI on lisensoitu CC BY-NC-SA 4.0 (ei-kaupallinen). Sovellus lataa sen sen omista julkaisuista; alkuperäiset varmuuskopiot ovat yhteisöltä (katso Tietoja).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Alkuperäiset varmuuskopiot</string>
+    <string name="r36_credits_files">Ladattavat tiedostot</string>
+    <string name="r36_credits_built_on">Perustuu</string>
+    <string name="r36_support">Tue projektia Ko-fissa</string>
     <string name="r36_mips_again">Aloita alusta</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Tukeeko laitteeni?</string>

@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">הוצא את הכרטיס בבטחה, הכנס אותו לקונסולה והדלק. הוסף את ה-ROM שלך לתיקיות המתאימות ב-roms/. חלק מהמערכות דורשות קובצי BIOS שעליך להשיג בעצמך.</string>
     <string name="r36_mips_license">TreeFrogUI ברישיון CC BY-NC-SA 4.0 (לא מסחרי). האפליקציה מורידה אותו מהגרסאות שלו; הגיבויים המקוריים מגיעים מהקהילה (ראה אודות).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">גיבויי מקור</string>
+    <string name="r36_credits_files">קבצים שהיא מורידה</string>
+    <string name="r36_credits_built_on">מבוסס על</string>
+    <string name="r36_support">תמכו בפרויקט ב-Ko-fi</string>
     <string name="r36_mips_again">התחל מחדש</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">האם הקונסולה שלי נתמכת?</string>

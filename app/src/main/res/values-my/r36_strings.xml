@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">ကတ်ကို ဘေးကင်းစွာ ထုတ်ပြီး ကွန်ဆိုးလ်ထဲထည့်ကာ ဖွင့်ပါ။ သင့် ROM များကို roms/ ၏ သက်ဆိုင်ရာဖိုလ်ဒါများထဲ ထည့်ပါ။ အချို့စနစ်များသည် BIOS ဖိုင်များ လိုအပ်ပြီး ကိုယ်တိုင်ရှာရမည်။</string>
     <string name="r36_mips_license">TreeFrogUI သည် CC BY-NC-SA 4.0 (စီးပွားရေးမဟုတ်) လိုင်စင်ဖြင့်ဖြစ်သည်။ အက်ပ်သည် ၎င်း၏ကိုယ်ပိုင် release များမှ ဒေါင်းလုဒ်လုပ်သည်၊ မူရင်းအရန်ကူးများသည် အသိုင်းအဝိုင်းမှ လာသည် (အကြောင်း ကိုကြည့်ပါ)။</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">မူလ အရန်သိမ်းဆည်းမှုများ</string>
+    <string name="r36_credits_files">ဒေါင်းလုဒ်လုပ်သော ဖိုင်များ</string>
+    <string name="r36_credits_built_on">အခြေခံထားသည်များ</string>
+    <string name="r36_support">Ko-fi တွင် စီမံကိန်းကို ထောက်ပံ့ပါ</string>
     <string name="r36_mips_again">အစမှ ပြန်စပါ</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">ကျွန်ုပ်၏ ကွန်ဆိုးလ်ကို ပံ့ပိုးထားပါသလား။</string>

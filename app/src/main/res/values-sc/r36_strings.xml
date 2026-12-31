@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Bogaa sa carta in manera segura, ponila in sa cunsola e allughe. Agiunghe is ROM tuas in is cartellas currispondentes de roms/. Calicunu sistema tenet bisòngiu de archìvios BIOS, chi depes agatare tue.</string>
     <string name="r36_mips_license">TreeFrogUI tenet sa lissèntzia CC BY-NC-SA 4.0 (no cummertziale). S\'aplicatzione lu iscàrrigat dae is publicatziones suas; is copias originales benint dae sa comunidade (càstia Informatziones).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Copias de orìgine</string>
+    <string name="r36_credits_files">Archìvios chi iscarrigat</string>
+    <string name="r36_credits_built_on">Fundadu subra de</string>
+    <string name="r36_support">Sustene su progetu in Ko-fi</string>
     <string name="r36_mips_again">Cumintza dae su cumintzu</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Sa cunsola mia est suportada?</string>

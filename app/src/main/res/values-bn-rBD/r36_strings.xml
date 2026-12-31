@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">কার্ড নিরাপদে বের করে কনসোলে লাগান ও চালু করুন। আপনার ROM roms/-এর সংশ্লিষ্ট ফোল্ডারে রাখুন। কিছু সিস্টেমে BIOS ফাইল লাগে, যা আপনাকে নিজে জোগাড় করতে হবে।</string>
     <string name="r36_mips_license">TreeFrogUI-এর লাইসেন্স CC BY-NC-SA 4.0 (অবাণিজ্যিক)। অ্যাপ এটি তার নিজস্ব রিলিজ থেকে ডাউনলোড করে; মূল ব্যাকআপগুলো কমিউনিটির কাছ থেকে এসেছে (সম্পর্কে দেখুন)।</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">স্টক ব্যাকআপ</string>
+    <string name="r36_credits_files">যে ফাইল ডাউনলোড করে</string>
+    <string name="r36_credits_built_on">যার উপর ভিত্তি করে</string>
+    <string name="r36_support">Ko-fi-তে প্রকল্পটিকে সমর্থন করুন</string>
     <string name="r36_mips_again">আবার শুরু করুন</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">আমার কনসোল কি সমর্থিত?</string>

@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Kartı güvenle çıkar, konsola tak ve aç. ROM\'larını roms/ içindeki ilgili klasörlere ekle. Bazı sistemler BIOS dosyaları ister; bunları kendin sağlamalısın.</string>
     <string name="r36_mips_license">TreeFrogUI, CC BY-NC-SA 4.0 (ticari olmayan) lisanslıdır. Uygulama onu kendi sürümlerinden indirir; orijinal yedekler topluluktan gelir (Hakkında bölümüne bak).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Fabrika yedekleri</string>
+    <string name="r36_credits_files">İndirdiği dosyalar</string>
+    <string name="r36_credits_built_on">Dayandığı projeler</string>
+    <string name="r36_support">Projeyi Ko-fi\'de destekle</string>
     <string name="r36_mips_again">Baştan başla</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Konsolum destekleniyor mu?</string>

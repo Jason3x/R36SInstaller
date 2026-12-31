@@ -158,6 +158,8 @@ fun AboutScreen() {
             Muted(stringResource(R.string.r36_about_text))
             Spacer(Modifier.height(8.dp))
             Text("by Jason3x", color = Palette.AccentLight)
+            Spacer(Modifier.height(8.dp))
+            SecondButton("☕ " + stringResource(R.string.r36_support), Modifier.fillMaxWidth()) { uri.openUri("https://ko-fi.com/jason3x") }
         }
         Card {
             Text(stringResource(R.string.r36_about_credits), color = Palette.Text, fontWeight = FontWeight.Bold)
@@ -165,11 +167,15 @@ fun AboutScreen() {
             OsTarget.entries.distinctBy { it.repo }.forEach { os ->
                 SecondButton(os.repo, Modifier.fillMaxWidth()) { uri.openUri("https://github.com/${os.repo}") }
             }
-            Spacer(Modifier.height(6.dp))
-            Text(stringResource(R.string.r36_mips_credits), color = Palette.Text, fontWeight = FontWeight.Bold)
-            (com.jason3x.r36sinstaller.mips.Mips.credits + com.jason3x.r36sinstaller.mips.Arcadia.credits).forEach { (label, url) ->
-                SecondButton(label, Modifier.fillMaxWidth()) { uri.openUri(url) }
-            }
+            Spacer(Modifier.height(10.dp))
+            Text("TreeFrogUI", color = Palette.Text, fontWeight = FontWeight.Bold)
+            CreditGroup(null, com.jason3x.r36sinstaller.mips.Mips.creditsProgram, uri)
+            CreditGroup(stringResource(R.string.r36_credits_backups), com.jason3x.r36sinstaller.mips.Mips.creditsBackups, uri)
+            CreditGroup(stringResource(R.string.r36_credits_files), com.jason3x.r36sinstaller.mips.Mips.creditsAssets, uri)
+            Spacer(Modifier.height(10.dp))
+            Text("Project Arcadia", color = Palette.Text, fontWeight = FontWeight.Bold)
+            CreditGroup(null, com.jason3x.r36sinstaller.mips.Arcadia.creditsProgram, uri)
+            CreditGroup(stringResource(R.string.r36_credits_built_on), com.jason3x.r36sinstaller.mips.Arcadia.creditsBase, uri)
             Spacer(Modifier.height(6.dp))
             Muted(stringResource(R.string.r36_about_andr))
             Spacer(Modifier.height(4.dp))
@@ -178,4 +184,11 @@ fun AboutScreen() {
             Muted(stringResource(R.string.r36_about_libs))
         }
     }
+}
+
+/** One group of credit buttons, with an optional small sub-heading. */
+@Composable
+private fun CreditGroup(label: String?, items: List<Pair<String, String>>, uri: androidx.compose.ui.platform.UriHandler) {
+    if (label != null) { Spacer(Modifier.height(4.dp)); Muted(label) }
+    items.forEach { (name, url) -> SecondButton(name, Modifier.fillMaxWidth()) { uri.openUri(url) } }
 }

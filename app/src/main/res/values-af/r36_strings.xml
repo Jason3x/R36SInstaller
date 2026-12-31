@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Verwyder die kaart veilig, sit dit in die konsole en skakel aan. Voeg jou ROM\'s by die ooreenstemmende vouers in roms/. Sommige stelsels het BIOS-lêers nodig, wat jy self moet verskaf.</string>
     <string name="r36_mips_license">TreeFrogUI het die CC BY-NC-SA 4.0-lisensie (nie-kommersieel). Die toep laai dit af van sy eie vrystellings; die oorspronklike rugsteune kom van die gemeenskap (sien Oor).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Fabriekrugsteun</string>
+    <string name="r36_credits_files">Lêers wat dit aflaai</string>
+    <string name="r36_credits_built_on">Gebou op</string>
+    <string name="r36_support">Ondersteun die projek op Ko-fi</string>
     <string name="r36_mips_again">Begin van voor af</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Word my konsole ondersteun?</string>

@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">کارت را با امنیت خارج کنید، در کنسول بگذارید و روشن کنید. رام‌های خود را در پوشه‌های مربوط در roms/ بگذارید. برخی سیستم‌ها به فایل‌های BIOS نیاز دارند که باید خودتان تهیه کنید.</string>
     <string name="r36_mips_license">TreeFrogUI مجوز CC BY-NC-SA 4.0 (غیرتجاری) دارد. برنامه آن را از انتشارهای خودش دانلود می‌کند؛ پشتیبان‌های اصلی از جامعه هستند (به درباره نگاه کنید).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">پشتیبان‌های اصلی</string>
+    <string name="r36_credits_files">فایل‌هایی که دانلود می‌کند</string>
+    <string name="r36_credits_built_on">بر پایهٔ</string>
+    <string name="r36_support">حمایت از پروژه در Ko-fi</string>
     <string name="r36_mips_again">شروع دوباره</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">آیا کنسول من پشتیبانی می‌شود؟</string>

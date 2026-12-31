@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">カードを安全に取り出し、本体に入れて電源を入れてください。ROM は roms/ の対応するフォルダに入れます。一部のシステムでは BIOS ファイルが必要で、ご自身で用意してください。</string>
     <string name="r36_mips_license">TreeFrogUI のライセンスは CC BY-NC-SA 4.0（非商用）です。アプリは TreeFrogUI 自身のリリースからダウンロードします。純正バックアップはコミュニティ提供です（「このアプリについて」を参照）。</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">工場出荷時バックアップ</string>
+    <string name="r36_credits_files">ダウンロードするファイル</string>
+    <string name="r36_credits_built_on">ベースにしているもの</string>
+    <string name="r36_support">Ko-fi でプロジェクトを応援</string>
     <string name="r36_mips_again">最初からやり直す</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">自分のゲーム機は対応していますか？</string>

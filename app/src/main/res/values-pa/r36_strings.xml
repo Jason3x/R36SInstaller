@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">ਕਾਰਡ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਕੱਢੋ, ਕੰਸੋਲ ਵਿੱਚ ਪਾਓ ਅਤੇ ਚਾਲੂ ਕਰੋ। ਆਪਣੇ ROM roms/ ਦੇ ਸੰਬੰਧਿਤ ਫ਼ੋਲਡਰਾਂ ਵਿੱਚ ਪਾਓ। ਕੁਝ ਸਿਸਟਮਾਂ ਨੂੰ BIOS ਫ਼ਾਈਲਾਂ ਚਾਹੀਦੀਆਂ ਹਨ, ਜੋ ਤੁਹਾਨੂੰ ਆਪ ਜੁਟਾਉਣੀਆਂ ਪੈਣਗੀਆਂ।</string>
     <string name="r36_mips_license">TreeFrogUI ਦਾ ਲਾਇਸੰਸ CC BY-NC-SA 4.0 (ਗ਼ੈਰ-ਵਪਾਰਕ) ਹੈ। ਐਪ ਇਸਨੂੰ ਇਸਦੀਆਂ ਆਪਣੀਆਂ ਰਿਲੀਜ਼ਾਂ ਤੋਂ ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ; ਅਸਲੀ ਬੈਕਅੱਪ ਭਾਈਚਾਰੇ ਵੱਲੋਂ ਹਨ (ਬਾਰੇ ਵੇਖੋ)।</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">ਸਟਾਕ ਬੈਕਅੱਪ</string>
+    <string name="r36_credits_files">ਡਾਊਨਲੋਡ ਹੋਣ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ</string>
+    <string name="r36_credits_built_on">ਆਧਾਰਿਤ</string>
+    <string name="r36_support">Ko-fi ਤੇ ਪ੍ਰੋਜੈਕਟ ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
     <string name="r36_mips_again">ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">ਕੀ ਮੇਰਾ ਕੰਸੋਲ ਸਮਰਥਿਤ ਹੈ?</string>

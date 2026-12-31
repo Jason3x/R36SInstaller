@@ -258,6 +258,10 @@
     <string name="r36_mips_done_text">Kartu bezpečně vysuň, vlož ji do konzole a zapni. Své ROM přidej do odpovídajících složek v roms/. Některé systémy potřebují soubory BIOS, které si musíš obstarat sám.</string>
     <string name="r36_mips_license">TreeFrogUI má licenci CC BY-NC-SA 4.0 (nekomerční). Aplikace ho stahuje z jeho vlastních vydání; původní zálohy pocházejí od komunity (viz O aplikaci).</string>
     <string name="r36_mips_credits">TreeFrogUI · Project Arcadia</string>
+    <string name="r36_credits_backups">Původní zálohy</string>
+    <string name="r36_credits_files">Stahované soubory</string>
+    <string name="r36_credits_built_on">Postaveno na</string>
+    <string name="r36_support">Podpořit projekt na Ko-fi</string>
     <string name="r36_mips_again">Začít znovu</string>
     <!-- Help: TreeFrogUI -->
     <string name="r36_help_tf_scope_t">Je moje konzole podporována?</string>
