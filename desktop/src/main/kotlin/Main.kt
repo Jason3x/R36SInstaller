@@ -42,7 +42,7 @@ import com.jason3x.r36sinstaller.ui.PillTabs
 import com.jason3x.r36sinstaller.ui.SecondButton
 import com.jason3x.r36sinstaller.ui.Title
 
-const val APP_VERSION = "1.1.0"
+const val APP_VERSION = "2.1.0"
 
 fun main(args: Array<String>) {
     // The elevated copy of the app: writes the card, shows no window
