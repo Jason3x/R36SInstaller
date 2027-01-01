@@ -15,8 +15,10 @@ import java.nio.ByteBuffer
 class FormatWriteTest {
     private class Spy(private val inner: RawDisk) : RawDisk by inner {
         var biggest = 0
+        var total = 0L
         override fun writeAligned(offset: Long, src: ByteBuffer) {
             biggest = maxOf(biggest, src.remaining())
+            total += src.remaining()
             inner.writeAligned(offset, src)
         }
     }
@@ -47,5 +49,34 @@ class FormatWriteTest {
         assertEquals(seen.last().first, seen.last().second)
         assertTrue(seen.all { it.first <= it.second })
         assertTrue(seen.map { it.first }.zipWithNext().all { (a, b) -> a <= b })
+    }
+
+    @Test fun restoringManyFilesDoesNotRewriteTheFatForEachOne() {
+        val dir = kotlin.io.path.createTempDirectory("fw").toFile()
+        val z = File(dir, "b.7z")
+        org.apache.commons.compress.archivers.sevenz.SevenZOutputFile(z).use { o ->
+            for (i in 0 until 300) {
+                val e = org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry()
+                e.name = "d${i % 10}/f$i.bin"; e.size = 2000
+                o.putArchiveEntry(e); o.write(ByteArray(2000) { (it + i).toByte() }); o.closeArchiveEntry()
+            }
+        }
+        val img = File(dir, "card.img")
+        RandomAccessFile(img, "rw").use { it.setLength(1L shl 30) }
+        val raw = FileRawDisk(RandomAccessFile(img, "rw"))
+        CardFormat.format(raw)
+        val spy = Spy(raw)
+        val fs = com.jason3x.r36sinstaller.dtb.BootFs.open(spy)
+        val before = spy.total
+        com.jason3x.r36sinstaller.mips.Mips.restore(fs, z)
+        fs.close()
+        val written = spy.total - before
+        // the FAT here is about 2 MB for both copies: saving it after each of the 300 files would write over 600 MB
+        assertTrue("wrote $written bytes", written < 40L shl 20)
+        val check = com.jason3x.r36sinstaller.dtb.BootFs.open(raw)
+        assertEquals(2000, check.read("d7/f297.bin").size)
+        assertEquals((3 + 297).toByte(), check.read("d7/f297.bin")[3])
+        check.close()
+        dir.deleteRecursively()
     }
 }

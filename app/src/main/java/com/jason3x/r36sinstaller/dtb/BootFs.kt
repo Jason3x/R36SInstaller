@@ -20,6 +20,11 @@ import java.nio.ByteBuffer
  */
 interface BootFs : AutoCloseable {
     val partitionIndex: Int
+    /**
+     * Runs [block] (many writes) and saves the FAT and the folders only now and then instead of after every file:
+     * on a big card each save rewrites the whole FAT, which made a backup of hundreds of files take hours.
+     */
+    fun <T> batch(block: () -> T): T = block()
     /** The partition's name (volume label), e.g. "R36SBOOT" on a ZyperOS card. */
     val label: String?
 
@@ -79,6 +84,27 @@ class FatBootFs(
     private val disk: RawDisk? = null,
     private val device: de.waldheinz.fs.BlockDevice? = null,
 ) : BootFs {
+
+    private var batchDepth = 0
+    private var unsaved = 0L
+
+    override fun <T> batch(block: () -> T): T {
+        batchDepth++
+        val r = try { block() } finally { batchDepth-- }
+        if (batchDepth == 0) { unsaved = 0; fs.flush() }
+        return r
+    }
+
+    /** Saves the FAT and [parent] now, or later when inside [batch] (every 128 MB, and at its end). */
+    private fun saved(parent: FsDirectory, bytes: Long) {
+        if (batchDepth > 0) {
+            unsaved += bytes
+            if (unsaved < (128L shl 20)) return
+            unsaved = 0
+        }
+        fs.flush()
+        parent.flush()
+    }
 
     /** For folders fat32-lib refuses (two names differing only by case): read them ourselves. */
     private val raw: RawFat? by lazy { device?.let { runCatching { RawFat(it) }.getOrNull() } }
@@ -217,8 +243,7 @@ class FatBootFs(
         f.write(0, ByteBuffer.wrap(data))
         f.flush()
         // the FAT (the chain) before the folder entry that points at it, so a cut never leaves a dangling entry
-        fs.flush()
-        parent.flush()
+        saved(parent, data.size.toLong())
     }
 
     override fun writeStream(path: String, size: Long, input: java.io.InputStream) {
@@ -240,8 +265,7 @@ class FatBootFs(
             off += n
         }
         f.flush()
-        fs.flush()
-        parent.flush()
+        saved(parent, size)
     }
 
     override fun writeText(path: String, text: String) = write(path, text.toByteArray(Charsets.UTF_8))

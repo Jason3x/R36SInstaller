@@ -128,13 +128,15 @@ object Mips {
             val entries = z.entries().asSequence().filter { !it.isDirectory }.associateBy { it.name }
             val plan = plan(entries.keys.toList(), device)
                 ?: throw IOException("This TreeFrogUI package has no files for $device")
-            plan.forEachIndexed { i, (src, dst) ->
-                val e = entries.getValue(src)
-                if (e.size > MAX_FILE) throw IOException("$dst is ${e.size / 1_000_000} MB, too big to copy from the phone")
-                val data = z.getInputStream(e).use { it.readBytes() }
-                fs.write(dst, data)
-                if (i % 25 == 0) log(dst)
-                progress(i + 1, plan.size)
+            fs.batch {
+                plan.forEachIndexed { i, (src, dst) ->
+                    val e = entries.getValue(src)
+                    if (e.size > MAX_FILE) throw IOException("$dst is ${e.size / 1_000_000} MB, too big to copy from the phone")
+                    val data = z.getInputStream(e).use { it.readBytes() }
+                    fs.write(dst, data)
+                    if (i % 25 == 0) log(dst)
+                    progress(i + 1, plan.size)
+                }
             }
         }
     }
@@ -144,7 +146,7 @@ object Mips {
      * A single wrapping folder ("SF3000_sdcard/...") is dropped. [progress] gets the bytes done and their total.
      */
     fun restore(fs: BootFs, archive: File, progress: (Long, Long) -> Unit = { _, _ -> }, log: (String) -> Unit = {}) {
-        SevenZFile.builder().setFile(archive).get().use { sz ->
+        SevenZFile.builder().setFile(archive).get().use { sz -> fs.batch {
             val all = sz.entries.toList()
             val files = all.filter { !it.isDirectory }
             val total = files.sumOf { it.size }.coerceAtLeast(1)
@@ -164,7 +166,7 @@ object Mips {
                 if (count++ % 25 == 0) log(dst)
                 progress(done, total)
             }
-        }
+        } }
     }
 
     /** The one folder every file of the backup sits in ("SF3000_sdcard/"), or "" when they sit at the root. */
