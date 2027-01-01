@@ -150,9 +150,19 @@ class CachedRawDisk(private val inner: RawDisk, private val chunk: Int = 64 * 10
     private fun overlapsPending(start: Long, len: Long) =
         pendingStart >= 0 && start < pendingStart + pending.size() && pendingStart < start + len
 
+    /** Hands a write to the card in pieces of at most [MAX_WRITE]: some readers hang on one transfer of several MB. */
+    private fun writeInner(offset: Long, bytes: ByteArray) {
+        var done = 0
+        while (done < bytes.size) {
+            val n = minOf(MAX_WRITE, bytes.size - done)
+            inner.writeAligned(offset + done, ByteBuffer.wrap(bytes, done, n).slice())
+            done += n
+        }
+    }
+
     private fun flushPending() {
         if (pendingStart < 0) return
-        inner.writeAligned(pendingStart, ByteBuffer.wrap(pending.toByteArray()))
+        writeInner(pendingStart, pending.toByteArray())
         pendingStart = -1; pending.reset()
     }
 
@@ -202,10 +212,15 @@ class CachedRawDisk(private val inner: RawDisk, private val chunk: Int = 64 * 10
             }
         }
         flushPending()
-        if (bytes.size >= maxPending) { inner.writeAligned(offset, ByteBuffer.wrap(bytes)); return }
+        if (bytes.size >= maxPending) { writeInner(offset, bytes); return }
         pendingStart = offset; pending.write(bytes)
     }
 
     override fun sync() { flushPending(); inner.sync() }
     override fun close() { runCatching { flushPending() }; inner.close() }
+
+    companion object {
+        /** The largest single write sent to the card (a multiple of any block size). */
+        const val MAX_WRITE = 128 * 1024
+    }
 }

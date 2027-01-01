@@ -796,7 +796,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                             dk = UsbCard.open(ctx, r)
                             if (!formatted) {
                                 mipsPhase = 5; mipsDone = 0; mipsTotal = -1; mipsCurrent = ""
-                                com.jason3x.r36sinstaller.mips.CardFormat.format(dk)
+                                com.jason3x.r36sinstaller.mips.CardFormat.format(dk, onProgress = { n, t -> mipsDone = n; mipsTotal = t })
                                 formatted = true
                                 dk.close()
                                 dk = UsbCard.open(ctx, r)

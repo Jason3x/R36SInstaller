@@ -13,12 +13,38 @@ import java.nio.ByteOrder
 object CardFormat {
     private const val START = 1L shl 20 // 1 MiB: the partition starts aligned
 
-    fun format(raw: RawDisk, label: String = "R36S") {
+    /** Counts the bytes written to the card, to show how far the formatting is. */
+    private class Counting(private val inner: RawDisk, private val total: Long, private val onProgress: (Long, Long) -> Unit) : RawDisk by inner {
+        private var done = 0L
+        override fun writeAligned(offset: Long, src: java.nio.ByteBuffer) {
+            val n = src.remaining()
+            inner.writeAligned(offset, src)
+            done += n
+            onProgress(minOf(done, total - 1), total)
+        }
+    }
+
+    /** About how many bytes formatting writes: the two copies of the FAT (fat32-lib picks the cluster size from the size) plus the boot area. */
+    fun estimateBytes(sizeBytes: Long): Long {
+        val sectors = (sizeBytes - START) / 512
+        val spc = when {
+            sectors > 67108864 -> 64
+            sectors > 33554432 -> 32
+            sectors > 16777216 -> 16
+            sectors > 532480 -> 8
+            else -> 1
+        }
+        val fat = ((sectors / spc + 2) * 4 + 511) / 512 * 512
+        return 2 * fat + (2L shl 20)
+    }
+
+    fun format(raw: RawDisk, label: String = "R36S", onProgress: ((Long, Long) -> Unit)? = null) {
         val bs = raw.blockSize
         val size = raw.sizeBytes
         if (size < 64L shl 20) throw IOException("The card is too small (${size / 1_000_000} MB)")
         val sectors = minOf((size - START) / 512, 0xFFFFFFFFL)
-        val disk = CachedRawDisk(raw)
+        val total = estimateBytes(size)
+        val disk = CachedRawDisk(if (onProgress != null) Counting(raw, total, onProgress) else raw)
         // The old partition's first sectors: the new volume must not find old directory data there
         val zero = ByteBuffer.allocate(maxOf(bs, 512) * 64)
         disk.writeAligned(START, zero)
@@ -38,5 +64,6 @@ object CardFormat {
         val part = PartitionDevice(disk, START, sectors * 512)
         SuperFloppyFormatter.get(part).setFatType(FatType.FAT32).setVolumeLabel(label).format().close()
         disk.sync()
+        onProgress?.invoke(total, total)
     }
 }
