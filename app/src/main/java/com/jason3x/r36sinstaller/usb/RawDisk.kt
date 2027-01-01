@@ -14,6 +14,68 @@ interface RawDisk : AutoCloseable {
     fun readAligned(offset: Long, dst: ByteBuffer)
     fun writeAligned(offset: Long, src: ByteBuffer)
     fun sync() {}
+    /** Resets the reader's USB link, for one that stopped answering. */
+    fun reset() {}
+}
+
+/** The reader was lost for good: [ReconnectingDisk] already tried to get it back. */
+class ReaderLost(message: String, cause: Throwable?) : IOException(message, cause)
+
+/**
+ * A card whose reader may drop the link in a long copy. The read or write that failed is done again after a reset
+ * and a reconnection (writing the same blocks twice is harmless), so the copy goes on from where it was.
+ */
+class ReconnectingDisk(
+    private var cur: RawDisk,
+    private val attempts: Int = 5,
+    private val waitMs: Long = 1500,
+    private val onRetry: (Int, Exception) -> Unit = { _, _ -> },
+    private val reopen: () -> RawDisk,
+) : RawDisk {
+    override val blockSize = cur.blockSize
+    override val sizeBytes = cur.sizeBytes
+    override val label = cur.label
+
+    private var lost: ReaderLost? = null
+
+    private fun run(op: (RawDisk) -> Unit) {
+        lost?.let { throw it } // given up on: closing the card must not wait for it all over again
+        var n = 0
+        var open = true
+        while (true) {
+            try {
+                if (!open) {
+                    val d = reopen()
+                    if (d.sizeBytes != sizeBytes || d.blockSize != blockSize) {
+                        runCatching { d.close() }
+                        throw ReaderLost("The card in the reader is not the same one any more", null)
+                    }
+                    cur = d; open = true
+                }
+                op(cur)
+                return
+            } catch (e: ReaderLost) {
+                lost = e
+                throw e
+            } catch (e: Exception) {
+                if (++n > attempts) throw ReaderLost(e.message ?: e.toString(), e).also { lost = it }
+                onRetry(n, e)
+                if (open) { runCatching { cur.reset() }; runCatching { cur.close() }; open = false }
+                Thread.sleep(waitMs * n)
+            }
+        }
+    }
+
+    override fun readAligned(offset: Long, dst: ByteBuffer) {
+        val start = dst.position()
+        run { dst.position(start); it.readAligned(offset, dst) }
+    }
+    override fun writeAligned(offset: Long, src: ByteBuffer) {
+        val start = src.position()
+        run { src.position(start); it.writeAligned(offset, src) }
+    }
+    override fun sync() = run { it.sync() }
+    override fun close() { runCatching { cur.close() } }
 }
 
 /** A disk image file as a [RawDisk], for tests and for a card the phone exposes as a file. */
@@ -150,12 +212,12 @@ class CachedRawDisk(private val inner: RawDisk, private val chunk: Int = 64 * 10
     private fun overlapsPending(start: Long, len: Long) =
         pendingStart >= 0 && start < pendingStart + pending.size() && pendingStart < start + len
 
-    /** Hands a write to the card in pieces of at most [MAX_WRITE]: some readers hang on one transfer of several MB. */
+    /** Hands a write to the card in pieces of at most [MAX_WRITE], each in an array of its own (see DriverRawDisk). */
     private fun writeInner(offset: Long, bytes: ByteArray) {
         var done = 0
         while (done < bytes.size) {
             val n = minOf(MAX_WRITE, bytes.size - done)
-            inner.writeAligned(offset + done, ByteBuffer.wrap(bytes, done, n).slice())
+            inner.writeAligned(offset + done, ByteBuffer.wrap(bytes.copyOfRange(done, done + n)))
             done += n
         }
     }

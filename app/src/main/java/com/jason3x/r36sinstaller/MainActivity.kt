@@ -51,10 +51,16 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleResult(intent)
         setContent {
             AppTheme {
-                val busy = vm.busy || vm.dtbBusy
+                val busy = vm.busy || vm.dtbBusy || vm.mipsBusy || vm.arcadiaBusy
                 LaunchedEffect(busy) {
                     if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                // Long copies run in this screen, not in the writer's service: keep the processor awake too
+                androidx.compose.runtime.DisposableEffect(vm.mipsBusy || vm.arcadiaBusy) {
+                    val lock = if (vm.mipsBusy || vm.arcadiaBusy) (getSystemService(POWER_SERVICE) as android.os.PowerManager)
+                        .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "R36SInstaller::copy").also { it.acquire(3 * 60 * 60 * 1000L) } else null
+                    onDispose { if (lock?.isHeld == true) lock.release() }
                 }
                 // The image has just been prepared: hand it to EtchDroid's writer
                 val auto = com.jason3x.r36sinstaller.flash.FlashSession.autoLaunch

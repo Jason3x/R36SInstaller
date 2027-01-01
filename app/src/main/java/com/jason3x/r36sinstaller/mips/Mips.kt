@@ -133,8 +133,8 @@ object Mips {
                     val e = entries.getValue(src)
                     if (e.size > MAX_FILE) throw IOException("$dst is ${e.size / 1_000_000} MB, too big to copy from the phone")
                     val data = z.getInputStream(e).use { it.readBytes() }
+                    log(dst)
                     fs.write(dst, data)
-                    if (i % 25 == 0) log(dst)
                     progress(i + 1, plan.size)
                 }
             }
@@ -152,18 +152,22 @@ object Mips {
             val total = files.sumOf { it.size }.coerceAtLeast(1)
             val wrapper = wrapperFolder(files.map { it.name })
             var done = 0L
-            var count = 0
             while (true) {
                 val e = sz.nextEntry ?: break
                 if (e.isDirectory) continue
                 val dst = cardPath(e.name, wrapper) ?: continue
+                log(dst)
+                var inFile = 0L
                 val input = object : java.io.InputStream() {
                     override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) < 0) -1 else b[0].toInt() and 0xff }
-                    override fun read(b: ByteArray, off: Int, len: Int) = sz.read(b, off, len)
+                    override fun read(b: ByteArray, off: Int, len: Int): Int {
+                        val n = sz.read(b, off, len)
+                        if (n > 0) { inFile += n; progress(done + inFile, total) }
+                        return n
+                    }
                 }
                 if (e.size == 0L) fs.write(dst, ByteArray(0)) else fs.writeStream(dst, e.size, input)
                 done += e.size
-                if (count++ % 25 == 0) log(dst)
                 progress(done, total)
             }
         } }

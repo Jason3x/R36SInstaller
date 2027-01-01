@@ -14,6 +14,9 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
+import eu.depau.etchdroid.massstorage.setUpLibUSB
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import me.jahnen.libaums.core.driver.BlockDeviceDriver
 import me.jahnen.libaums.core.driver.BlockDeviceDriverFactory
 import me.jahnen.libaums.core.usb.UsbCommunication
@@ -72,6 +75,8 @@ object UsbCard {
 
     /** Opens the card raw, the whole device (no partition needed: a blank card works too). */
     fun open(context: Context, reader: UsbReader): RawDisk {
+        // The same USB engine (libusb) as the image writer, and not Android's own, whatever was done before in the app
+        setUpLibUSB()
         val mgr = context.getSystemService(Context.USB_SERVICE) as UsbManager
         val comm = UsbCommunicationFactory.createUsbCommunication(mgr, reader.device, reader.iface, reader.outEp, reader.inEp)
         // Multi-slot readers expose one LUN per slot (the microSD slot is often LUN 1):
@@ -94,7 +99,22 @@ object UsbCard {
             comm.close()
             throw IOException("No card in the reader" + (last?.message?.let { " ($it)" } ?: ""), last)
         }
-        return DriverRawDisk(driver, reader.name) { comm.close() }
+        return DriverRawDisk(driver, reader.name, { comm.resetDevice() }) { comm.close() }
+    }
+
+    /** Like [open], for long copies: a reader that drops the link is reset and reconnected, and the copy goes on. */
+    fun openForCopy(context: Context, reader: UsbReader, onRetry: (Int) -> Unit = {}): RawDisk {
+        var r = reader
+        return ReconnectingDisk(open(context, r), onRetry = { n, e ->
+            android.util.Log.w("R36SInstaller", "USB failure, reconnecting ($n)", e)
+            onRetry(n)
+        }) {
+            // After a reset or a replug Android may list the reader under a new name
+            val now = readers(context).filter { it.device.vendorId == r.device.vendorId && it.device.productId == r.device.productId }
+            r = now.firstOrNull { it.device.deviceName == r.device.deviceName } ?: now.firstOrNull() ?: throw IOException("The card reader is gone")
+            if (runBlocking { withTimeoutOrNull(30_000) { requestPermission(context, r) } } != true) throw IOException("No USB permission for the card reader")
+            open(context, r)
+        }
     }
 }
 
@@ -102,14 +122,26 @@ object UsbCard {
  * A libaums block device seen as a [RawDisk]. libaums addresses the card by block (the LBA of the
  * SCSI READ(10)/WRITE(10) commands), not by byte: byte offsets are converted here.
  */
-internal class DriverRawDisk(private val drv: BlockDeviceDriver, override val label: String, private val onClose: () -> Unit = {}) : RawDisk {
+internal class DriverRawDisk(private val drv: BlockDeviceDriver, override val label: String,
+                             private val onReset: () -> Unit = {}, private val onClose: () -> Unit = {}) : RawDisk {
     override val blockSize = drv.blockSize
     override val sizeBytes = drv.blocks * drv.blockSize
     private fun lba(offset: Long): Long {
         require(offset % blockSize == 0L) { "Unaligned offset $offset" }
         return offset / blockSize
     }
-    override fun readAligned(offset: Long, dst: ByteBuffer) = drv.read(lba(offset), dst)
-    override fun writeAligned(offset: Long, src: ByteBuffer) = drv.write(lba(offset), src)
+    // libaums sends array()[position..] and forgets arrayOffset(): a slice would send the wrong bytes, so copy it
+    private fun plain(b: ByteBuffer) = b.hasArray() && b.arrayOffset() == 0
+    override fun readAligned(offset: Long, dst: ByteBuffer) {
+        if (plain(dst)) { drv.read(lba(offset), dst); return }
+        val t = ByteBuffer.allocate(dst.remaining())
+        drv.read(lba(offset), t)
+        dst.put(t.array())
+    }
+    override fun writeAligned(offset: Long, src: ByteBuffer) {
+        if (plain(src)) { drv.write(lba(offset), src); return }
+        drv.write(lba(offset), ByteBuffer.wrap(ByteArray(src.remaining()).also { src.get(it) }))
+    }
+    override fun reset() = onReset()
     override fun close() { runCatching { onClose() } }
 }

@@ -793,13 +793,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     while (true) {
                         var dk: com.jason3x.r36sinstaller.usb.RawDisk? = null
                         try {
-                            dk = UsbCard.open(ctx, r)
+                            dk = UsbCard.openForCopy(ctx, r) { n -> mipsCurrent = "USB… $n/5" }
                             if (!formatted) {
                                 mipsPhase = 5; mipsDone = 0; mipsTotal = -1; mipsCurrent = ""
                                 com.jason3x.r36sinstaller.mips.CardFormat.format(dk, onProgress = { n, t -> mipsDone = n; mipsTotal = t })
                                 formatted = true
-                                dk.close()
-                                dk = UsbCard.open(ctx, r)
                             }
                             mipsPhase = 6; mipsDone = 0; mipsTotal = -1
                             val f = BootFs.open(dk)
@@ -810,7 +808,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         } catch (e: Exception) {
                             runCatching { fs?.close() }; runCatching { dk?.close() }
                             fs = null; disk = null
-                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            if (e is com.jason3x.r36sinstaller.usb.ReaderLost || !isUsbFailure(e) || ++attempt > 3) throw e
                             Log.w("R36SInstaller", "USB failure, reconnecting", e)
                             delay(1500L * attempt)
                         }
@@ -854,7 +852,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     while (true) {
                         var d: com.jason3x.r36sinstaller.usb.RawDisk? = null
                         try {
-                            d = UsbCard.open(ctx, r)
+                            d = UsbCard.openForCopy(ctx, r) { n -> mipsCurrent = "USB… $n/5" }
                             val f = BootFs.open(d)
                             fs = f; disk = d
                             Mips.install(f, zip, dev.installFirst, { n, t -> mipsDone = n.toLong(); mipsTotal = t.toLong() }, { mipsCurrent = it })
@@ -863,7 +861,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         } catch (e: Exception) {
                             runCatching { fs?.close() }; runCatching { d?.close() }
                             fs = null; disk = null
-                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            if (e is com.jason3x.r36sinstaller.usb.ReaderLost || !isUsbFailure(e) || ++attempt > 3) throw e
                             Log.w("R36SInstaller", "USB failure, reconnecting", e)
                             delay(1500L * attempt)
                         }
@@ -1005,13 +1003,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     while (true) {
                         var dk: RawDisk? = null
                         try {
-                            dk = UsbCard.open(ctx, r)
+                            dk = UsbCard.openForCopy(ctx, r) { n -> arcadiaCurrent = "USB… $n/5" }
                             if (!formatted) {
                                 arcadiaPhase = 2; arcadiaDone = 0; arcadiaTotal = -1; arcadiaCurrent = ""
                                 Arcadia.formatNewCard(dk)
                                 formatted = true
                                 dk.close()
-                                dk = UsbCard.open(ctx, r)
+                                dk = UsbCard.openForCopy(ctx, r) { n -> arcadiaCurrent = "USB… $n/5" }
                             }
                             arcadiaPhase = 3; arcadiaDone = 0; arcadiaTotal = -1
                             val f = BootFs.open(dk)
@@ -1022,7 +1020,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         } catch (e: Exception) {
                             runCatching { fs?.close() }; runCatching { dk?.close() }
                             fs = null; disk = null
-                            if (!isUsbFailure(e) || ++attempt > 3) throw e
+                            if (e is com.jason3x.r36sinstaller.usb.ReaderLost || !isUsbFailure(e) || ++attempt > 3) throw e
                             Log.w("R36SInstaller", "USB failure, reconnecting", e)
                             delay(1500L * attempt)
                         }
